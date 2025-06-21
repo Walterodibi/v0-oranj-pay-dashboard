@@ -22,14 +22,26 @@ interface PaymentModalProps {
   amount?: number
   onPaymentComplete: () => void
   onMethodSelect?: (methodId: string) => void
+  bankName?: string
+  accountName?: string
+  accountNumber?: string
 }
 
-export function PaymentModal({ isOpen, onClose, amount = 0, onPaymentComplete, onMethodSelect }: PaymentModalProps) {
+export function PaymentModal({
+  isOpen,
+  onClose,
+  amount = 0,
+  onPaymentComplete,
+  onMethodSelect,
+  bankName,
+  accountName,
+  accountNumber: initialAccountNumber,
+}: PaymentModalProps) {
   const [selectedMethod, setSelectedMethod] = useState<string | null>(null)
   const [showQRCode, setShowQRCode] = useState(false)
   const [showBankTransfer, setShowBankTransfer] = useState(false)
   const [selectedBank, setSelectedBank] = useState("")
-  const [accountNumber, setAccountNumber] = useState("")
+  const [generatedAccountNumber, setGeneratedAccountNumber] = useState("")
   const [isLoading, setIsLoading] = useState(true)
   const [copied, setCopied] = useState(false)
 
@@ -63,7 +75,7 @@ export function PaymentModal({ isOpen, onClose, amount = 0, onPaymentComplete, o
 
       // Simulate loading the virtual account number
       const timer = setTimeout(() => {
-        setAccountNumber(
+        setGeneratedAccountNumber(
           "9" +
             Math.floor(Math.random() * 1000000000)
               .toString()
@@ -96,7 +108,7 @@ export function PaymentModal({ isOpen, onClose, amount = 0, onPaymentComplete, o
   }
 
   const copyToClipboard = () => {
-    navigator.clipboard.writeText(accountNumber)
+    navigator.clipboard.writeText(generatedAccountNumber)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
@@ -186,7 +198,7 @@ export function PaymentModal({ isOpen, onClose, amount = 0, onPaymentComplete, o
                           </div>
                         ) : (
                           <>
-                            <span className="text-lg font-mono">{accountNumber}</span>
+                            <span className="text-lg font-mono">{generatedAccountNumber}</span>
                             <Button variant="ghost" size="sm" onClick={copyToClipboard} className="h-8 w-8 p-0">
                               {copied ? (
                                 <svg
@@ -306,6 +318,26 @@ export function PaymentModal({ isOpen, onClose, amount = 0, onPaymentComplete, o
                     <QRCodeSVG value={`oranjpay:payment:${amount}:${Date.now()}`} size={300} />
                   </div>
                 </div>
+
+                {bankName && initialAccountNumber && (
+                  <div className="mt-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <h3 className="text-lg font-medium mb-2">Bank Details</h3>
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Bank:</span>
+                        <span className="font-medium">{bankName}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Account Name:</span>
+                        <span className="font-medium">{accountName || "OranjPay Merchant"}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Account Number:</span>
+                        <span className="font-mono font-medium">{initialAccountNumber}</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
 
                 <div className="mt-8 text-center">
                   <p className="text-gray-500 text-lg mb-2">Amount</p>

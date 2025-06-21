@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronLeft, Plus, Upload } from "lucide-react"
+import { ChevronLeft, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea"
 import Link from "next/link"
 import { Card } from "@/components/ui/card"
-import Image from "next/image"
+import { ModernUpload } from "@/components/ui/modern-upload"
 
 export default function CreateSingleProductPage() {
   const [productType, setProductType] = useState("product")
@@ -18,6 +18,10 @@ export default function CreateSingleProductPage() {
   const [sellMode, setSellMode] = useState("yes")
   const [sku, setSku] = useState("")
   const [barcode, setBarcode] = useState("")
+
+  const handleImageUpload = (files: File[]) => {
+    console.log("Uploaded files:", files)
+  }
 
   return (
     <div className="container mx-auto py-6 max-w-5xl">
@@ -175,15 +179,16 @@ export default function CreateSingleProductPage() {
           </div>
 
           <div className="space-y-6">
-            <div className="flex flex-col items-center justify-center h-full">
-              <div className="bg-orange-100 rounded-lg w-full h-[200px] flex flex-col items-center justify-center">
-                <div className="bg-white p-4 rounded-full mb-2">
-                  <Image src="/placeholder.svg?height=40&width=40" alt="Placeholder" width={40} height={40} />
-                </div>
-                <Button variant="outline" className="bg-white">
-                  <Upload className="h-4 w-4 mr-2" /> Add Product Images
-                </Button>
-              </div>
+            <div>
+              <Label className="text-sm font-medium mb-3 block">Product Images</Label>
+              <ModernUpload
+                onFileSelect={handleImageUpload}
+                accept="image/*"
+                multiple={true}
+                maxSize={10}
+                placeholder="Drop product images here"
+                description="Supports JPG, PNG, GIF up to 10MB each"
+              />
             </div>
 
             <div>
