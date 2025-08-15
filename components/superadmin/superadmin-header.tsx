@@ -33,7 +33,7 @@ export function SuperAdminHeader({ onMenuClick }: SuperAdminHeaderProps) {
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
             <Input
               placeholder="Search"
-              className="pl-10 bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:bg-gray-600 focus:border-gray-500"
+              className="pl-10 bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:bg-gray-600 focus:border-gray-500 h-8"
             />
             <div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-xs text-gray-400">
               <kbd className="bg-gray-600 px-1.5 py-0.5 rounded text-xs">CTRL</kbd>
@@ -51,8 +51,8 @@ export function SuperAdminHeader({ onMenuClick }: SuperAdminHeaderProps) {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="flex items-center gap-2 text-white hover:bg-gray-700">
-                <Avatar className="h-7 w-7">
-                  <AvatarImage src="/placeholder.svg?height=28&width=28" />
+                <Avatar className="h-6 w-6">
+                  <AvatarImage src="/placeholder.svg?height=24&width=24" />
                   <AvatarFallback className="bg-teal-500 text-white text-xs">SA</AvatarFallback>
                 </Avatar>
                 <span className="hidden sm:block text-sm">SuperAdmin</span>

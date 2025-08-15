@@ -14,13 +14,13 @@ export default function SuperAdminLayout({
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-white">
       <SuperAdminHeader onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
       <div className="flex">
         <Suspense fallback={<div>Loading...</div>}>
           <SuperAdminSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         </Suspense>
-        <main className="flex-1 lg:ml-64 bg-white mt-14">{children}</main>
+        <main className="flex-1 lg:ml-60 mt-14">{children}</main>
       </div>
     </div>
   )

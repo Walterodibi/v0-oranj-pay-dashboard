@@ -1,36 +1,39 @@
 "use client"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts"
 
-const breakdownData = [
-  { label: "Gross sales", value: "₦2,450,000", change: "+12.5%" },
-  { label: "Discounts", value: "₦125,000", change: "+8.2%" },
-  { label: "Returns", value: "₦45,000", change: "-2.1%" },
-  { label: "Net sales", value: "₦2,280,000", change: "+14.3%" },
-  { label: "Delivery charges", value: "₦85,000", change: "+18.7%" },
-  { label: "Return fees", value: "₦12,000", change: "+5.4%" },
-  { label: "Taxes", value: "₦196,000", change: "+12.1%" },
-  { label: "Total sales", value: "₦2,573,000", change: "+13.8%" },
+const data = [
+  { name: "Main Store", value: 45, color: "#8884d8" },
+  { name: "Branch Store", value: 35, color: "#82ca9d" },
+  { name: "Mall Kiosk", value: 20, color: "#ffc658" },
 ]
 
 export function SuperAdminBreakdown() {
   return (
-    <Card className="bg-white">
+    <Card>
       <CardHeader>
-        <CardTitle className="text-lg font-medium">Total sales breakdown</CardTitle>
+        <CardTitle className="text-base">Store Performance</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="space-y-4">
-          {breakdownData.map((item, index) => (
-            <div key={index} className="flex items-center justify-between">
+        <ResponsiveContainer width="100%" height={200}>
+          <PieChart>
+            <Pie data={data} cx="50%" cy="50%" innerRadius={40} outerRadius={80} paddingAngle={5} dataKey="value">
+              {data.map((entry, index) => (
+                <Cell key={`cell-${index}`} fill={entry.color} />
+              ))}
+            </Pie>
+            <Tooltip />
+          </PieChart>
+        </ResponsiveContainer>
+        <div className="mt-4 space-y-2">
+          {data.map((item, index) => (
+            <div key={index} className="flex items-center justify-between text-sm">
               <div className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                <span className="text-sm text-blue-600 hover:underline cursor-pointer">{item.label}</span>
+                <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }}></div>
+                <span>{item.name}</span>
               </div>
-              <div className="text-right">
-                <div className="text-sm font-medium">{item.value}</div>
-                <div className="text-xs text-gray-500">{item.change}</div>
-              </div>
+              <span className="font-medium">{item.value}%</span>
             </div>
           ))}
         </div>

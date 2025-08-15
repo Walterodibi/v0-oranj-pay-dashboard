@@ -1,127 +1,124 @@
 "use client"
-
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { SuperAdminChart } from "@/components/superadmin/superadmin-chart"
-import { SuperAdminBreakdown } from "@/components/superadmin/superadmin-breakdown"
-import { TrendingUp, TrendingDown, Users, ShoppingCart, Package, Store } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
 export default function SuperAdminDashboard() {
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-6">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-semibold text-gray-900">Dashboard</h1>
-        <p className="text-gray-600">Overview of all stores and operations</p>
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-4">
+          <Select defaultValue="last-30-days">
+            <SelectTrigger className="w-40 h-8 text-sm">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="last-30-days">Last 30 days</SelectItem>
+              <SelectItem value="today">Today</SelectItem>
+              <SelectItem value="yesterday">Yesterday</SelectItem>
+              <SelectItem value="last-7-days">Last 7 days</SelectItem>
+            </SelectContent>
+          </Select>
+          <span className="text-sm text-gray-600">All channels</span>
+          <div className="flex items-center gap-2">
+            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+            <span className="text-sm text-gray-600">0 live visitors</span>
+          </div>
+        </div>
+        <div className="text-sm text-gray-600">Next payout: ₦0.00</div>
       </div>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-white border border-gray-200">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Total Revenue</CardTitle>
-            <TrendingUp className="h-4 w-4 text-green-600" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">₦6,540,000</div>
-            <p className="text-xs text-green-600 flex items-center mt-1">
-              <TrendingUp className="h-3 w-3 mr-1" />
-              +12.5% from last month
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-white border border-gray-200">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Total Orders</CardTitle>
-            <ShoppingCart className="h-4 w-4 text-blue-600" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">426</div>
-            <p className="text-xs text-green-600 flex items-center mt-1">
-              <TrendingUp className="h-3 w-3 mr-1" />
-              +8.2% from last month
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-white border border-gray-200">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Active Products</CardTitle>
-            <Package className="h-4 w-4 text-purple-600" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">135</div>
-            <p className="text-xs text-red-600 flex items-center mt-1">
-              <TrendingDown className="h-3 w-3 mr-1" />
-              -2.1% from last month
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-white border border-gray-200">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Total Customers</CardTitle>
-            <Users className="h-4 w-4 text-orange-600" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">521</div>
-            <p className="text-xs text-green-600 flex items-center mt-1">
-              <TrendingUp className="h-3 w-3 mr-1" />
-              +15.3% from last month
-            </p>
-          </CardContent>
-        </Card>
+      {/* Stats - Compact */}
+      <div className="grid grid-cols-4 gap-4 mb-6">
+        <div className="bg-white p-4 rounded border">
+          <div className="text-xs text-gray-600 mb-1">Sessions</div>
+          <div className="text-xl font-semibold">193</div>
+          <div className="text-xs text-green-600">↗ 3%</div>
+        </div>
+        <div className="bg-white p-4 rounded border">
+          <div className="text-xs text-gray-600 mb-1">Total sales</div>
+          <div className="text-xl font-semibold">NGN 0</div>
+          <div className="text-xs text-gray-500">—</div>
+        </div>
+        <div className="bg-white p-4 rounded border">
+          <div className="text-xs text-gray-600 mb-1">Orders</div>
+          <div className="text-xl font-semibold">0</div>
+          <div className="text-xs text-gray-500">—</div>
+        </div>
+        <div className="bg-white p-4 rounded border">
+          <div className="text-xs text-gray-600 mb-1">Conversion rate</div>
+          <div className="text-xl font-semibold">0%</div>
+          <div className="text-xs text-gray-500">—</div>
+        </div>
       </div>
 
-      {/* Charts Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <SuperAdminChart />
-        <SuperAdminBreakdown />
-      </div>
-
-      {/* Store Performance */}
-      <Card className="bg-white border border-gray-200">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Store className="h-5 w-5" />
-            Store Performance
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-              <div>
-                <h4 className="font-medium">Main Store</h4>
-                <p className="text-sm text-gray-600">Managed by Sarah Johnson</p>
+      {/* Task Cards - More compact */}
+      <div className="space-y-4">
+        <div className="bg-white p-4 rounded border">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-3">
+              <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center text-white text-xs">
+                ✓
               </div>
-              <div className="text-right">
-                <div className="font-bold text-green-600">₦2,450,000</div>
-                <div className="text-sm text-gray-600">156 orders</div>
-              </div>
+              <span className="text-sm text-gray-600">2 of 6 tasks complete</span>
             </div>
-            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-              <div>
-                <h4 className="font-medium">Branch Store</h4>
-                <p className="text-sm text-gray-600">Managed by Michael Chen</p>
-              </div>
-              <div className="text-right">
-                <div className="font-bold text-green-600">₦3,200,000</div>
-                <div className="text-sm text-gray-600">203 orders</div>
-              </div>
-            </div>
-            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-              <div>
-                <h4 className="font-medium">Mall Kiosk</h4>
-                <p className="text-sm text-gray-600">Managed by Jessica Williams</p>
-              </div>
-              <div className="text-right">
-                <div className="font-bold text-green-600">₦890,000</div>
-                <div className="text-sm text-gray-600">67 orders</div>
-              </div>
+            <div className="w-16 h-12 bg-gradient-to-r from-green-100 to-green-200 rounded flex items-center justify-center">
+              <div className="text-green-600 text-lg">📊</div>
             </div>
           </div>
-        </CardContent>
-      </Card>
+          <h3 className="text-base font-medium text-gray-900 mb-2">Get your first 10 sales</h3>
+          <p className="text-sm text-gray-600 mb-3">
+            Consider the opportunities presented below to get more visitors to your website, build trust with your
+            customers, and start making sales.
+          </p>
+          <div className="flex items-center justify-between">
+            <div className="text-sm text-gray-600">Up next: Drive traffic with Pinterest</div>
+            <Button variant="outline" size="sm" className="h-8 text-sm bg-transparent">
+              Resume guide
+            </Button>
+          </div>
+        </div>
+
+        <div className="bg-white p-4 rounded border">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-3">
+              <div className="w-5 h-5 bg-orange-500 rounded-full flex items-center justify-center text-white text-xs">
+                8
+              </div>
+              <span className="text-sm text-gray-600">8 of 9 tasks complete</span>
+            </div>
+            <div className="w-16 h-12 bg-gradient-to-r from-orange-100 to-orange-200 rounded flex items-center justify-center">
+              <div className="text-orange-600 text-lg">🛠️</div>
+            </div>
+          </div>
+          <h3 className="text-base font-medium text-gray-900 mb-2">Setup guide</h3>
+          <p className="text-sm text-gray-600 mb-3">Use this personalized guide to get your store up and running.</p>
+          <div className="flex items-center justify-between">
+            <div className="text-sm text-gray-600">Up next: Place a test order</div>
+            <Button variant="outline" size="sm" className="h-8 text-sm bg-transparent">
+              Resume guide
+            </Button>
+          </div>
+        </div>
+
+        <div className="bg-white p-4 rounded border">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-3">
+              <div className="w-5 h-5 bg-yellow-500 rounded-full flex items-center justify-center text-white text-xs">
+                2
+              </div>
+              <span className="text-sm text-gray-600">2 of 5 tasks complete</span>
+            </div>
+            <div className="w-16 h-12 bg-gradient-to-r from-yellow-100 to-yellow-200 rounded flex items-center justify-center">
+              <div className="text-yellow-600 text-lg">📈</div>
+            </div>
+          </div>
+          <h3 className="text-base font-medium text-gray-900 mb-2">Improve your conversion rate</h3>
+          <p className="text-sm text-gray-600 mb-3">
+            Increase the percentage of visitors who purchase something from your online store.
+          </p>
+        </div>
+      </div>
     </div>
   )
 }

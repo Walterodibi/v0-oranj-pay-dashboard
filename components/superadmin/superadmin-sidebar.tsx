@@ -20,8 +20,6 @@ import {
   Truck,
   Gift,
   X,
-  FileText,
-  Warehouse,
   Tag,
   Building,
 } from "lucide-react"
@@ -34,15 +32,13 @@ interface SidebarProps {
 
 const navigation = [
   { name: "Home", href: "/superadmin", icon: Home },
-  { name: "Analytics", href: "/superadmin/analytics", icon: BarChart3 },
-  { name: "Transactions", href: "/superadmin/transactions", icon: ShoppingCart, badge: "3" },
+  { name: "Orders", href: "/superadmin/transactions", icon: ShoppingCart, badge: "3" },
   { name: "Products", href: "/superadmin/products", icon: Package },
-  { name: "Inventory", href: "/superadmin/inventory", icon: Warehouse },
   { name: "Customers", href: "/superadmin/customers", icon: Users },
-  { name: "Storefronts", href: "/superadmin/storefronts", icon: Store },
-  { name: "Promotions", href: "/superadmin/promotions", icon: Tag },
-  { name: "Loyalty Programs", href: "/superadmin/loyalty", icon: Gift },
-  { name: "Reports", href: "/superadmin/reports", icon: FileText },
+  { name: "Analytics", href: "/superadmin/analytics", icon: BarChart3 },
+  { name: "Marketing", href: "/superadmin/promotions", icon: Tag },
+  { name: "Discounts", href: "/superadmin/loyalty", icon: Gift },
+  { name: "Content", href: "/superadmin/storefronts", icon: Store },
 ]
 
 const userManagement = [
@@ -60,7 +56,7 @@ const systemSettings = [
 export function SuperAdminSidebar({ open, onClose }: SidebarProps) {
   const pathname = usePathname()
   const [userManagementOpen, setUserManagementOpen] = useState(true)
-  const [systemSettingsOpen, setSystemSettingsOpen] = useState(true)
+  const [systemSettingsOpen, setSystemSettingsOpen] = useState(false)
 
   return (
     <>
@@ -70,18 +66,15 @@ export function SuperAdminSidebar({ open, onClose }: SidebarProps) {
       {/* Sidebar */}
       <div
         className={cn(
-          "fixed top-14 left-0 z-40 w-64 h-[calc(100vh-3.5rem)] bg-gray-100 border-r border-gray-200 transform transition-transform duration-200 ease-in-out lg:translate-x-0 overflow-y-auto",
+          "fixed top-14 left-0 z-40 w-60 h-[calc(100vh-3.5rem)] bg-gray-100 transform transition-transform duration-200 ease-in-out lg:translate-x-0 overflow-y-auto",
           open ? "translate-x-0" : "-translate-x-full",
         )}
       >
-        {/* Curved transition */}
-        <div className="h-4 bg-gradient-to-b from-gray-800 to-gray-100 rounded-b-3xl"></div>
-
         <div className="flex flex-col h-full">
           {/* Mobile close button */}
-          <div className="lg:hidden flex justify-end p-4">
+          <div className="lg:hidden flex justify-end p-3">
             <Button variant="ghost" size="sm" onClick={onClose} className="text-gray-600 hover:bg-gray-200">
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4" />
             </Button>
           </div>
 
@@ -96,7 +89,7 @@ export function SuperAdminSidebar({ open, onClose }: SidebarProps) {
                     key={item.name}
                     href={item.href}
                     className={cn(
-                      "flex items-center justify-between px-3 py-2 text-sm rounded-md transition-colors",
+                      "flex items-center justify-between px-3 py-2 text-sm rounded transition-colors",
                       isActive ? "bg-gray-800 text-white" : "text-gray-700 hover:bg-gray-200",
                     )}
                   >
@@ -134,7 +127,7 @@ export function SuperAdminSidebar({ open, onClose }: SidebarProps) {
                         key={item.name}
                         href={item.href}
                         className={cn(
-                          "flex items-center px-6 py-2 text-sm rounded-md transition-colors",
+                          "flex items-center px-6 py-2 text-sm rounded transition-colors",
                           isActive ? "bg-gray-800 text-white" : "text-gray-700 hover:bg-gray-200",
                         )}
                       >
@@ -169,7 +162,7 @@ export function SuperAdminSidebar({ open, onClose }: SidebarProps) {
                         key={item.name}
                         href={item.href}
                         className={cn(
-                          "flex items-center px-6 py-2 text-sm rounded-md transition-colors",
+                          "flex items-center px-6 py-2 text-sm rounded transition-colors",
                           isActive ? "bg-gray-800 text-white" : "text-gray-700 hover:bg-gray-200",
                         )}
                       >
