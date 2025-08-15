@@ -86,14 +86,15 @@ export function SuperAdminSidebar({ open, onClose }: SidebarProps) {
             {/* Main Navigation */}
             <nav className="space-y-1">
               {navigation.map((item) => {
-                const isActive = pathname === item.href
+                const isActive =
+                  pathname === item.href || (item.href !== "/superadmin" && pathname.startsWith(item.href))
                 return (
                   <Link
                     key={item.name}
                     href={item.href}
                     className={cn(
                       "flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors",
-                      isActive ? "bg-gray-700 text-white" : "text-gray-300 hover:bg-gray-700 hover:text-white",
+                      isActive ? "bg-orange-500 text-white" : "text-gray-300 hover:bg-gray-700 hover:text-white",
                     )}
                   >
                     <item.icon className="mr-3 h-5 w-5" />
@@ -126,7 +127,7 @@ export function SuperAdminSidebar({ open, onClose }: SidebarProps) {
                         href={item.href}
                         className={cn(
                           "flex items-center px-6 py-2 text-sm font-medium rounded-md transition-colors",
-                          isActive ? "bg-gray-700 text-white" : "text-gray-300 hover:bg-gray-700 hover:text-white",
+                          isActive ? "bg-orange-500 text-white" : "text-gray-300 hover:bg-gray-700 hover:text-white",
                         )}
                       >
                         <item.icon className="mr-3 h-4 w-4" />
@@ -161,7 +162,7 @@ export function SuperAdminSidebar({ open, onClose }: SidebarProps) {
                         href={item.href}
                         className={cn(
                           "flex items-center px-6 py-2 text-sm font-medium rounded-md transition-colors",
-                          isActive ? "bg-gray-700 text-white" : "text-gray-300 hover:bg-gray-700 hover:text-white",
+                          isActive ? "bg-orange-500 text-white" : "text-gray-300 hover:bg-gray-700 hover:text-white",
                         )}
                       >
                         <item.icon className="mr-3 h-4 w-4" />
