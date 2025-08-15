@@ -148,44 +148,44 @@ export default function AdminManagementPage() {
   }
 
   return (
-    <div className="p-6">
+    <div className="p-4">
       {/* Header */}
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between mb-3">
         <div>
-          <h1 className="text-xl font-medium">Admin Management</h1>
-          <p className="text-sm text-gray-600">Manage admin users and their permissions across all stores</p>
+          <h1 className="text-lg font-medium">Admin Management</h1>
+          <p className="text-xs text-gray-600">Manage admin users and their permissions across all stores</p>
         </div>
         <Button
-          className="h-8 bg-gray-900 hover:bg-gray-800 text-white text-sm"
+          className="h-7 bg-gray-900 hover:bg-gray-800 text-white text-xs px-2"
           onClick={() => setIsCreateDialogOpen(true)}
         >
-          <UserPlus className="mr-2 h-4 w-4" />
+          <UserPlus className="mr-1.5 h-3 w-3" />
           Add Admin
         </Button>
       </div>
 
-      {/* Stats Cards - Compact */}
-      <div className="grid grid-cols-4 gap-4 mb-4">
-        <div className="bg-white p-3 rounded border">
+      {/* Stats Cards - Ultra compact */}
+      <div className="grid grid-cols-4 gap-3 mb-3">
+        <div className="bg-white p-2 rounded border">
           <div className="text-xs text-gray-600">Total Admins</div>
-          <div className="text-lg font-bold">{admins.length}</div>
+          <div className="text-base font-bold">{admins.length}</div>
           <div className="text-xs text-gray-500">Across all stores</div>
         </div>
-        <div className="bg-white p-3 rounded border">
+        <div className="bg-white p-2 rounded border">
           <div className="text-xs text-gray-600">Active Admins</div>
-          <div className="text-lg font-bold text-green-600">{admins.filter((a) => a.status === "Active").length}</div>
+          <div className="text-base font-bold text-green-600">{admins.filter((a) => a.status === "Active").length}</div>
           <div className="text-xs text-gray-500">Currently online</div>
         </div>
-        <div className="bg-white p-3 rounded border">
+        <div className="bg-white p-2 rounded border">
           <div className="text-xs text-gray-600">Store Managers</div>
-          <div className="text-lg font-bold text-blue-600">
+          <div className="text-base font-bold text-blue-600">
             {admins.filter((a) => a.role === "Store Manager").length}
           </div>
           <div className="text-xs text-gray-500">Managing individual stores</div>
         </div>
-        <div className="bg-white p-3 rounded border">
+        <div className="bg-white p-2 rounded border">
           <div className="text-xs text-gray-600">Regional Managers</div>
-          <div className="text-lg font-bold text-purple-600">
+          <div className="text-base font-bold text-purple-600">
             {admins.filter((a) => a.role === "Regional Manager").length}
           </div>
           <div className="text-xs text-gray-500">Managing multiple stores</div>
@@ -195,19 +195,19 @@ export default function AdminManagementPage() {
       {/* Main content area */}
       <div className="bg-white rounded border">
         {/* Search and Filters */}
-        <div className="flex items-center justify-between p-4 border-b">
-          <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between p-3 border-b">
+          <div className="flex items-center gap-2">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-3 w-3 text-gray-400" />
               <Input
                 placeholder="Search admins..."
-                className="pl-10 h-8 w-64 text-sm"
+                className="pl-7 h-7 w-48 text-xs"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
             <Select>
-              <SelectTrigger className="w-32 h-8 text-sm">
+              <SelectTrigger className="w-24 h-7 text-xs">
                 <SelectValue placeholder="All Roles" />
               </SelectTrigger>
               <SelectContent>
@@ -218,7 +218,7 @@ export default function AdminManagementPage() {
               </SelectContent>
             </Select>
             <Select>
-              <SelectTrigger className="w-24 h-8 text-sm">
+              <SelectTrigger className="w-20 h-7 text-xs">
                 <SelectValue placeholder="Status" />
               </SelectTrigger>
               <SelectContent>
@@ -235,13 +235,13 @@ export default function AdminManagementPage() {
           <table className="w-full">
             <thead>
               <tr className="border-b text-left">
-                <th className="px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Admin</th>
-                <th className="px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
-                <th className="px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Stores</th>
-                <th className="px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                <th className="px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Performance</th>
-                <th className="px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Last Login</th>
-                <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                <th className="px-3 py-2 text-xs font-medium text-gray-500 uppercase tracking-wider">Admin</th>
+                <th className="px-3 py-2 text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
+                <th className="px-3 py-2 text-xs font-medium text-gray-500 uppercase tracking-wider">Stores</th>
+                <th className="px-3 py-2 text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                <th className="px-3 py-2 text-xs font-medium text-gray-500 uppercase tracking-wider">Performance</th>
+                <th className="px-3 py-2 text-xs font-medium text-gray-500 uppercase tracking-wider">Last Login</th>
+                <th className="px-3 py-2 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
@@ -249,54 +249,54 @@ export default function AdminManagementPage() {
             <tbody>
               {filteredAdmins.map((admin) => (
                 <tr key={admin.id} className="border-b hover:bg-gray-50">
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-2">
                     <div>
-                      <div className="text-sm font-medium text-gray-900">{admin.name}</div>
-                      <div className="text-sm text-gray-500">{admin.email}</div>
+                      <div className="text-xs font-medium text-gray-900">{admin.name}</div>
+                      <div className="text-xs text-gray-500">{admin.email}</div>
                     </div>
                   </td>
-                  <td className="px-4 py-3">
-                    <Badge variant="outline" className="bg-blue-50 text-blue-700 text-xs">
+                  <td className="px-3 py-2">
+                    <Badge variant="outline" className="bg-blue-50 text-blue-700 text-xs px-1.5 py-0.5">
                       {admin.role}
                     </Badge>
                   </td>
-                  <td className="px-4 py-3">
-                    <div className="text-sm">
+                  <td className="px-3 py-2">
+                    <div className="text-xs">
                       {admin.stores.length > 1 ? `${admin.stores.length} stores` : admin.stores[0]}
                     </div>
                   </td>
-                  <td className="px-4 py-3">
-                    <Badge className={`${getStatusColor(admin.status)} text-xs`}>{admin.status}</Badge>
+                  <td className="px-3 py-2">
+                    <Badge className={`${getStatusColor(admin.status)} text-xs px-1.5 py-0.5`}>{admin.status}</Badge>
                   </td>
-                  <td className="px-4 py-3">
-                    <div className="text-sm">
+                  <td className="px-3 py-2">
+                    <div className="text-xs">
                       <div className="font-medium">₦{admin.monthlyRevenue.toLocaleString()}</div>
                       <div className="text-gray-500">{admin.totalOrders} orders</div>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{admin.lastLogin}</td>
-                  <td className="px-4 py-3 text-right">
+                  <td className="px-3 py-2 text-xs text-gray-600">{admin.lastLogin}</td>
+                  <td className="px-3 py-2 text-right">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="sm">
-                          <MoreHorizontal className="h-4 w-4" />
+                        <Button variant="ghost" size="sm" className="h-6 w-6 p-0">
+                          <MoreHorizontal className="h-3 w-3" />
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuItem onClick={() => handleViewAdmin(admin)}>
-                          <Eye className="mr-2 h-4 w-4" />
+                        <DropdownMenuItem onClick={() => handleViewAdmin(admin)} className="text-xs">
+                          <Eye className="mr-1.5 h-3 w-3" />
                           View Details
                         </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => handleViewAnalytics(admin)}>
-                          <BarChart3 className="mr-2 h-4 w-4" />
+                        <DropdownMenuItem onClick={() => handleViewAnalytics(admin)} className="text-xs">
+                          <BarChart3 className="mr-1.5 h-3 w-3" />
                           View Analytics
                         </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => handleEditAdmin(admin)}>
-                          <Edit className="mr-2 h-4 w-4" />
+                        <DropdownMenuItem onClick={() => handleEditAdmin(admin)} className="text-xs">
+                          <Edit className="mr-1.5 h-3 w-3" />
                           Edit
                         </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => handleDeleteAdmin(admin)} className="text-red-600">
-                          <Trash2 className="mr-2 h-4 w-4" />
+                        <DropdownMenuItem onClick={() => handleDeleteAdmin(admin)} className="text-red-600 text-xs">
+                          <Trash2 className="mr-1.5 h-3 w-3" />
                           Delete
                         </DropdownMenuItem>
                       </DropdownMenuContent>
@@ -311,37 +311,47 @@ export default function AdminManagementPage() {
 
       {/* Create Admin Dialog */}
       <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
-        <DialogContent className="sm:max-w-[600px]">
+        <DialogContent className="sm:max-w-[500px]">
           <DialogHeader>
-            <DialogTitle>Add New Admin</DialogTitle>
-            <DialogDescription>Create a new admin user with specific permissions and store access</DialogDescription>
+            <DialogTitle className="text-base">Add New Admin</DialogTitle>
+            <DialogDescription className="text-xs">
+              Create a new admin user with specific permissions and store access
+            </DialogDescription>
           </DialogHeader>
-          <div className="grid gap-4 py-4">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="name">Full Name *</Label>
+          <div className="grid gap-3 py-3">
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <Label htmlFor="name" className="text-xs">
+                  Full Name *
+                </Label>
                 <Input
                   id="name"
                   value={newAdmin.name}
                   onChange={(e) => setNewAdmin({ ...newAdmin, name: e.target.value })}
                   placeholder="Enter full name"
+                  className="h-7 text-xs"
                 />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="email">Email Address *</Label>
+              <div className="space-y-1.5">
+                <Label htmlFor="email" className="text-xs">
+                  Email Address *
+                </Label>
                 <Input
                   id="email"
                   type="email"
                   value={newAdmin.email}
                   onChange={(e) => setNewAdmin({ ...newAdmin, email: e.target.value })}
                   placeholder="Enter email address"
+                  className="h-7 text-xs"
                 />
               </div>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="role">Role *</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="role" className="text-xs">
+                Role *
+              </Label>
               <Select value={newAdmin.role} onValueChange={(value) => setNewAdmin({ ...newAdmin, role: value })}>
-                <SelectTrigger>
+                <SelectTrigger className="h-7 text-xs">
                   <SelectValue placeholder="Select role" />
                 </SelectTrigger>
                 <SelectContent>
@@ -351,15 +361,15 @@ export default function AdminManagementPage() {
                 </SelectContent>
               </Select>
             </div>
-            <div className="space-y-2">
-              <Label>Permissions</Label>
-              <div className="grid grid-cols-2 gap-2">
+            <div className="space-y-1.5">
+              <Label className="text-xs">Permissions</Label>
+              <div className="grid grid-cols-2 gap-1.5">
                 {availablePermissions.map((permission) => (
-                  <div key={permission.id} className="flex items-center space-x-2">
+                  <div key={permission.id} className="flex items-center space-x-1.5">
                     <input
                       type="checkbox"
                       id={permission.id}
-                      className="rounded border-gray-300"
+                      className="rounded border-gray-300 h-3 w-3"
                       onChange={(e) => {
                         if (e.target.checked) {
                           setNewAdmin({
@@ -374,7 +384,7 @@ export default function AdminManagementPage() {
                         }
                       }}
                     />
-                    <Label htmlFor={permission.id} className="text-sm">
+                    <Label htmlFor={permission.id} className="text-xs">
                       {permission.label}
                     </Label>
                   </div>
@@ -383,10 +393,10 @@ export default function AdminManagementPage() {
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsCreateDialogOpen(false)}>
+            <Button variant="outline" onClick={() => setIsCreateDialogOpen(false)} className="h-7 text-xs px-3">
               Cancel
             </Button>
-            <Button onClick={handleCreateAdmin} className="bg-gray-900 hover:bg-gray-800 text-white">
+            <Button onClick={handleCreateAdmin} className="bg-gray-900 hover:bg-gray-800 text-white h-7 text-xs px-3">
               Create Admin
             </Button>
           </DialogFooter>
@@ -395,66 +405,68 @@ export default function AdminManagementPage() {
 
       {/* View Admin Dialog */}
       <Dialog open={isViewDialogOpen} onOpenChange={setIsViewDialogOpen}>
-        <DialogContent className="sm:max-w-[500px]">
+        <DialogContent className="sm:max-w-[400px]">
           <DialogHeader>
-            <DialogTitle>Admin Details</DialogTitle>
+            <DialogTitle className="text-base">Admin Details</DialogTitle>
           </DialogHeader>
           {selectedAdmin && (
-            <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-3">
+              <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label className="text-sm font-medium text-gray-600">Name</Label>
-                  <p className="text-sm">{selectedAdmin.name}</p>
+                  <Label className="text-xs font-medium text-gray-600">Name</Label>
+                  <p className="text-xs">{selectedAdmin.name}</p>
                 </div>
                 <div>
-                  <Label className="text-sm font-medium text-gray-600">Email</Label>
-                  <p className="text-sm">{selectedAdmin.email}</p>
+                  <Label className="text-xs font-medium text-gray-600">Email</Label>
+                  <p className="text-xs">{selectedAdmin.email}</p>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label className="text-sm font-medium text-gray-600">Role</Label>
-                  <p className="text-sm">{selectedAdmin.role}</p>
+                  <Label className="text-xs font-medium text-gray-600">Role</Label>
+                  <p className="text-xs">{selectedAdmin.role}</p>
                 </div>
                 <div>
-                  <Label className="text-sm font-medium text-gray-600">Status</Label>
-                  <Badge className={`${getStatusColor(selectedAdmin.status)} text-xs`}>{selectedAdmin.status}</Badge>
+                  <Label className="text-xs font-medium text-gray-600">Status</Label>
+                  <Badge className={`${getStatusColor(selectedAdmin.status)} text-xs px-1.5 py-0.5`}>
+                    {selectedAdmin.status}
+                  </Badge>
                 </div>
               </div>
               <div>
-                <Label className="text-sm font-medium text-gray-600">Assigned Stores</Label>
+                <Label className="text-xs font-medium text-gray-600">Assigned Stores</Label>
                 <div className="flex flex-wrap gap-1 mt-1">
                   {selectedAdmin.stores.map((store: string, index: number) => (
-                    <Badge key={index} variant="outline" className="text-xs">
+                    <Badge key={index} variant="outline" className="text-xs px-1.5 py-0.5">
                       {store}
                     </Badge>
                   ))}
                 </div>
               </div>
               <div>
-                <Label className="text-sm font-medium text-gray-600">Permissions</Label>
+                <Label className="text-xs font-medium text-gray-600">Permissions</Label>
                 <div className="flex flex-wrap gap-1 mt-1">
                   {selectedAdmin.permissions.map((permission: string, index: number) => (
-                    <Badge key={index} variant="outline" className="text-xs bg-green-50 text-green-700">
+                    <Badge key={index} variant="outline" className="text-xs bg-green-50 text-green-700 px-1.5 py-0.5">
                       {availablePermissions.find((p) => p.id === permission)?.label}
                     </Badge>
                   ))}
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label className="text-sm font-medium text-gray-600">Last Login</Label>
-                  <p className="text-sm">{selectedAdmin.lastLogin}</p>
+                  <Label className="text-xs font-medium text-gray-600">Last Login</Label>
+                  <p className="text-xs">{selectedAdmin.lastLogin}</p>
                 </div>
                 <div>
-                  <Label className="text-sm font-medium text-gray-600">Created</Label>
-                  <p className="text-sm">{selectedAdmin.createdAt}</p>
+                  <Label className="text-xs font-medium text-gray-600">Created</Label>
+                  <p className="text-xs">{selectedAdmin.createdAt}</p>
                 </div>
               </div>
             </div>
           )}
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsViewDialogOpen(false)}>
+            <Button variant="outline" onClick={() => setIsViewDialogOpen(false)} className="h-7 text-xs px-3">
               Close
             </Button>
           </DialogFooter>
@@ -463,57 +475,57 @@ export default function AdminManagementPage() {
 
       {/* Analytics Dialog */}
       <Dialog open={isAnalyticsDialogOpen} onOpenChange={setIsAnalyticsDialogOpen}>
-        <DialogContent className="sm:max-w-[700px]">
+        <DialogContent className="sm:max-w-[600px]">
           <DialogHeader>
-            <DialogTitle>Admin Analytics - {selectedAdmin?.name}</DialogTitle>
-            <DialogDescription>Performance metrics and store management overview</DialogDescription>
+            <DialogTitle className="text-base">Admin Analytics - {selectedAdmin?.name}</DialogTitle>
+            <DialogDescription className="text-xs">Performance metrics and store management overview</DialogDescription>
           </DialogHeader>
           {selectedAdmin && (
-            <div className="space-y-6">
-              <div className="grid grid-cols-4 gap-4">
+            <div className="space-y-4">
+              <div className="grid grid-cols-4 gap-3">
                 <Card>
-                  <CardContent className="p-4">
-                    <div className="text-2xl font-bold text-blue-600">{selectedAdmin.totalProducts}</div>
-                    <div className="text-sm text-gray-600">Products</div>
+                  <CardContent className="p-3">
+                    <div className="text-lg font-bold text-blue-600">{selectedAdmin.totalProducts}</div>
+                    <div className="text-xs text-gray-600">Products</div>
                   </CardContent>
                 </Card>
                 <Card>
-                  <CardContent className="p-4">
-                    <div className="text-2xl font-bold text-green-600">{selectedAdmin.totalCustomers}</div>
-                    <div className="text-sm text-gray-600">Customers</div>
+                  <CardContent className="p-3">
+                    <div className="text-lg font-bold text-green-600">{selectedAdmin.totalCustomers}</div>
+                    <div className="text-xs text-gray-600">Customers</div>
                   </CardContent>
                 </Card>
                 <Card>
-                  <CardContent className="p-4">
-                    <div className="text-2xl font-bold text-purple-600">{selectedAdmin.totalCashiers}</div>
-                    <div className="text-sm text-gray-600">Cashiers</div>
+                  <CardContent className="p-3">
+                    <div className="text-lg font-bold text-purple-600">{selectedAdmin.totalCashiers}</div>
+                    <div className="text-xs text-gray-600">Cashiers</div>
                   </CardContent>
                 </Card>
                 <Card>
-                  <CardContent className="p-4">
-                    <div className="text-2xl font-bold text-orange-600">{selectedAdmin.totalOrders}</div>
-                    <div className="text-sm text-gray-600">Orders</div>
+                  <CardContent className="p-3">
+                    <div className="text-lg font-bold text-orange-600">{selectedAdmin.totalOrders}</div>
+                    <div className="text-xs text-gray-600">Orders</div>
                   </CardContent>
                 </Card>
               </div>
               <div>
-                <h4 className="font-medium mb-3">Monthly Revenue</h4>
+                <h4 className="font-medium mb-2 text-sm">Monthly Revenue</h4>
                 <Card>
-                  <CardContent className="p-4">
-                    <div className="text-3xl font-bold text-green-600">
+                  <CardContent className="p-3">
+                    <div className="text-2xl font-bold text-green-600">
                       ₦{selectedAdmin.monthlyRevenue.toLocaleString()}
                     </div>
-                    <div className="text-sm text-gray-600">This month's total revenue</div>
+                    <div className="text-xs text-gray-600">This month's total revenue</div>
                   </CardContent>
                 </Card>
               </div>
               <div>
-                <h4 className="font-medium mb-3">Store Performance</h4>
-                <div className="space-y-2">
+                <h4 className="font-medium mb-2 text-sm">Store Performance</h4>
+                <div className="space-y-1.5">
                   {selectedAdmin.stores.map((store: string, index: number) => (
-                    <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded">
-                      <span className="font-medium">{store}</span>
-                      <div className="flex items-center gap-4 text-sm">
+                    <div key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                      <span className="font-medium text-xs">{store}</span>
+                      <div className="flex items-center gap-3 text-xs">
                         <span>
                           Revenue: ₦
                           {Math.floor(selectedAdmin.monthlyRevenue / selectedAdmin.stores.length).toLocaleString()}
@@ -527,7 +539,7 @@ export default function AdminManagementPage() {
             </div>
           )}
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsAnalyticsDialogOpen(false)}>
+            <Button variant="outline" onClick={() => setIsAnalyticsDialogOpen(false)} className="h-7 text-xs px-3">
               Close
             </Button>
           </DialogFooter>

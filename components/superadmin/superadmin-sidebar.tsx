@@ -66,21 +66,21 @@ export function SuperAdminSidebar({ open, onClose }: SidebarProps) {
       {/* Sidebar */}
       <div
         className={cn(
-          "fixed top-14 left-0 z-40 w-60 h-[calc(100vh-3.5rem)] bg-gray-100 transform transition-transform duration-200 ease-in-out lg:translate-x-0 overflow-y-auto",
+          "fixed top-12 left-0 z-40 w-56 h-[calc(100vh-3rem)] bg-gray-100 transform transition-transform duration-200 ease-in-out lg:translate-x-0 overflow-y-auto",
           open ? "translate-x-0" : "-translate-x-full",
         )}
       >
         <div className="flex flex-col h-full">
           {/* Mobile close button */}
-          <div className="lg:hidden flex justify-end p-3">
-            <Button variant="ghost" size="sm" onClick={onClose} className="text-gray-600 hover:bg-gray-200">
-              <X className="h-4 w-4" />
+          <div className="lg:hidden flex justify-end p-2">
+            <Button variant="ghost" size="sm" onClick={onClose} className="text-gray-600 hover:bg-gray-200 h-6 w-6 p-0">
+              <X className="h-3 w-3" />
             </Button>
           </div>
 
-          <div className="flex-1 px-3 pb-4">
+          <div className="flex-1 px-2 pb-3">
             {/* Main Navigation */}
-            <nav className="space-y-1">
+            <nav className="space-y-0.5">
               {navigation.map((item) => {
                 const isActive =
                   pathname === item.href || (item.href !== "/superadmin" && pathname.startsWith(item.href))
@@ -89,16 +89,18 @@ export function SuperAdminSidebar({ open, onClose }: SidebarProps) {
                     key={item.name}
                     href={item.href}
                     className={cn(
-                      "flex items-center justify-between px-3 py-2 text-sm rounded transition-colors",
-                      isActive ? "bg-gray-800 text-white" : "text-gray-700 hover:bg-gray-200",
+                      "flex items-center justify-between px-2.5 py-1.5 text-sm rounded-md transition-colors",
+                      isActive
+                        ? "bg-gray-800 text-white rounded-lg"
+                        : "text-gray-700 hover:bg-gray-200 hover:rounded-lg",
                     )}
                   >
                     <div className="flex items-center">
-                      <item.icon className="mr-3 h-4 w-4" />
+                      <item.icon className="mr-2.5 h-3.5 w-3.5" />
                       {item.name}
                     </div>
                     {item.badge && (
-                      <span className="bg-gray-600 text-white text-xs px-1.5 py-0.5 rounded">{item.badge}</span>
+                      <span className="bg-gray-600 text-white text-xs px-1.5 py-0.5 rounded-full">{item.badge}</span>
                     )}
                   </Link>
                 )
@@ -106,20 +108,20 @@ export function SuperAdminSidebar({ open, onClose }: SidebarProps) {
             </nav>
 
             {/* User Management */}
-            <div className="mt-6">
+            <div className="mt-4">
               <button
                 onClick={() => setUserManagementOpen(!userManagementOpen)}
-                className="flex items-center w-full px-3 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors"
+                className="flex items-center w-full px-2.5 py-1.5 text-xs font-medium text-gray-500 hover:text-gray-700 transition-colors"
               >
                 {userManagementOpen ? (
-                  <ChevronDown className="mr-2 h-4 w-4" />
+                  <ChevronDown className="mr-1.5 h-3 w-3" />
                 ) : (
-                  <ChevronRight className="mr-2 h-4 w-4" />
+                  <ChevronRight className="mr-1.5 h-3 w-3" />
                 )}
                 User Management
               </button>
               {userManagementOpen && (
-                <div className="mt-1 space-y-1">
+                <div className="mt-0.5 space-y-0.5">
                   {userManagement.map((item) => {
                     const isActive = pathname === item.href
                     return (
@@ -127,11 +129,13 @@ export function SuperAdminSidebar({ open, onClose }: SidebarProps) {
                         key={item.name}
                         href={item.href}
                         className={cn(
-                          "flex items-center px-6 py-2 text-sm rounded transition-colors",
-                          isActive ? "bg-gray-800 text-white" : "text-gray-700 hover:bg-gray-200",
+                          "flex items-center px-5 py-1.5 text-sm rounded-md transition-colors",
+                          isActive
+                            ? "bg-gray-800 text-white rounded-lg"
+                            : "text-gray-700 hover:bg-gray-200 hover:rounded-lg",
                         )}
                       >
-                        <item.icon className="mr-3 h-4 w-4" />
+                        <item.icon className="mr-2.5 h-3.5 w-3.5" />
                         {item.name}
                       </Link>
                     )
@@ -141,20 +145,20 @@ export function SuperAdminSidebar({ open, onClose }: SidebarProps) {
             </div>
 
             {/* System Settings */}
-            <div className="mt-6">
+            <div className="mt-4">
               <button
                 onClick={() => setSystemSettingsOpen(!systemSettingsOpen)}
-                className="flex items-center w-full px-3 py-2 text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors"
+                className="flex items-center w-full px-2.5 py-1.5 text-xs font-medium text-gray-500 hover:text-gray-700 transition-colors"
               >
                 {systemSettingsOpen ? (
-                  <ChevronDown className="mr-2 h-4 w-4" />
+                  <ChevronDown className="mr-1.5 h-3 w-3" />
                 ) : (
-                  <ChevronRight className="mr-2 h-4 w-4" />
+                  <ChevronRight className="mr-1.5 h-3 w-3" />
                 )}
                 System Settings
               </button>
               {systemSettingsOpen && (
-                <div className="mt-1 space-y-1">
+                <div className="mt-0.5 space-y-0.5">
                   {systemSettings.map((item) => {
                     const isActive = pathname === item.href
                     return (
@@ -162,11 +166,13 @@ export function SuperAdminSidebar({ open, onClose }: SidebarProps) {
                         key={item.name}
                         href={item.href}
                         className={cn(
-                          "flex items-center px-6 py-2 text-sm rounded transition-colors",
-                          isActive ? "bg-gray-800 text-white" : "text-gray-700 hover:bg-gray-200",
+                          "flex items-center px-5 py-1.5 text-sm rounded-md transition-colors",
+                          isActive
+                            ? "bg-gray-800 text-white rounded-lg"
+                            : "text-gray-700 hover:bg-gray-200 hover:rounded-lg",
                         )}
                       >
-                        <item.icon className="mr-3 h-4 w-4" />
+                        <item.icon className="mr-2.5 h-3.5 w-3.5" />
                         {item.name}
                       </Link>
                     )

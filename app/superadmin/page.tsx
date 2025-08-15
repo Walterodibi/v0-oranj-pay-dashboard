@@ -1,123 +1,164 @@
 "use client"
+
+import { useState } from "react"
+import { Calendar, Users, TrendingUp, Clock, CheckCircle, AlertCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Badge } from "@/components/ui/badge"
+import { SuperAdminChart } from "@/components/superadmin/superadmin-chart"
+import { SuperAdminBreakdown } from "@/components/superadmin/superadmin-breakdown"
 
 export default function SuperAdminDashboard() {
+  const [selectedPeriod, setSelectedPeriod] = useState("today")
+
+  const tasks = [
+    {
+      id: 1,
+      title: "Review pending admin applications",
+      description: "3 new applications waiting for approval",
+      priority: "high",
+      dueDate: "Today",
+      completed: false,
+      icon: Users,
+    },
+    {
+      id: 2,
+      title: "Update payment gateway settings",
+      description: "Configure new payment methods for stores",
+      priority: "medium",
+      dueDate: "Tomorrow",
+      completed: false,
+      icon: CheckCircle,
+    },
+    {
+      id: 3,
+      title: "Generate monthly revenue report",
+      description: "Compile data from all stores and admins",
+      priority: "low",
+      dueDate: "This week",
+      completed: true,
+      icon: TrendingUp,
+    },
+    {
+      id: 4,
+      title: "System maintenance scheduled",
+      description: "Backup database and update security patches",
+      priority: "high",
+      dueDate: "Friday",
+      completed: false,
+      icon: AlertCircle,
+    },
+  ]
+
+  const getPriorityColor = (priority: string) => {
+    switch (priority) {
+      case "high":
+        return "bg-red-100 text-red-700"
+      case "medium":
+        return "bg-yellow-100 text-yellow-700"
+      case "low":
+        return "bg-green-100 text-green-700"
+      default:
+        return "bg-gray-100 text-gray-700"
+    }
+  }
+
   return (
-    <div className="p-6">
+    <div className="p-4">
       {/* Header */}
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-4">
-          <Select defaultValue="last-30-days">
-            <SelectTrigger className="w-40 h-8 text-sm">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="last-30-days">Last 30 days</SelectItem>
-              <SelectItem value="today">Today</SelectItem>
-              <SelectItem value="yesterday">Yesterday</SelectItem>
-              <SelectItem value="last-7-days">Last 7 days</SelectItem>
-            </SelectContent>
-          </Select>
-          <span className="text-sm text-gray-600">All channels</span>
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-            <span className="text-sm text-gray-600">0 live visitors</span>
+      <div className="flex items-center justify-between mb-3">
+        <div>
+          <h1 className="text-lg font-medium text-gray-900">Dashboard</h1>
+          <div className="flex items-center gap-2 mt-1">
+            <Calendar className="h-3 w-3 text-gray-500" />
+            <span className="text-xs text-gray-600">Jan 16, 2024</span>
+            <div className="flex items-center gap-1 ml-4">
+              <div className="w-1.5 h-1.5 bg-green-500 rounded-full"></div>
+              <span className="text-xs text-gray-600">12 live visitors right now</span>
+            </div>
           </div>
         </div>
-        <div className="text-sm text-gray-600">Next payout: ₦0.00</div>
-      </div>
-
-      {/* Stats - Compact */}
-      <div className="grid grid-cols-4 gap-4 mb-6">
-        <div className="bg-white p-4 rounded border">
-          <div className="text-xs text-gray-600 mb-1">Sessions</div>
-          <div className="text-xl font-semibold">193</div>
-          <div className="text-xs text-green-600">↗ 3%</div>
-        </div>
-        <div className="bg-white p-4 rounded border">
-          <div className="text-xs text-gray-600 mb-1">Total sales</div>
-          <div className="text-xl font-semibold">NGN 0</div>
-          <div className="text-xs text-gray-500">—</div>
-        </div>
-        <div className="bg-white p-4 rounded border">
-          <div className="text-xs text-gray-600 mb-1">Orders</div>
-          <div className="text-xl font-semibold">0</div>
-          <div className="text-xs text-gray-500">—</div>
-        </div>
-        <div className="bg-white p-4 rounded border">
-          <div className="text-xs text-gray-600 mb-1">Conversion rate</div>
-          <div className="text-xl font-semibold">0%</div>
-          <div className="text-xs text-gray-500">—</div>
+        <div className="flex items-center gap-1.5">
+          <Button variant="outline" size="sm" className="h-7 text-xs bg-transparent px-2">
+            <Calendar className="mr-1 h-2.5 w-2.5" />
+            Today
+          </Button>
+          <Button variant="outline" size="sm" className="h-7 text-xs bg-transparent px-2">
+            Export
+          </Button>
         </div>
       </div>
 
-      {/* Task Cards - More compact */}
-      <div className="space-y-4">
-        <div className="bg-white p-4 rounded border">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-3">
-              <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center text-white text-xs">
-                ✓
-              </div>
-              <span className="text-sm text-gray-600">2 of 6 tasks complete</span>
-            </div>
-            <div className="w-16 h-12 bg-gradient-to-r from-green-100 to-green-200 rounded flex items-center justify-center">
-              <div className="text-green-600 text-lg">📊</div>
-            </div>
+      {/* Stats - Ultra compact */}
+      <div className="grid grid-cols-4 gap-3 mb-3">
+        <div className="bg-white p-2 rounded border">
+          <div className="text-xs text-gray-600">Total Revenue</div>
+          <div className="text-base font-bold">₦8,540,000</div>
+          <div className="flex items-center text-xs text-green-600 mt-0.5">
+            <TrendingUp className="h-2.5 w-2.5 mr-1" />
+            +12.5%
           </div>
-          <h3 className="text-base font-medium text-gray-900 mb-2">Get your first 10 sales</h3>
-          <p className="text-sm text-gray-600 mb-3">
-            Consider the opportunities presented below to get more visitors to your website, build trust with your
-            customers, and start making sales.
-          </p>
-          <div className="flex items-center justify-between">
-            <div className="text-sm text-gray-600">Up next: Drive traffic with Pinterest</div>
-            <Button variant="outline" size="sm" className="h-8 text-sm bg-transparent">
-              Resume guide
-            </Button>
-          </div>
+        </div>
+        <div className="bg-white p-2 rounded border">
+          <div className="text-xs text-gray-600">Active Stores</div>
+          <div className="text-base font-bold">12</div>
+          <div className="text-xs text-gray-500">3 regions</div>
+        </div>
+        <div className="bg-white p-2 rounded border">
+          <div className="text-xs text-gray-600">Total Orders</div>
+          <div className="text-base font-bold">426</div>
+          <div className="text-xs text-gray-500">Today</div>
+        </div>
+        <div className="bg-white p-2 rounded border">
+          <div className="text-xs text-gray-600">Active Admins</div>
+          <div className="text-base font-bold">8</div>
+          <div className="text-xs text-gray-500">Online now</div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+        {/* Chart */}
+        <div className="lg:col-span-2">
+          <SuperAdminChart />
         </div>
 
-        <div className="bg-white p-4 rounded border">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-3">
-              <div className="w-5 h-5 bg-orange-500 rounded-full flex items-center justify-center text-white text-xs">
-                8
-              </div>
-              <span className="text-sm text-gray-600">8 of 9 tasks complete</span>
-            </div>
-            <div className="w-16 h-12 bg-gradient-to-r from-orange-100 to-orange-200 rounded flex items-center justify-center">
-              <div className="text-orange-600 text-lg">🛠️</div>
-            </div>
+        {/* Tasks */}
+        <div className="bg-white rounded border">
+          <div className="p-3 border-b">
+            <h3 className="text-sm font-medium">Tasks & Alerts</h3>
+            <p className="text-xs text-gray-600">Important items requiring attention</p>
           </div>
-          <h3 className="text-base font-medium text-gray-900 mb-2">Setup guide</h3>
-          <p className="text-sm text-gray-600 mb-3">Use this personalized guide to get your store up and running.</p>
-          <div className="flex items-center justify-between">
-            <div className="text-sm text-gray-600">Up next: Place a test order</div>
-            <Button variant="outline" size="sm" className="h-8 text-sm bg-transparent">
-              Resume guide
-            </Button>
+          <div className="p-3 space-y-2">
+            {tasks.map((task) => (
+              <div key={task.id} className="flex items-start gap-2 p-2 rounded hover:bg-gray-50">
+                <div className={`p-1 rounded ${task.completed ? "bg-green-100" : "bg-gray-100"}`}>
+                  <task.icon className={`h-3 w-3 ${task.completed ? "text-green-600" : "text-gray-600"}`} />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2">
+                    <h4
+                      className={`text-xs font-medium ${task.completed ? "line-through text-gray-500" : "text-gray-900"}`}
+                    >
+                      {task.title}
+                    </h4>
+                    <Badge className={`${getPriorityColor(task.priority)} text-xs px-1.5 py-0.5`}>
+                      {task.priority}
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-gray-600 mt-0.5">{task.description}</p>
+                  <div className="flex items-center gap-1 mt-1">
+                    <Clock className="h-2.5 w-2.5 text-gray-400" />
+                    <span className="text-xs text-gray-500">{task.dueDate}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
+      </div>
 
-        <div className="bg-white p-4 rounded border">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-3">
-              <div className="w-5 h-5 bg-yellow-500 rounded-full flex items-center justify-center text-white text-xs">
-                2
-              </div>
-              <span className="text-sm text-gray-600">2 of 5 tasks complete</span>
-            </div>
-            <div className="w-16 h-12 bg-gradient-to-r from-yellow-100 to-yellow-200 rounded flex items-center justify-center">
-              <div className="text-yellow-600 text-lg">📈</div>
-            </div>
-          </div>
-          <h3 className="text-base font-medium text-gray-900 mb-2">Improve your conversion rate</h3>
-          <p className="text-sm text-gray-600 mb-3">
-            Increase the percentage of visitors who purchase something from your online store.
-          </p>
-        </div>
+      {/* Bottom section */}
+      <div className="mt-3">
+        <SuperAdminBreakdown />
       </div>
     </div>
   )
