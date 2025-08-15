@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Search, Edit, Trash2, MoreHorizontal, UserPlus, Eye } from "lucide-react"
+import { Search, Edit, Trash2, MoreHorizontal, UserPlus, Eye, BarChart3 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
@@ -19,29 +19,39 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "@/components/ui/use-toast"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 
-// Mock admin data
+// Mock admin data with detailed relationships
 const admins = [
   {
     id: 1,
     name: "Sarah Johnson",
     email: "sarah.johnson@oranjpay.com",
     role: "Store Manager",
-    stores: ["Main Store", "Branch Store"],
+    stores: ["Main Store"],
     status: "Active",
     lastLogin: "2024-01-15 10:30 AM",
     permissions: ["products", "inventory", "users", "analytics"],
     createdAt: "2023-06-15",
+    totalProducts: 45,
+    totalCustomers: 234,
+    totalCashiers: 3,
+    monthlyRevenue: 2450000,
+    totalOrders: 156,
   },
   {
     id: 2,
     name: "Michael Chen",
     email: "michael.chen@oranjpay.com",
     role: "Regional Manager",
-    stores: ["All Stores"],
+    stores: ["Branch Store", "Mall Kiosk"],
     status: "Active",
     lastLogin: "2024-01-15 09:15 AM",
     permissions: ["products", "inventory", "users", "analytics", "settings"],
     createdAt: "2023-08-20",
+    totalProducts: 67,
+    totalCustomers: 189,
+    totalCashiers: 5,
+    monthlyRevenue: 3200000,
+    totalOrders: 203,
   },
   {
     id: 3,
@@ -53,6 +63,11 @@ const admins = [
     lastLogin: "2024-01-10 02:45 PM",
     permissions: ["products", "inventory"],
     createdAt: "2023-09-10",
+    totalProducts: 23,
+    totalCustomers: 98,
+    totalCashiers: 2,
+    monthlyRevenue: 890000,
+    totalOrders: 67,
   },
 ]
 
@@ -72,6 +87,7 @@ export default function AdminManagementPage() {
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false)
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
   const [isViewDialogOpen, setIsViewDialogOpen] = useState(false)
+  const [isAnalyticsDialogOpen, setIsAnalyticsDialogOpen] = useState(false)
   const [newAdmin, setNewAdmin] = useState({
     name: "",
     email: "",
@@ -93,7 +109,7 @@ export default function AdminManagementPage() {
       case "Active":
         return "bg-green-100 text-green-700 border-green-200"
       case "Inactive":
-        return "bg-red-100 text-red-700 border-red-200"
+        return "bg-gray-100 text-gray-700 border-gray-200"
       default:
         return "bg-gray-100 text-gray-700 border-gray-200"
     }
@@ -118,6 +134,11 @@ export default function AdminManagementPage() {
     setIsViewDialogOpen(true)
   }
 
+  const handleViewAnalytics = (admin: any) => {
+    setSelectedAdmin(admin)
+    setIsAnalyticsDialogOpen(true)
+  }
+
   const handleDeleteAdmin = (admin: any) => {
     toast({
       title: "Admin Deleted",
@@ -134,7 +155,7 @@ export default function AdminManagementPage() {
           <h1 className="text-2xl font-semibold">Admin Management</h1>
           <p className="text-gray-600">Manage admin users and their permissions across all stores</p>
         </div>
-        <Button className="bg-orange-500 hover:bg-orange-600" onClick={() => setIsCreateDialogOpen(true)}>
+        <Button className="bg-gray-900 hover:bg-gray-800 text-white" onClick={() => setIsCreateDialogOpen(true)}>
           <UserPlus className="mr-2 h-4 w-4" />
           Add Admin
         </Button>
@@ -142,7 +163,7 @@ export default function AdminManagementPage() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="bg-white">
+        <Card className="bg-white border border-gray-200">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-gray-600">Total Admins</CardTitle>
           </CardHeader>
@@ -151,7 +172,7 @@ export default function AdminManagementPage() {
             <div className="text-xs text-gray-500">Across all stores</div>
           </CardContent>
         </Card>
-        <Card className="bg-white">
+        <Card className="bg-white border border-gray-200">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-gray-600">Active Admins</CardTitle>
           </CardHeader>
@@ -162,7 +183,7 @@ export default function AdminManagementPage() {
             <div className="text-xs text-gray-500">Currently online</div>
           </CardContent>
         </Card>
-        <Card className="bg-white">
+        <Card className="bg-white border border-gray-200">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-gray-600">Store Managers</CardTitle>
           </CardHeader>
@@ -173,7 +194,7 @@ export default function AdminManagementPage() {
             <div className="text-xs text-gray-500">Managing individual stores</div>
           </CardContent>
         </Card>
-        <Card className="bg-white">
+        <Card className="bg-white border border-gray-200">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-gray-600">Regional Managers</CardTitle>
           </CardHeader>
@@ -187,18 +208,18 @@ export default function AdminManagementPage() {
       </div>
 
       {/* Search and Filters */}
-      <div className="flex items-center gap-4 p-4 bg-white rounded-lg border">
+      <div className="flex items-center gap-4 p-4 bg-white rounded-lg border border-gray-200">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
           <Input
             placeholder="Search admins..."
-            className="pl-10"
+            className="pl-10 border-gray-300"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
         <Select>
-          <SelectTrigger className="w-40">
+          <SelectTrigger className="w-40 border-gray-300">
             <SelectValue placeholder="All Roles" />
           </SelectTrigger>
           <SelectContent>
@@ -209,7 +230,7 @@ export default function AdminManagementPage() {
           </SelectContent>
         </Select>
         <Select>
-          <SelectTrigger className="w-32">
+          <SelectTrigger className="w-32 border-gray-300">
             <SelectValue placeholder="Status" />
           </SelectTrigger>
           <SelectContent>
@@ -221,76 +242,97 @@ export default function AdminManagementPage() {
       </div>
 
       {/* Admin Table */}
-      <Card className="bg-white">
-        <CardHeader>
-          <CardTitle>Admin Users ({filteredAdmins.length})</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b text-left">
-                  <th className="pb-3 text-sm font-medium text-gray-600">Admin</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">Role</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">Stores</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">Status</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">Last Login</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">Actions</th>
+      <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+        <div className="px-6 py-4 border-b border-gray-200">
+          <h3 className="text-lg font-medium">Admin Users ({filteredAdmins.length})</h3>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead className="bg-gray-50 border-b border-gray-200">
+              <tr>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Admin
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Stores
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Status
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Performance
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Last Login
+                </th>
+                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody className="bg-white divide-y divide-gray-200">
+              {filteredAdmins.map((admin) => (
+                <tr key={admin.id} className="hover:bg-gray-50">
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div>
+                      <div className="text-sm font-medium text-gray-900">{admin.name}</div>
+                      <div className="text-sm text-gray-500">{admin.email}</div>
+                    </div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200 text-xs">
+                      {admin.role}
+                    </Badge>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="text-sm">
+                      {admin.stores.length > 1 ? `${admin.stores.length} stores` : admin.stores[0]}
+                    </div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <Badge className={`${getStatusColor(admin.status)} text-xs`}>{admin.status}</Badge>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="text-sm">
+                      <div className="font-medium">₦{admin.monthlyRevenue.toLocaleString()}</div>
+                      <div className="text-gray-500">{admin.totalOrders} orders</div>
+                    </div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{admin.lastLogin}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="sm">
+                          <MoreHorizontal className="h-4 w-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={() => handleViewAdmin(admin)}>
+                          <Eye className="mr-2 h-4 w-4" />
+                          View Details
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleViewAnalytics(admin)}>
+                          <BarChart3 className="mr-2 h-4 w-4" />
+                          View Analytics
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleEditAdmin(admin)}>
+                          <Edit className="mr-2 h-4 w-4" />
+                          Edit
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleDeleteAdmin(admin)} className="text-red-600">
+                          <Trash2 className="mr-2 h-4 w-4" />
+                          Delete
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </td>
                 </tr>
-              </thead>
-              <tbody>
-                {filteredAdmins.map((admin) => (
-                  <tr key={admin.id} className="border-b hover:bg-gray-50">
-                    <td className="py-4">
-                      <div>
-                        <div className="font-medium">{admin.name}</div>
-                        <div className="text-sm text-gray-500">{admin.email}</div>
-                      </div>
-                    </td>
-                    <td className="py-4">
-                      <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
-                        {admin.role}
-                      </Badge>
-                    </td>
-                    <td className="py-4">
-                      <div className="text-sm">
-                        {admin.stores.length > 1 ? `${admin.stores.length} stores` : admin.stores[0]}
-                      </div>
-                    </td>
-                    <td className="py-4">
-                      <Badge className={`${getStatusColor(admin.status)} text-xs`}>{admin.status}</Badge>
-                    </td>
-                    <td className="py-4 text-sm text-gray-600">{admin.lastLogin}</td>
-                    <td className="py-4">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="sm">
-                            <MoreHorizontal className="h-4 w-4" />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem onClick={() => handleViewAdmin(admin)}>
-                            <Eye className="mr-2 h-4 w-4" />
-                            View Details
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handleEditAdmin(admin)}>
-                            <Edit className="mr-2 h-4 w-4" />
-                            Edit
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handleDeleteAdmin(admin)} className="text-red-600">
-                            <Trash2 className="mr-2 h-4 w-4" />
-                            Delete
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </CardContent>
-      </Card>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
 
       {/* Create Admin Dialog */}
       <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
@@ -369,7 +411,7 @@ export default function AdminManagementPage() {
             <Button variant="outline" onClick={() => setIsCreateDialogOpen(false)}>
               Cancel
             </Button>
-            <Button onClick={handleCreateAdmin} className="bg-orange-500 hover:bg-orange-600">
+            <Button onClick={handleCreateAdmin} className="bg-gray-900 hover:bg-gray-800 text-white">
               Create Admin
             </Button>
           </DialogFooter>
@@ -438,6 +480,79 @@ export default function AdminManagementPage() {
           )}
           <DialogFooter>
             <Button variant="outline" onClick={() => setIsViewDialogOpen(false)}>
+              Close
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Analytics Dialog */}
+      <Dialog open={isAnalyticsDialogOpen} onOpenChange={setIsAnalyticsDialogOpen}>
+        <DialogContent className="sm:max-w-[700px]">
+          <DialogHeader>
+            <DialogTitle>Admin Analytics - {selectedAdmin?.name}</DialogTitle>
+            <DialogDescription>Performance metrics and store management overview</DialogDescription>
+          </DialogHeader>
+          {selectedAdmin && (
+            <div className="space-y-6">
+              <div className="grid grid-cols-4 gap-4">
+                <Card>
+                  <CardContent className="p-4">
+                    <div className="text-2xl font-bold text-blue-600">{selectedAdmin.totalProducts}</div>
+                    <div className="text-sm text-gray-600">Products</div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="p-4">
+                    <div className="text-2xl font-bold text-green-600">{selectedAdmin.totalCustomers}</div>
+                    <div className="text-sm text-gray-600">Customers</div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="p-4">
+                    <div className="text-2xl font-bold text-purple-600">{selectedAdmin.totalCashiers}</div>
+                    <div className="text-sm text-gray-600">Cashiers</div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="p-4">
+                    <div className="text-2xl font-bold text-orange-600">{selectedAdmin.totalOrders}</div>
+                    <div className="text-sm text-gray-600">Orders</div>
+                  </CardContent>
+                </Card>
+              </div>
+              <div>
+                <h4 className="font-medium mb-3">Monthly Revenue</h4>
+                <Card>
+                  <CardContent className="p-4">
+                    <div className="text-3xl font-bold text-green-600">
+                      ₦{selectedAdmin.monthlyRevenue.toLocaleString()}
+                    </div>
+                    <div className="text-sm text-gray-600">This month's total revenue</div>
+                  </CardContent>
+                </Card>
+              </div>
+              <div>
+                <h4 className="font-medium mb-3">Store Performance</h4>
+                <div className="space-y-2">
+                  {selectedAdmin.stores.map((store: string, index: number) => (
+                    <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                      <span className="font-medium">{store}</span>
+                      <div className="flex items-center gap-4 text-sm">
+                        <span>
+                          Revenue: ₦
+                          {Math.floor(selectedAdmin.monthlyRevenue / selectedAdmin.stores.length).toLocaleString()}
+                        </span>
+                        <span>Orders: {Math.floor(selectedAdmin.totalOrders / selectedAdmin.stores.length)}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setIsAnalyticsDialogOpen(false)}>
               Close
             </Button>
           </DialogFooter>
