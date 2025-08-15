@@ -1,7 +1,6 @@
 "use client"
 
 import type React from "react"
-
 import { useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { Suspense } from "react"
@@ -97,7 +96,7 @@ export default function SuperAdminLayout({
         </Suspense>
 
         {/* Main content */}
-        <main className="flex-1 lg:ml-64">{children}</main>
+        <main className="flex-1 lg:ml-64 bg-gray-50">{children}</main>
       </div>
     </div>
   )

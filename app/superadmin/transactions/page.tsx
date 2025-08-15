@@ -1,11 +1,10 @@
 "use client"
 
 import { useState } from "react"
-import { Search, Download, Filter, Eye, Calendar, TrendingUp } from "lucide-react"
+import { Search, Eye, Calendar, TrendingUp } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 
@@ -50,20 +49,6 @@ const transactions = [
     date: "2024-01-15 01:30 PM",
     items: [{ name: "Whisky", quantity: 1, price: 5000 }],
   },
-  {
-    id: "TXN-004",
-    store: "Main Store",
-    cashier: "John Doe",
-    customer: "David Brown",
-    amount: 8500,
-    paymentMethod: "Bank Transfer",
-    status: "Completed",
-    date: "2024-01-14 03:15 PM",
-    items: [
-      { name: "Coca-Cola", quantity: 10, price: 250 },
-      { name: "Chivita Juice", quantity: 12, price: 500 },
-    ],
-  },
 ]
 
 export default function TransactionsPage() {
@@ -87,18 +72,18 @@ export default function TransactionsPage() {
     return matchesSearch && matchesStore && matchesStatus && matchesPaymentMethod
   })
 
-  const getStatusColor = (status: string) => {
+  const getStatusBadge = (status: string) => {
     switch (status) {
       case "Completed":
-        return "bg-green-100 text-green-700 border-green-200"
+        return <Badge className="bg-green-100 text-green-800 border-green-200 hover:bg-green-100">Completed</Badge>
       case "Pending":
-        return "bg-yellow-100 text-yellow-700 border-yellow-200"
+        return <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 hover:bg-yellow-100">Pending</Badge>
       case "Refunded":
-        return "bg-red-100 text-red-700 border-red-200"
+        return <Badge className="bg-red-100 text-red-800 border-red-200 hover:bg-red-100">Refunded</Badge>
       case "Cancelled":
-        return "bg-gray-100 text-gray-700 border-gray-200"
+        return <Badge variant="secondary">Cancelled</Badge>
       default:
-        return "bg-gray-100 text-gray-700 border-gray-200"
+        return <Badge variant="secondary">{status}</Badge>
     }
   }
 
@@ -111,83 +96,65 @@ export default function TransactionsPage() {
   const completedTransactions = transactions.filter((t) => t.status === "Completed").length
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-semibold">Transactions</h1>
-          <p className="text-gray-600">Monitor all transactions across stores in real-time</p>
+          <h1 className="text-2xl font-semibold text-gray-900">Transactions</h1>
         </div>
-        <div className="flex gap-2">
-          <Button variant="outline">
+        <div className="flex items-center gap-3">
+          <Button variant="outline" size="sm">
             <Calendar className="mr-2 h-4 w-4" />
-            Date Range
+            Today
           </Button>
-          <Button variant="outline">
-            <Download className="mr-2 h-4 w-4" />
+          <Button variant="outline" size="sm">
             Export
           </Button>
         </div>
       </div>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="bg-white">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Total Transactions</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{transactions.length}</div>
-            <div className="text-xs text-gray-500">All time</div>
-          </CardContent>
-        </Card>
-        <Card className="bg-white">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Total Revenue</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-green-600">₦{totalRevenue.toLocaleString()}</div>
-            <div className="flex items-center text-xs text-green-600 mt-1">
-              <TrendingUp className="h-3 w-3 mr-1" />
-              +12.5% from last month
-            </div>
-          </CardContent>
-        </Card>
-        <Card className="bg-white">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Completed</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-blue-600">{completedTransactions}</div>
-            <div className="text-xs text-gray-500">Successful transactions</div>
-          </CardContent>
-        </Card>
-        <Card className="bg-white">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Average Value</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-purple-600">
-              ₦{Math.round(totalRevenue / transactions.length).toLocaleString()}
-            </div>
-            <div className="text-xs text-gray-500">Per transaction</div>
-          </CardContent>
-        </Card>
+      {/* Stats */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+        <div className="bg-white p-6 border border-gray-200 rounded-lg">
+          <div className="text-sm font-medium text-gray-500">Total transactions</div>
+          <div className="text-2xl font-semibold text-gray-900 mt-1">{transactions.length}</div>
+          <div className="text-sm text-gray-500 mt-1">—</div>
+        </div>
+        <div className="bg-white p-6 border border-gray-200 rounded-lg">
+          <div className="text-sm font-medium text-gray-500">Total revenue</div>
+          <div className="text-2xl font-semibold text-gray-900 mt-1">₦{totalRevenue.toLocaleString()}</div>
+          <div className="flex items-center text-sm text-green-600 mt-1">
+            <TrendingUp className="h-3 w-3 mr-1" />
+            +12.5%
+          </div>
+        </div>
+        <div className="bg-white p-6 border border-gray-200 rounded-lg">
+          <div className="text-sm font-medium text-gray-500">Completed</div>
+          <div className="text-2xl font-semibold text-gray-900 mt-1">{completedTransactions}</div>
+          <div className="text-sm text-gray-500 mt-1">—</div>
+        </div>
+        <div className="bg-white p-6 border border-gray-200 rounded-lg">
+          <div className="text-sm font-medium text-gray-500">Average value</div>
+          <div className="text-2xl font-semibold text-gray-900 mt-1">
+            ₦{Math.round(totalRevenue / transactions.length).toLocaleString()}
+          </div>
+          <div className="text-sm text-gray-500 mt-1">—</div>
+        </div>
       </div>
 
-      {/* Search and Filters */}
-      <div className="flex items-center gap-4 p-4 bg-white rounded-lg border">
-        <div className="relative flex-1">
+      {/* Filters */}
+      <div className="flex items-center gap-4 mb-6">
+        <div className="relative flex-1 max-w-sm">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
           <Input
             placeholder="Search transactions..."
-            className="pl-10"
+            className="pl-10 border-gray-300 focus:border-gray-500 focus:ring-gray-500"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
         <Select value={selectedStore} onValueChange={setSelectedStore}>
-          <SelectTrigger className="w-40">
+          <SelectTrigger className="w-40 border-gray-300">
             <SelectValue placeholder="Store" />
           </SelectTrigger>
           <SelectContent>
@@ -198,7 +165,7 @@ export default function TransactionsPage() {
           </SelectContent>
         </Select>
         <Select value={selectedStatus} onValueChange={setSelectedStatus}>
-          <SelectTrigger className="w-32">
+          <SelectTrigger className="w-32 border-gray-300">
             <SelectValue placeholder="Status" />
           </SelectTrigger>
           <SelectContent>
@@ -210,7 +177,7 @@ export default function TransactionsPage() {
           </SelectContent>
         </Select>
         <Select value={selectedPaymentMethod} onValueChange={setSelectedPaymentMethod}>
-          <SelectTrigger className="w-40">
+          <SelectTrigger className="w-40 border-gray-300">
             <SelectValue placeholder="Payment" />
           </SelectTrigger>
           <SelectContent>
@@ -221,68 +188,71 @@ export default function TransactionsPage() {
             <SelectItem value="Bank Transfer">Bank Transfer</SelectItem>
           </SelectContent>
         </Select>
-        <Button variant="outline">
-          <Filter className="mr-2 h-4 w-4" />
-          More Filters
-        </Button>
       </div>
 
       {/* Transactions Table */}
-      <Card className="bg-white">
-        <CardHeader>
-          <CardTitle>Transactions ({filteredTransactions.length})</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b text-left">
-                  <th className="pb-3 text-sm font-medium text-gray-600">Transaction ID</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">Store</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">Cashier</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">Customer</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">Amount</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">Payment Method</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">Status</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">Date</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">Actions</th>
+      <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead className="bg-gray-50 border-b border-gray-200">
+              <tr>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <input type="checkbox" className="rounded border-gray-300" />
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Transaction
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Customer
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Total
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Payment status
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Items
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Store
+                </th>
+                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody className="bg-white divide-y divide-gray-200">
+              {filteredTransactions.map((transaction) => (
+                <tr key={transaction.id} className="hover:bg-gray-50">
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <input type="checkbox" className="rounded border-gray-300" />
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="text-sm font-medium text-gray-900">{transaction.id}</div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{transaction.date}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{transaction.customer}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                    ₦{transaction.amount.toLocaleString()}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">{getStatusBadge(transaction.status)}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    {transaction.items.length} items
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{transaction.store}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                    <Button variant="ghost" size="sm" onClick={() => handleViewTransaction(transaction)}>
+                      <Eye className="h-4 w-4" />
+                    </Button>
+                  </td>
                 </tr>
-              </thead>
-              <tbody>
-                {filteredTransactions.map((transaction) => (
-                  <tr key={transaction.id} className="border-b hover:bg-gray-50">
-                    <td className="py-4">
-                      <div className="font-mono text-sm font-medium">{transaction.id}</div>
-                    </td>
-                    <td className="py-4">
-                      <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
-                        {transaction.store}
-                      </Badge>
-                    </td>
-                    <td className="py-4 text-sm">{transaction.cashier}</td>
-                    <td className="py-4 text-sm">{transaction.customer}</td>
-                    <td className="py-4 font-medium">₦{transaction.amount.toLocaleString()}</td>
-                    <td className="py-4">
-                      <Badge variant="outline" className="text-xs">
-                        {transaction.paymentMethod}
-                      </Badge>
-                    </td>
-                    <td className="py-4">
-                      <Badge className={`${getStatusColor(transaction.status)} text-xs`}>{transaction.status}</Badge>
-                    </td>
-                    <td className="py-4 text-sm text-gray-600">{transaction.date}</td>
-                    <td className="py-4">
-                      <Button variant="ghost" size="sm" onClick={() => handleViewTransaction(transaction)}>
-                        <Eye className="h-4 w-4" />
-                      </Button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </CardContent>
-      </Card>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
 
       {/* Transaction Details Dialog */}
       <Dialog open={isDetailsOpen} onOpenChange={setIsDetailsOpen}>
@@ -300,9 +270,7 @@ export default function TransactionsPage() {
                 </div>
                 <div>
                   <label className="text-sm font-medium text-gray-600">Status</label>
-                  <Badge className={`${getStatusColor(selectedTransaction.status)} text-xs mt-1`}>
-                    {selectedTransaction.status}
-                  </Badge>
+                  <div className="mt-1">{getStatusBadge(selectedTransaction.status)}</div>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">

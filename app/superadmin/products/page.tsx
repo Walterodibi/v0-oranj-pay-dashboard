@@ -1,11 +1,10 @@
 "use client"
 
 import { useState } from "react"
-import { Search, Plus, Edit, Trash2, MoreHorizontal, Package, Eye, Copy } from "lucide-react"
+import { Search, Plus, Edit, Trash2, MoreHorizontal, Eye, Copy } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { toast } from "@/components/ui/use-toast"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
@@ -93,16 +92,16 @@ export default function ProductsPage() {
     return matchesSearch && matchesCategory && matchesStatus && matchesStore
   })
 
-  const getStatusColor = (status: string) => {
+  const getStatusBadge = (status: string) => {
     switch (status) {
       case "Active":
-        return "bg-green-100 text-green-700 border-green-200"
+        return <Badge className="bg-green-100 text-green-800 border-green-200 hover:bg-green-100">Active</Badge>
       case "Low Stock":
-        return "bg-yellow-100 text-yellow-700 border-yellow-200"
+        return <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 hover:bg-yellow-100">Low Stock</Badge>
       case "Out of Stock":
-        return "bg-red-100 text-red-700 border-red-200"
+        return <Badge className="bg-red-100 text-red-800 border-red-200 hover:bg-red-100">Out of Stock</Badge>
       default:
-        return "bg-gray-100 text-gray-700 border-gray-200"
+        return <Badge variant="secondary">{status}</Badge>
     }
   }
 
@@ -122,78 +121,39 @@ export default function ProductsPage() {
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-semibold">Products</h1>
-          <p className="text-gray-600">Manage products across all stores from one central location</p>
+          <h1 className="text-2xl font-semibold text-gray-900">Products</h1>
         </div>
-        <Button className="bg-orange-500 hover:bg-orange-600">
-          <Plus className="mr-2 h-4 w-4" />
-          Add Product
-        </Button>
+        <div className="flex items-center gap-3">
+          <Button variant="outline" size="sm">
+            Export
+          </Button>
+          <Button variant="outline" size="sm">
+            Import
+          </Button>
+          <Button className="bg-gray-900 hover:bg-gray-800 text-white">
+            <Plus className="mr-2 h-4 w-4" />
+            Add product
+          </Button>
+        </div>
       </div>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="bg-white">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Total Products</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{products.length}</div>
-            <div className="text-xs text-gray-500">Across all stores</div>
-          </CardContent>
-        </Card>
-        <Card className="bg-white">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Active Products</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-green-600">
-              {products.filter((p) => p.status === "Active").length}
-            </div>
-            <div className="text-xs text-gray-500">Available for sale</div>
-          </CardContent>
-        </Card>
-        <Card className="bg-white">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Low Stock</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-yellow-600">
-              {products.filter((p) => p.status === "Low Stock").length}
-            </div>
-            <div className="text-xs text-gray-500">Need restocking</div>
-          </CardContent>
-        </Card>
-        <Card className="bg-white">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-gray-600">Out of Stock</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-red-600">
-              {products.filter((p) => p.status === "Out of Stock").length}
-            </div>
-            <div className="text-xs text-gray-500">Require immediate attention</div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Search and Filters */}
-      <div className="flex items-center gap-4 p-4 bg-white rounded-lg border">
-        <div className="relative flex-1">
+      {/* Filters */}
+      <div className="flex items-center gap-4 mb-6">
+        <div className="relative flex-1 max-w-sm">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
           <Input
             placeholder="Search products..."
-            className="pl-10"
+            className="pl-10 border-gray-300 focus:border-gray-500 focus:ring-gray-500"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
         <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-          <SelectTrigger className="w-40">
+          <SelectTrigger className="w-40 border-gray-300">
             <SelectValue placeholder="Category" />
           </SelectTrigger>
           <SelectContent>
@@ -205,7 +165,7 @@ export default function ProductsPage() {
           </SelectContent>
         </Select>
         <Select value={selectedStatus} onValueChange={setSelectedStatus}>
-          <SelectTrigger className="w-32">
+          <SelectTrigger className="w-32 border-gray-300">
             <SelectValue placeholder="Status" />
           </SelectTrigger>
           <SelectContent>
@@ -216,7 +176,7 @@ export default function ProductsPage() {
           </SelectContent>
         </Select>
         <Select value={selectedStore} onValueChange={setSelectedStore}>
-          <SelectTrigger className="w-40">
+          <SelectTrigger className="w-40 border-gray-300">
             <SelectValue placeholder="Store" />
           </SelectTrigger>
           <SelectContent>
@@ -229,99 +189,116 @@ export default function ProductsPage() {
       </div>
 
       {/* Products Table */}
-      <Card className="bg-white">
-        <CardHeader>
-          <CardTitle>Products ({filteredProducts.length})</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b text-left">
-                  <th className="pb-3 text-sm font-medium text-gray-600">Product</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">SKU</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">Category</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">Price</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">Stock</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">Stores</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">Status</th>
-                  <th className="pb-3 text-sm font-medium text-gray-600">Actions</th>
+      <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead className="bg-gray-50 border-b border-gray-200">
+              <tr>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <input type="checkbox" className="rounded border-gray-300" />
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Product
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Status
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Inventory
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Category
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Stores
+                </th>
+                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody className="bg-white divide-y divide-gray-200">
+              {filteredProducts.map((product) => (
+                <tr key={product.id} className="hover:bg-gray-50">
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <input type="checkbox" className="rounded border-gray-300" />
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="flex items-center">
+                      <div className="h-10 w-10 flex-shrink-0">
+                        <Image
+                          className="h-10 w-10 rounded object-cover"
+                          src={product.image || "/placeholder.svg?height=40&width=40"}
+                          alt={product.name}
+                          width={40}
+                          height={40}
+                        />
+                      </div>
+                      <div className="ml-4">
+                        <div className="text-sm font-medium text-gray-900">{product.name}</div>
+                        <div className="text-sm text-gray-500">{product.sku}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">{getStatusBadge(product.status)}</td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="text-sm text-gray-900">{product.stock} in stock</div>
+                    <div className="text-sm text-gray-500">₦{product.price.toLocaleString()}</div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{product.category}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    {product.stores.length > 1 ? `${product.stores.length} stores` : product.stores[0]}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="sm">
+                          <MoreHorizontal className="h-4 w-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem>
+                          <Eye className="mr-2 h-4 w-4" />
+                          View
+                        </DropdownMenuItem>
+                        <DropdownMenuItem>
+                          <Edit className="mr-2 h-4 w-4" />
+                          Edit
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleDuplicateProduct(product)}>
+                          <Copy className="mr-2 h-4 w-4" />
+                          Duplicate
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleDeleteProduct(product)} className="text-red-600">
+                          <Trash2 className="mr-2 h-4 w-4" />
+                          Delete
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </td>
                 </tr>
-              </thead>
-              <tbody>
-                {filteredProducts.map((product) => (
-                  <tr key={product.id} className="border-b hover:bg-gray-50">
-                    <td className="py-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 relative rounded-md overflow-hidden bg-gray-100">
-                          <Image
-                            src={product.image || "/placeholder.svg"}
-                            alt={product.name}
-                            fill
-                            className="object-contain p-1"
-                          />
-                        </div>
-                        <div>
-                          <div className="font-medium">{product.name}</div>
-                          <div className="text-sm text-gray-500">Updated {product.lastUpdated}</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="py-4 text-sm font-mono">{product.sku}</td>
-                    <td className="py-4">
-                      <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
-                        {product.category}
-                      </Badge>
-                    </td>
-                    <td className="py-4 font-medium">₦{product.price.toLocaleString()}</td>
-                    <td className="py-4">
-                      <div className="flex items-center gap-1">
-                        <Package className="h-3 w-3 text-gray-400" />
-                        <span className="text-sm">{product.stock}</span>
-                      </div>
-                    </td>
-                    <td className="py-4">
-                      <div className="text-sm">
-                        {product.stores.length > 1 ? `${product.stores.length} stores` : product.stores[0]}
-                      </div>
-                    </td>
-                    <td className="py-4">
-                      <Badge className={`${getStatusColor(product.status)} text-xs`}>{product.status}</Badge>
-                    </td>
-                    <td className="py-4">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="sm">
-                            <MoreHorizontal className="h-4 w-4" />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem>
-                            <Eye className="mr-2 h-4 w-4" />
-                            View Details
-                          </DropdownMenuItem>
-                          <DropdownMenuItem>
-                            <Edit className="mr-2 h-4 w-4" />
-                            Edit
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handleDuplicateProduct(product)}>
-                            <Copy className="mr-2 h-4 w-4" />
-                            Duplicate
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handleDeleteProduct(product)} className="text-red-600">
-                            <Trash2 className="mr-2 h-4 w-4" />
-                            Delete
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </CardContent>
-      </Card>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Pagination */}
+      <div className="flex items-center justify-between mt-6">
+        <div className="text-sm text-gray-700">
+          Showing <span className="font-medium">1</span> to{" "}
+          <span className="font-medium">{filteredProducts.length}</span> of{" "}
+          <span className="font-medium">{products.length}</span> results
+        </div>
+        <div className="flex items-center space-x-2">
+          <Button variant="outline" size="sm" disabled>
+            Previous
+          </Button>
+          <Button variant="outline" size="sm" disabled>
+            Next
+          </Button>
+        </div>
+      </div>
     </div>
   )
 }
