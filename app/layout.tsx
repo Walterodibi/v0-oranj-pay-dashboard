@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     icon: "/images/OranjPay-Favicon-Circle.png",
     apple: "/images/OranjPay-Favicon-Circle.png",
   },
-    generator: 'v0.dev'
+    generator: 'v0.app'
 }
 
 export default function RootLayout({

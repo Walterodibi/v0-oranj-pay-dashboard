@@ -407,3 +407,78 @@
 .text-shadow-lg {
   text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
 }
+
+/* Scrollbar hiding for better mobile experience */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Responsive breakpoints for extra large screens */
+@media (min-width: 1536px) {
+  \
+  .3
+  xl\:grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Ensure proper text truncation */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Responsive text sizing */
+@media (max-width: 640px) {
+  .xs\:block {
+    display: block;
+  }
+}
+
+/* Ensure modals and dialogs are properly sized on mobile */
+@media (max-width: 640px) {
+  .sm\:max-w-\[90vw\] {
+    max-width: 90vw;
+  }
+
+  .sm\:h-auto {
+    height: auto;
+  }
+}
+
+/* Fix for very small screens */
+@media (max-width: 375px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+  }
+}
+
+/* Ensure proper spacing on all screen sizes */
+.min-h-0 {
+  min-height: 0px;
+}
+
+.min-w-0 {
+  min-width: 0px;
+}
+
+/* Responsive grid adjustments */
+@media (min-width: 1280px) and (max-width: 1535px) {
+  .xl\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1536px) {
+  \
+  .2
+  xl\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
