@@ -18,6 +18,8 @@ import {
   ChevronDown,
   Wallet,
   Gift,
+  Truck,
+  Tag,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useSidebar } from "@/components/ui/sidebar"
@@ -104,6 +106,21 @@ export function AdminSidebar() {
       title: "Users",
       icon: Users,
       href: "/admin/users",
+    },
+    {
+      title: "Customers",
+      icon: User,
+      href: "/admin/customers",
+    },
+    {
+      title: "Drivers",
+      icon: Truck,
+      href: "/admin/drivers",
+    },
+    {
+      title: "Promotions",
+      icon: Tag,
+      href: "/admin/promotions",
     },
     {
       title: "Point of Sale",
