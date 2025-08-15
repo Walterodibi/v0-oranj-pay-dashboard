@@ -39,6 +39,7 @@ import {
   RotateCcw,
   Filter,
   ChevronUp,
+  Package,
 } from "lucide-react"
 import { useAuth } from "@/contexts/auth-context"
 import { Button } from "@/components/ui/button"
@@ -736,7 +737,7 @@ export default function CashierPage() {
             >
               <Pause className="h-4 w-4" />
               {heldOrders.length > 0 && (
-                <Badge className="absolute -top-1 -right-1 h-4 w-4 p-0 text-xs bg-red-500 text-white flex items-center justify-center">
+                <Badge className="absolute -top-1 -right-1 h-4 w-4 p-0 text-xs bg-red-500 text-white flex items-center justify-center animate-pulse">
                   {heldOrders.length}
                 </Badge>
               )}
@@ -806,7 +807,7 @@ export default function CashierPage() {
             </div>
           </div>
           <div className="flex items-center space-x-2 xl:space-x-4 flex-shrink-0">
-            <DynamicTimeDisplay className="mr-2" />
+            <DynamicTimeDisplay className="mr-3" />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="text-white hover:bg-[#635bff]/80 hover:text-gray-100 min-w-0">
@@ -866,7 +867,7 @@ export default function CashierPage() {
               <span className="hidden xl:inline">Held Orders</span>
               <span className="xl:hidden">Held</span>
               {heldOrders.length > 0 && (
-                <Badge className="ml-2 bg-red-600 text-white text-xs">{heldOrders.length}</Badge>
+                <Badge className="ml-2 bg-red-600 text-white text-xs animate-pulse">{heldOrders.length}</Badge>
               )}
             </Button>
             <Button
@@ -934,7 +935,7 @@ export default function CashierPage() {
           </div>
 
           {/* Mobile Products Grid - Fixed bottom padding to prevent overlap */}
-          <div className="flex-1 overflow-y-auto p-2 pb-32">
+          <div className="flex-1 overflow-y-auto p-2 pb-40">
             <div className={viewMode === "grid" ? "grid grid-cols-3 gap-2" : "flex flex-col space-y-2"}>
               {filteredProducts.map((product) =>
                 viewMode === "grid" ? (
@@ -950,12 +951,13 @@ export default function CashierPage() {
                         src={product.image || "/placeholder.svg"}
                         alt={product.name}
                         fill
-                        className="object-cover"
+                        className="object-cover rounded-lg"
                       />
                       <div className="absolute top-0.5 left-0.5 bg-white/90 rounded text-xs px-1 py-0.5 text-gray-600">
                         {product.type === "Product" ? "P" : "S"}
                       </div>
-                      <div className="absolute bottom-0.5 left-0.5 px-1 py-0.5 rounded bg-green-600 text-white text-xs">
+                      <div className="absolute bottom-0.5 left-0.5 px-1 py-0.5 rounded bg-green-600 text-white text-xs flex items-center">
+                        <Package className="h-2 w-2 mr-0.5" />
                         {product.stock}
                       </div>
                     </div>
@@ -1013,12 +1015,13 @@ export default function CashierPage() {
                         src={product.image || "/placeholder.svg"}
                         alt={product.name}
                         fill
-                        className="object-cover rounded"
+                        className="object-cover rounded-lg"
                       />
                       <div className="absolute top-0 left-0 bg-white/90 rounded text-xs px-1 py-0.5 text-gray-600">
                         {product.type === "Product" ? "P" : "S"}
                       </div>
-                      <div className="absolute bottom-0 right-0 px-1 py-0.5 rounded-tl bg-green-600 text-white text-xs">
+                      <div className="absolute bottom-0 right-0 px-1 py-0.5 rounded-tl bg-green-600 text-white text-xs flex items-center">
+                        <Package className="h-2 w-2 mr-0.5" />
                         {product.stock}
                       </div>
                     </div>
@@ -1164,18 +1167,19 @@ export default function CashierPage() {
                           src={product.image || "/placeholder.svg"}
                           alt={product.name}
                           fill
-                          className="object-cover"
+                          className="object-cover rounded-lg"
                         />
                         <div className="absolute top-2 left-2 bg-white/95 rounded-md text-gray-700 px-2 py-1 text-xs font-medium shadow-sm">
                           {product.type}
                         </div>
-                        <div className="absolute bottom-2 left-2 px-2 py-1 rounded-md bg-green-600 text-white text-xs font-medium shadow-sm">
+                        <div className="absolute bottom-2 left-2 px-2 py-1 rounded-md bg-green-600 text-white text-xs font-medium shadow-sm flex items-center">
+                          <Package className="h-3 w-3 mr-1" />
                           {product.stock}
                         </div>
                       </div>
                       <CardContent className="p-3 flex flex-col justify-between flex-1">
                         <div className="flex flex-col w-full mb-3">
-                          <h3 className="font-semibold text-sm mb-1.5 leading-tight line-clamp-2 min-h-[2.5rem]">
+                          <h3 className="font-semibold text-sm mb-1 leading-tight line-clamp-2 min-h-[2.5rem]">
                             {product.name}
                           </h3>
                           <p className="font-bold text-sm text-[#635bff]">₦{product.price.toLocaleString()}</p>
@@ -1254,12 +1258,13 @@ export default function CashierPage() {
                           src={product.image || "/placeholder.svg"}
                           alt={product.name}
                           fill
-                          className="object-cover rounded"
+                          className="object-cover rounded-lg"
                         />
                         <div className="absolute top-1 left-1 bg-white/90 rounded-lg text-gray-600 px-2 py-1 text-xs">
                           {product.type}
                         </div>
-                        <div className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-tl-md bg-green-600 text-white text-xs">
+                        <div className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-tl-md bg-green-600 text-white text-xs flex items-center">
+                          <Package className="h-2.5 w-2.5 mr-0.5" />
                           {product.stock}
                         </div>
                       </div>
@@ -1339,8 +1344,8 @@ export default function CashierPage() {
             </div>
           </div>
 
-          {/* Desktop Cart Section - Responsive width */}
-          <div className="w-full xl:w-1/4 2xl:w-1/5 border-l flex flex-col h-full bg-gray-50 min-w-[300px] max-w-[400px]">
+          {/* Desktop Cart Section - Improved layout */}
+          <div className="w-full xl:w-1/4 2xl:w-1/5 border-l flex flex-col h-full bg-gray-50 min-w-[350px] max-w-[450px]">
             <div className="p-4 border-b bg-white flex justify-between items-center">
               <h2 className="text-lg font-bold">Current Order</h2>
               {cart.length > 0 && (
@@ -1371,65 +1376,70 @@ export default function CashierPage() {
                         className="flex items-center justify-between bg-white p-3 rounded-lg shadow-sm"
                       >
                         <div className="flex items-center min-w-0 flex-1">
-                          <div className="w-12 h-12 relative mr-3 flex-shrink-0">
+                          <div className="w-14 h-14 relative mr-3 flex-shrink-0">
                             <Image
                               src={item.image || "/placeholder.svg"}
                               alt={item.name}
                               fill
-                              className="object-contain"
+                              className="object-contain rounded-lg"
                             />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <h3 className="font-medium text-sm truncate">{item.name}</h3>
-                            <p className="text-sm text-[#635bff]">
-                              ₦{item.price.toLocaleString()} x {item.quantity}
+                            <h3 className="font-medium text-sm leading-tight mb-1">{item.name}</h3>
+                            <p className="text-sm text-[#635bff] font-semibold">
+                              ₦{item.price.toLocaleString()} × {item.quantity}
+                            </p>
+                            <p className="text-xs text-gray-500">
+                              Total: ₦{(item.price * item.quantity).toLocaleString()}
                             </p>
                           </div>
                         </div>
-                        <div className="flex items-center space-x-2 flex-shrink-0">
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="h-8 w-8 p-0 bg-transparent"
-                            onClick={() => removeFromCart(item.id)}
-                          >
-                            <Minus className="h-4 w-4" />
-                          </Button>
+                        <div className="flex flex-col items-center space-y-2 flex-shrink-0 ml-3">
+                          <div className="flex items-center space-x-2">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="h-7 w-7 p-0 bg-transparent"
+                              onClick={() => removeFromCart(item.id)}
+                            >
+                              <Minus className="h-3 w-3" />
+                            </Button>
 
-                          {editingQuantity === item.id ? (
-                            <input
-                              type="text"
-                              className="w-10 h-8 text-center border rounded text-sm"
-                              value={quantityValue}
-                              onChange={handleQuantityChange}
-                              onBlur={() => handleQuantityBlur(item.id)}
-                              autoFocus
-                            />
-                          ) : (
-                            <input
-                              type="text"
-                              className="w-10 h-8 text-center border border-gray-200 rounded text-sm cursor-pointer"
-                              value={item.quantity}
-                              onClick={() => startEditingQuantity(item.id, item.quantity)}
-                              readOnly
-                            />
-                          )}
+                            {editingQuantity === item.id ? (
+                              <input
+                                type="text"
+                                className="w-12 h-7 text-center border rounded text-sm"
+                                value={quantityValue}
+                                onChange={handleQuantityChange}
+                                onBlur={() => handleQuantityBlur(item.id)}
+                                autoFocus
+                              />
+                            ) : (
+                              <input
+                                type="text"
+                                className="w-12 h-7 text-center border border-gray-200 rounded text-sm cursor-pointer"
+                                value={item.quantity}
+                                onClick={() => startEditingQuantity(item.id, item.quantity)}
+                                readOnly
+                              />
+                            )}
 
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="h-8 w-8 p-0 bg-transparent"
-                            onClick={() => addToCart(item)}
-                          >
-                            <Plus className="h-4 w-4" />
-                          </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="h-7 w-7 p-0 bg-transparent"
+                              onClick={() => addToCart(item)}
+                            >
+                              <Plus className="h-3 w-3" />
+                            </Button>
+                          </div>
                           <Button
                             variant="destructive"
                             size="sm"
-                            className="h-8 w-8 p-0"
+                            className="h-6 w-6 p-0"
                             onClick={() => deleteFromCart(item.id)}
                           >
-                            <Trash2 className="h-4 w-4" />
+                            <Trash2 className="h-3 w-3" />
                           </Button>
                         </div>
                       </div>
@@ -1673,7 +1683,7 @@ export default function CashierPage() {
                               src={item.image || "/placeholder.svg"}
                               alt={item.name}
                               fill
-                              className="object-contain rounded"
+                              className="object-contain rounded-lg"
                             />
                           </div>
                           <div className="min-w-0 flex-1">
@@ -1825,71 +1835,78 @@ export default function CashierPage() {
         </div>
       )}
 
-      {/* QR Code Modal */}
+      {/* QR Code Modal - Full Screen */}
       <Dialog open={isQrModalOpen} onOpenChange={setIsQrModalOpen}>
-        <DialogContent className="sm:max-w-[90vw] max-w-full w-full h-[90vh] sm:h-auto p-0 rounded-lg">
-          <div className="flex flex-col sm:flex-row h-full">
-            {/* Left side - Bank selection */}
-            <div className="w-full sm:w-1/2 p-6 flex flex-col">
+        <DialogContent className="max-w-full w-screen h-screen p-0 rounded-none">
+          <div className="flex flex-col h-full">
+            {/* Header */}
+            <div className="p-6 border-b bg-white">
               <DialogHeader>
-                <DialogTitle className="text-2xl">QR Code Payment</DialogTitle>
-                <DialogDescription>Scan this QR code with your banking app to pay</DialogDescription>
+                <DialogTitle className="text-3xl">QR Code Payment</DialogTitle>
+                <DialogDescription className="text-lg">
+                  Scan this QR code with your banking app to pay
+                </DialogDescription>
               </DialogHeader>
-
-              <div className="space-y-6 py-4 flex-1 overflow-y-auto">
-                <div>
-                  <label className="text-sm font-medium mb-2 block">Select Bank</label>
-                  <Select value={selectedQrBank} onValueChange={setSelectedQrBank}>
-                    <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select a bank" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {banks.map((bank) => (
-                        <SelectItem key={bank.code} value={bank.code}>
-                          <div className="flex items-center">
-                            <div className="w-6 h-6 relative mr-2 flex-shrink-0">
-                              <Image
-                                src={bank.logo || "/placeholder.svg"}
-                                alt={bank.name}
-                                fill
-                                className="object-contain"
-                              />
-                            </div>
-                            <span>{bank.name}</span>
-                            {bank.ussd && <span className="ml-2 text-xs text-gray-500">{bank.ussd}</span>}
-                          </div>
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="bg-yellow-50 border border-yellow-200 rounded-md p-3">
-                  <p className="text-sm text-yellow-800">
-                    Open your banking app, scan the QR code, and confirm the payment. The payment will be automatically
-                    verified once received.
-                  </p>
-                </div>
-
-                <Button
-                  className="w-full bg-[#635bff] hover:bg-[#635bff]/90 shadow-[0_4px_14px_0_rgba(99,91,255,0.4)]"
-                  onClick={handlePaymentComplete}
-                >
-                  Complete Payment
-                </Button>
-              </div>
             </div>
 
-            {/* Right side - QR Code */}
-            <div className="w-full sm:w-1/2 bg-gray-50 flex flex-col items-center justify-center p-6">
-              <QRCodeDisplay
-                value={`oranjpay:payment:${total}:${Date.now()}`}
-                size={250}
-                amount={total}
-                bankName={banks.find((b) => b.code === selectedQrBank)?.name || "OranjPay Bank"}
-                accountName="OranjPay Merchant"
-                accountNumber="0123456789"
-              />
+            <div className="flex flex-col lg:flex-row flex-1">
+              {/* Left side - Bank selection */}
+              <div className="w-full lg:w-1/2 p-8 flex flex-col bg-gray-50">
+                <div className="space-y-8 flex-1">
+                  <div>
+                    <label className="text-base font-medium mb-3 block">Select Bank</label>
+                    <Select value={selectedQrBank} onValueChange={setSelectedQrBank}>
+                      <SelectTrigger className="w-full h-12 text-base">
+                        <SelectValue placeholder="Select a bank" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {banks.map((bank) => (
+                          <SelectItem key={bank.code} value={bank.code}>
+                            <div className="flex items-center">
+                              <div className="w-8 h-8 relative mr-3 flex-shrink-0">
+                                <Image
+                                  src={bank.logo || "/placeholder.svg"}
+                                  alt={bank.name}
+                                  fill
+                                  className="object-contain"
+                                />
+                              </div>
+                              <span className="text-base">{bank.name}</span>
+                              {bank.ussd && <span className="ml-3 text-sm text-gray-500">{bank.ussd}</span>}
+                            </div>
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                    <p className="text-base text-yellow-800">
+                      Open your banking app, scan the QR code, and confirm the payment. The payment will be
+                      automatically verified once received.
+                    </p>
+                  </div>
+
+                  <Button
+                    className="w-full bg-[#635bff] hover:bg-[#635bff]/90 shadow-[0_4px_14px_0_rgba(99,91,255,0.4)] h-12 text-base"
+                    onClick={handlePaymentComplete}
+                  >
+                    Complete Payment
+                  </Button>
+                </div>
+              </div>
+
+              {/* Right side - QR Code */}
+              <div className="w-full lg:w-1/2 bg-white flex flex-col items-center justify-center p-8">
+                <QRCodeDisplay
+                  value={`oranjpay:payment:${total}:${Date.now()}`}
+                  size={400}
+                  amount={total}
+                  bankName={banks.find((b) => b.code === selectedQrBank)?.name || "OranjPay Bank"}
+                  accountName="OranjPay Merchant"
+                  accountNumber="0123456789"
+                />
+              </div>
             </div>
           </div>
         </DialogContent>
