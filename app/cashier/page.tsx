@@ -38,6 +38,7 @@ import {
   Calendar,
   RotateCcw,
   Filter,
+  ChevronUp,
 } from "lucide-react"
 import { useAuth } from "@/contexts/auth-context"
 import { Button } from "@/components/ui/button"
@@ -278,6 +279,7 @@ export default function CashierPage() {
   const [isMainMenuOpen, setIsMainMenuOpen] = useState(false)
   const [isCartOpen, setIsCartOpen] = useState(false)
   const [isFiltersOpen, setIsFiltersOpen] = useState(false)
+  const [isMobileCartOpen, setIsMobileCartOpen] = useState(false)
   const [heldOrders, setHeldOrders] = useState<Order[]>([])
   const [selectedOrder, setSelectedOrder] = useState<HeldOrder | null>(null)
   const [virtualAccount, setVirtualAccount] = useState<string>("")
@@ -313,6 +315,7 @@ export default function CashierPage() {
   const [customerSearch, setCustomerSearch] = useState("")
   const [copied, setCopied] = useState(false)
   const [currentView, setCurrentView] = useState<"products" | "cart">("products")
+  const [cartSummaryExpanded, setCartSummaryExpanded] = useState(false)
 
   // Refs and state for scroll functionality
   const cartContainerRef = useRef<HTMLDivElement>(null)
@@ -322,25 +325,25 @@ export default function CashierPage() {
     {
       id: "qr",
       name: "QR Code",
-      icon: <Smartphone className="h-4 w-4 sm:h-5 sm:w-5 lg:h-6 lg:w-6" />,
+      icon: <Smartphone className="h-5 w-5" />,
       color: "bg-purple-100 text-purple-600",
     },
     {
       id: "card",
       name: "Card Payment",
-      icon: <CreditCard className="h-4 w-4 sm:h-5 sm:w-5 lg:h-6 lg:w-6" />,
+      icon: <CreditCard className="h-5 w-5" />,
       color: "bg-blue-100 text-blue-600",
     },
     {
       id: "bank",
       name: "Bank Transfer",
-      icon: <Building className="h-4 w-4 sm:h-5 sm:w-5 lg:h-6 lg:w-6" />,
+      icon: <Building className="h-5 w-5" />,
       color: "bg-green-100 text-green-600",
     },
     {
       id: "cash",
       name: "Cash",
-      icon: <Banknote className="h-4 w-4 sm:h-5 sm:w-5 lg:h-6 lg:w-6" />,
+      icon: <Banknote className="h-5 w-5" />,
       color: "bg-amber-100 text-amber-600",
     },
   ]
@@ -411,6 +414,7 @@ export default function CashierPage() {
   const vat = subtotal * 0.08 // 8% VAT
   const serviceCharge = 0 // 0% Service Charge
   const total = subtotal + vat + deliveryFee - discount - loyaltyPoints
+  const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0)
 
   // Add item to cart
   const addToCart = (product: any) => {
@@ -687,9 +691,9 @@ export default function CashierPage() {
   return (
     <div className="flex flex-col h-screen bg-gray-50 overflow-hidden">
       {/* Mobile Header */}
-      <header className="lg:hidden relative bg-[#635bff] text-white p-2 sm:p-3 shadow-md overflow-hidden flex-shrink-0">
+      <header className="lg:hidden bg-[#635bff] text-white p-3 shadow-md relative overflow-hidden">
         <div className="absolute inset-0 opacity-20">
-          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" className="absolute inset-0">
+          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <pattern id="contourPattern" width="100" height="100" patternUnits="userSpaceOnUse">
                 <path d="M0,50 Q25,0 50,50 T100,50" fill="none" stroke="currentColor" strokeWidth="2" />
@@ -701,33 +705,33 @@ export default function CashierPage() {
           </svg>
         </div>
 
-        <div className="flex justify-between items-center relative z-10">
-          <div className="flex items-center space-x-1 sm:space-x-2 min-w-0 flex-1">
+        <div className="flex justify-between items-center relative z-10 mb-3">
+          <div className="flex items-center space-x-2 flex-1 min-w-0">
             <Button
               variant="ghost"
               size="sm"
-              className="text-white hover:bg-[#635bff]/80 p-1 flex-shrink-0"
+              className="text-white hover:bg-[#635bff]/80 p-1.5 h-8 w-8"
               onClick={() => setIsMainMenuOpen(true)}
             >
-              <Menu className="h-4 w-4 sm:h-5 sm:w-5" />
+              <Menu className="h-4 w-4" />
             </Button>
-            <div className="px-1.5 py-1 sm:px-2 rounded-full bg-[#042f2e] text-[#2bcdb8] text-xs flex items-center min-w-0 max-w-[120px] sm:max-w-[150px]">
+            <div className="px-2 py-1 rounded-full bg-[#042f2e] text-[#2bcdb8] text-xs flex items-center min-w-0 max-w-[140px]">
               <MapPin className="h-3 w-3 mr-1 flex-shrink-0" />
-              <span className="truncate text-xs">{shopName}</span>
+              <span className="truncate">{shopName}</span>
             </div>
           </div>
 
-          <div className="flex items-center space-x-1 sm:space-x-2 flex-shrink-0">
-            <DynamicTimeDisplay className="text-xs hidden xs:block" />
+          <div className="flex items-center space-x-2">
+            <DynamicTimeDisplay className="text-xs" />
             <Button
               variant="ghost"
               size="sm"
-              className="text-white hover:bg-[#635bff]/80 relative p-1"
+              className="text-white hover:bg-[#635bff]/80 relative p-1.5 h-8 w-8"
               onClick={() => setIsHeldOrdersOpen(true)}
             >
-              <Pause className="h-4 w-4 sm:h-5 sm:w-5" />
+              <Pause className="h-4 w-4" />
               {heldOrders.length > 0 && (
-                <Badge className="absolute -top-1 -right-1 h-3 w-3 sm:h-4 sm:w-4 p-0 text-xs bg-red-500 text-white flex items-center justify-center">
+                <Badge className="absolute -top-1 -right-1 h-4 w-4 p-0 text-xs bg-red-500 text-white flex items-center justify-center">
                   {heldOrders.length}
                 </Badge>
               )}
@@ -736,30 +740,30 @@ export default function CashierPage() {
         </div>
 
         {/* Mobile Search */}
-        <div className="mt-2 sm:mt-3 relative">
-          <Search className="absolute left-2 sm:left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={14} />
+        <div className="relative z-10">
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={16} />
           <Input
             ref={searchInputRef}
             placeholder="Search products..."
-            className="pl-7 sm:pl-9 pr-7 sm:pr-9 bg-white border-white text-black placeholder:text-gray-500 text-sm h-8 sm:h-10"
+            className="pl-9 pr-9 bg-white border-white text-black placeholder:text-gray-500 text-sm h-9"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
           {searchQuery && (
             <button
-              className="absolute right-2 sm:right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
               onClick={clearSearch}
             >
-              <X size={12} />
+              <X size={14} />
             </button>
           )}
         </div>
       </header>
 
       {/* Desktop Header */}
-      <header className="hidden lg:block relative bg-[#635bff] text-[#2bcdb8] p-3 shadow-md overflow-hidden flex-shrink-0">
+      <header className="hidden lg:block bg-[#635bff] text-[#2bcdb8] p-3 shadow-md relative overflow-hidden">
         <div className="absolute inset-0 opacity-20">
-          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" className="absolute inset-0">
+          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <pattern id="contourPattern" width="100" height="100" patternUnits="userSpaceOnUse">
                 <path d="M0,50 Q25,0 50,50 T100,50" fill="none" stroke="currentColor" strokeWidth="2" />
@@ -871,19 +875,20 @@ export default function CashierPage() {
         </div>
       </header>
 
-      <div className="flex flex-1 overflow-hidden min-h-0">
+      <div className="flex flex-1 overflow-hidden">
         {/* Mobile Layout */}
-        <div className="lg:hidden flex flex-col w-full h-full min-h-0">
+        <div className="lg:hidden flex flex-col w-full h-full">
           {/* Mobile Categories */}
-          <div className="p-2 border-b flex overflow-x-auto space-x-1 bg-white flex-shrink-0 scrollbar-hide">
+          <div className="p-2 border-b flex overflow-x-auto space-x-2 bg-white scrollbar-hide">
             {categories.map((category) => (
               <Button
                 key={category}
                 variant={selectedCategory === category ? "default" : "outline"}
+                size="sm"
                 className={
                   selectedCategory === category
-                    ? "bg-[#635bff] hover:bg-[#635bff]/90 text-white text-xs py-1 px-2 sm:px-3 h-auto whitespace-nowrap flex-shrink-0"
-                    : "text-black border-gray-300 hover:bg-gray-100 hover:text-black text-xs py-1 px-2 sm:px-3 h-auto whitespace-nowrap flex-shrink-0"
+                    ? "bg-[#635bff] hover:bg-[#635bff]/90 text-white text-xs px-3 h-7 whitespace-nowrap flex-shrink-0"
+                    : "text-black border-gray-300 hover:bg-gray-100 hover:text-black text-xs px-3 h-7 whitespace-nowrap flex-shrink-0"
                 }
                 onClick={() => setSelectedCategory(category)}
               >
@@ -893,39 +898,39 @@ export default function CashierPage() {
           </div>
 
           {/* Mobile Filter Bar */}
-          <div className="p-2 border-b flex justify-between items-center bg-white flex-shrink-0">
+          <div className="px-2 py-1.5 border-b flex justify-between items-center bg-white">
             <Button
               variant="outline"
               size="sm"
-              className="flex items-center space-x-1 text-xs h-8 bg-transparent"
+              className="flex items-center space-x-1 text-xs h-7 px-2 bg-transparent"
               onClick={() => setIsFiltersOpen(true)}
             >
-              <Filter className="h-3 w-3 sm:h-4 sm:w-4" />
+              <Filter className="h-3 w-3" />
               <span>Filters</span>
             </Button>
-            <div className="flex space-x-1 sm:space-x-2">
+            <div className="flex space-x-1">
               <Button
                 variant={viewMode === "grid" ? "default" : "outline"}
                 size="sm"
-                className="h-8 w-8 p-0"
+                className="h-7 w-7 p-0"
                 onClick={() => setViewMode("grid")}
               >
-                <LayoutGrid className="h-3 w-3 sm:h-4 sm:w-4" />
+                <LayoutGrid className="h-3 w-3" />
               </Button>
               <Button
                 variant={viewMode === "list" ? "default" : "outline"}
                 size="sm"
-                className="h-8 w-8 p-0"
+                className="h-7 w-7 p-0"
                 onClick={() => setViewMode("list")}
               >
-                <List className="h-3 w-3 sm:h-4 sm:w-4" />
+                <List className="h-3 w-3" />
               </Button>
             </div>
           </div>
 
           {/* Mobile Products Grid */}
-          <div className="flex-1 overflow-y-auto p-2 min-h-0">
-            <div className={viewMode === "grid" ? "grid grid-cols-2 gap-2" : "flex flex-col space-y-2"}>
+          <div className="flex-1 overflow-y-auto p-2 pb-20">
+            <div className={viewMode === "grid" ? "grid grid-cols-3 gap-2" : "flex flex-col space-y-2"}>
               {filteredProducts.map((product) =>
                 viewMode === "grid" ? (
                   <Card
@@ -933,29 +938,29 @@ export default function CashierPage() {
                     className="cursor-pointer hover:shadow-md transition-shadow overflow-hidden"
                     onClick={() => addToCart(product)}
                   >
-                    <div className="relative h-24 sm:h-32 w-full">
+                    <div className="relative h-20 w-full">
                       <Image
                         src={product.image || "/placeholder.svg"}
                         alt={product.name}
                         fill
-                        style={{ objectFit: "cover", objectPosition: "center" }}
+                        className="object-cover"
                       />
-                      <div className="absolute top-1 left-1 bg-[#efefef] rounded text-[#696677] px-1 py-0.5 text-xs">
-                        {product.type}
+                      <div className="absolute top-0.5 left-0.5 bg-white/90 rounded text-xs px-1 py-0.5 text-gray-600">
+                        {product.type.charAt(0)}
                       </div>
-                      <div className="absolute bottom-1 left-1 px-1 py-0.5 rounded bg-green-600 text-white text-xs">
+                      <div className="absolute bottom-0.5 left-0.5 px-1 py-0.5 rounded bg-green-600 text-white text-xs">
                         {product.stock}
                       </div>
                     </div>
                     <CardContent className="p-2">
-                      <h3 className="font-medium text-xs sm:text-sm truncate">{product.name}</h3>
-                      <p className="font-bold text-xs sm:text-sm text-[#635bff]">₦{product.price.toLocaleString()}</p>
+                      <h3 className="font-medium text-xs truncate mb-1">{product.name}</h3>
+                      <p className="font-bold text-xs text-[#635bff] mb-2">₦{product.price.toLocaleString()}</p>
 
-                      <div className="flex items-center justify-between mt-2">
+                      <div className="flex items-center justify-between">
                         <Button
                           variant="outline"
-                          size="icon"
-                          className="h-5 w-5 sm:h-6 sm:w-6 bg-transparent"
+                          size="sm"
+                          className="h-6 w-6 p-0 bg-transparent"
                           onClick={(e) => {
                             e.stopPropagation()
                             const existingItem = cart.find((item) => item.id === product.id)
@@ -966,24 +971,24 @@ export default function CashierPage() {
                             }
                           }}
                         >
-                          <Minus className="h-2 w-2 sm:h-3 sm:w-3" />
+                          <Minus className="h-3 w-3" />
                         </Button>
 
-                        <span className="text-xs sm:text-sm font-medium min-w-[20px] text-center">
+                        <span className="text-xs font-medium min-w-[16px] text-center">
                           {cart.find((item) => item.id === product.id)?.quantity || 0}
                         </span>
 
                         <Button
                           variant="outline"
-                          size="icon"
-                          className="h-5 w-5 sm:h-6 sm:w-6 bg-transparent"
+                          size="sm"
+                          className="h-6 w-6 p-0 bg-transparent"
                           onClick={(e) => {
                             e.preventDefault()
                             e.stopPropagation()
                             addToCart(product)
                           }}
                         >
-                          <Plus className="h-2 w-2 sm:h-3 sm:w-3" />
+                          <Plus className="h-3 w-3" />
                         </Button>
                       </div>
                     </CardContent>
@@ -994,34 +999,34 @@ export default function CashierPage() {
                     className="flex items-center bg-white rounded-lg shadow-sm p-3 cursor-pointer hover:shadow-md transition-shadow"
                     onClick={() => addToCart(product)}
                   >
-                    <div className="relative h-10 w-10 sm:h-12 sm:w-12 mr-3 flex-shrink-0">
+                    <div className="relative h-12 w-12 mr-3 flex-shrink-0">
                       <Image
                         src={product.image || "/placeholder.svg"}
                         alt={product.name}
                         fill
-                        style={{ objectFit: "cover", objectPosition: "center" }}
+                        className="object-cover rounded"
                       />
-                      <div className="absolute top-0 left-0 bg-[#efefef] rounded text-[#696677] px-1 py-0.5 text-xs">
-                        {product.type}
+                      <div className="absolute top-0 left-0 bg-white/90 rounded text-xs px-1 py-0.5 text-gray-600">
+                        {product.type.charAt(0)}
                       </div>
-                      <div className="absolute bottom-0 left-0 px-1 py-0.5 rounded-tr bg-green-600 text-white text-xs">
+                      <div className="absolute bottom-0 right-0 px-1 py-0.5 rounded-tl bg-green-600 text-white text-xs">
                         {product.stock}
                       </div>
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex justify-between items-center">
-                        <h3 className="font-medium text-sm truncate">{product.name}</h3>
-                        <p className="font-bold text-sm text-[#635bff] flex-shrink-0 ml-2">
+                      <div className="flex justify-between items-start mb-1">
+                        <h3 className="font-medium text-sm truncate flex-1">{product.name}</h3>
+                        <p className="font-bold text-sm text-[#635bff] ml-2 flex-shrink-0">
                           ₦{product.price.toLocaleString()}
                         </p>
                       </div>
-                      <div className="flex justify-between items-center mt-1">
-                        <p className="text-xs text-gray-500 truncate">{product.category}</p>
+                      <div className="flex justify-between items-center">
+                        <p className="text-xs text-gray-500 truncate flex-1">{product.category}</p>
                         <div className="flex items-center space-x-2 flex-shrink-0">
                           <Button
                             variant="outline"
-                            size="icon"
-                            className="h-5 w-5 sm:h-6 sm:w-6 bg-transparent"
+                            size="sm"
+                            className="h-6 w-6 p-0 bg-transparent"
                             onClick={(e) => {
                               e.stopPropagation()
                               const existingItem = cart.find((item) => item.id === product.id)
@@ -1032,24 +1037,24 @@ export default function CashierPage() {
                               }
                             }}
                           >
-                            <Minus className="h-2 w-2 sm:h-3 sm:w-3" />
+                            <Minus className="h-3 w-3" />
                           </Button>
 
-                          <span className="text-xs sm:text-sm font-medium min-w-[20px] text-center">
+                          <span className="text-xs font-medium min-w-[16px] text-center">
                             {cart.find((item) => item.id === product.id)?.quantity || 0}
                           </span>
 
                           <Button
                             variant="outline"
-                            size="icon"
-                            className="h-5 w-5 sm:h-6 sm:w-6 bg-transparent"
+                            size="sm"
+                            className="h-6 w-6 p-0 bg-transparent"
                             onClick={(e) => {
                               e.preventDefault()
                               e.stopPropagation()
                               addToCart(product)
                             }}
                           >
-                            <Plus className="h-2 w-2 sm:h-3 sm:w-3" />
+                            <Plus className="h-3 w-3" />
                           </Button>
                         </div>
                       </div>
@@ -1062,19 +1067,20 @@ export default function CashierPage() {
         </div>
 
         {/* Desktop Layout */}
-        <div className="hidden lg:flex flex-1 overflow-hidden min-h-0">
+        <div className="hidden lg:flex flex-1 overflow-hidden">
           {/* Products Section */}
-          <div className="w-3/4 flex flex-col h-full min-h-0">
+          <div className="w-3/4 flex flex-col h-full">
             {/* Categories */}
-            <div className="p-2 border-b flex overflow-x-auto space-x-1 bg-white flex-shrink-0 scrollbar-hide">
+            <div className="p-2 border-b flex overflow-x-auto space-x-2 bg-white scrollbar-hide">
               {categories.map((category) => (
                 <Button
                   key={category}
                   variant={selectedCategory === category ? "default" : "outline"}
+                  size="sm"
                   className={
                     selectedCategory === category
-                      ? "bg-[#635bff] hover:bg-[#635bff]/90 text-white text-xs py-1 px-3 h-auto whitespace-nowrap flex-shrink-0"
-                      : "text-black border-gray-300 hover:bg-gray-100 hover:text-black text-xs py-1 px-3 h-auto whitespace-nowrap flex-shrink-0"
+                      ? "bg-[#635bff] hover:bg-[#635bff]/90 text-white text-xs px-3 h-8 whitespace-nowrap flex-shrink-0"
+                      : "text-black border-gray-300 hover:bg-gray-100 hover:text-black text-xs px-3 h-8 whitespace-nowrap flex-shrink-0"
                   }
                   onClick={() => setSelectedCategory(category)}
                 >
@@ -1084,7 +1090,7 @@ export default function CashierPage() {
             </div>
 
             {/* Filter options */}
-            <div className="p-2 border-b flex justify-between items-center bg-white flex-shrink-0">
+            <div className="p-2 border-b flex justify-between items-center bg-white">
               <div className="flex space-x-2">
                 <Combobox
                   options={productTypes}
@@ -1127,12 +1133,12 @@ export default function CashierPage() {
             </div>
 
             {/* Products Grid */}
-            <div className="flex-1 overflow-y-auto p-2 xl:p-4 min-h-0">
+            <div className="flex-1 overflow-y-auto p-4">
               <div
                 className={
                   viewMode === "grid"
-                    ? "grid grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-5 gap-2 xl:gap-4"
-                    : "flex flex-col space-y-2"
+                    ? "grid grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-5 gap-4"
+                    : "flex flex-col space-y-3"
                 }
               >
                 {filteredProducts.map((product) =>
@@ -1142,22 +1148,22 @@ export default function CashierPage() {
                       className="cursor-pointer hover:shadow-md transition-shadow overflow-hidden flex flex-col h-full max-w-[200px] mx-auto"
                       onClick={() => addToCart(product)}
                     >
-                      <div className="relative h-32 xl:h-40 w-full">
+                      <div className="relative h-40 w-full">
                         <Image
                           src={product.image || "/placeholder.svg"}
                           alt={product.name}
                           fill
-                          style={{ objectFit: "cover", objectPosition: "center" }}
+                          className="object-cover"
                         />
-                        <div className="absolute top-1 left-1 bg-[#efefef] rounded-lg text-[#696677] px-2 py-0.5 text-xs">
+                        <div className="absolute top-2 left-2 bg-white/90 rounded-lg text-gray-600 px-2 py-1 text-xs">
                           {product.type}
                         </div>
-                        <div className="absolute bottom-1 left-1 px-2 py-0.5 rounded-md bg-green-600 text-white text-xs">
+                        <div className="absolute bottom-2 left-2 px-2 py-1 rounded-md bg-green-600 text-white text-xs">
                           {product.stock}
                         </div>
                       </div>
-                      <CardContent className="p-2 xl:p-3 flex flex-col justify-between flex-1">
-                        <div className="flex justify-between items-start w-full mb-2">
+                      <CardContent className="p-3 flex flex-col justify-between flex-1">
+                        <div className="flex justify-between items-start w-full mb-3">
                           <h3 className="font-medium text-sm truncate max-w-[100px]">{product.name}</h3>
                           <p className="font-bold text-sm text-[#635bff] text-right whitespace-nowrap ml-2">
                             ₦{product.price.toLocaleString()}
@@ -1167,8 +1173,8 @@ export default function CashierPage() {
                         <div className="flex items-center justify-between mt-auto">
                           <Button
                             variant="outline"
-                            size="icon"
-                            className="h-6 w-6 xl:h-7 xl:w-7 bg-transparent"
+                            size="sm"
+                            className="h-8 w-8 p-0 bg-transparent"
                             onClick={(e) => {
                               e.stopPropagation()
                               const existingItem = cart.find((item) => item.id === product.id)
@@ -1181,13 +1187,13 @@ export default function CashierPage() {
                               }
                             }}
                           >
-                            <Minus className="h-3 w-3" />
+                            <Minus className="h-4 w-4" />
                           </Button>
 
                           {editingQuantity === product.id ? (
                             <input
                               type="text"
-                              className="w-6 xl:w-8 text-center border rounded text-sm"
+                              className="w-10 text-center border rounded text-sm"
                               value={quantityValue}
                               onChange={handleQuantityChange}
                               onBlur={() => handleQuantityBlur(product.id)}
@@ -1197,7 +1203,7 @@ export default function CashierPage() {
                           ) : (
                             <input
                               type="text"
-                              className="w-6 xl:w-8 text-center border border-gray-200 rounded text-sm"
+                              className="w-10 text-center border border-gray-200 rounded text-sm cursor-pointer"
                               value={cart.find((item) => item.id === product.id)?.quantity || 0}
                               onClick={(e) => {
                                 e.stopPropagation()
@@ -1211,15 +1217,15 @@ export default function CashierPage() {
 
                           <Button
                             variant="outline"
-                            size="icon"
-                            className="h-6 w-6 xl:h-7 xl:w-7 bg-transparent"
+                            size="sm"
+                            className="h-8 w-8 p-0 bg-transparent"
                             onClick={(e) => {
                               e.preventDefault()
                               e.stopPropagation()
                               addToCart(product)
                             }}
                           >
-                            <Plus className="h-3 w-3" />
+                            <Plus className="h-4 w-4" />
                           </Button>
                         </div>
                       </CardContent>
@@ -1227,37 +1233,37 @@ export default function CashierPage() {
                   ) : (
                     <div
                       key={product.id}
-                      className="flex items-center bg-white rounded-lg shadow-sm p-3 cursor-pointer hover:shadow-md transition-shadow"
+                      className="flex items-center bg-white rounded-lg shadow-sm p-4 cursor-pointer hover:shadow-md transition-shadow"
                       onClick={() => addToCart(product)}
                     >
-                      <div className="relative h-12 w-12 xl:h-16 xl:w-16 mr-4 flex-shrink-0">
+                      <div className="relative h-16 w-16 mr-4 flex-shrink-0">
                         <Image
                           src={product.image || "/placeholder.svg"}
                           alt={product.name}
                           fill
-                          style={{ objectFit: "cover", objectPosition: "center" }}
+                          className="object-cover rounded"
                         />
-                        <div className="absolute top-0 left-0 bg-[#efefef] rounded-lg text-[#696677] px-2 py-0.5 text-xs m-1">
+                        <div className="absolute top-1 left-1 bg-white/90 rounded-lg text-gray-600 px-2 py-1 text-xs">
                           {product.type}
                         </div>
-                        <div className="absolute bottom-0 left-0 px-1.5 py-0.5 rounded-tr-md bg-green-600 text-white text-xs">
+                        <div className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-tl-md bg-green-600 text-white text-xs">
                           {product.stock}
                         </div>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="flex justify-between items-center">
-                          <h3 className="font-medium truncate">{product.name}</h3>
-                          <p className="font-bold text-[#635bff] flex-shrink-0 ml-4">
+                        <div className="flex justify-between items-center mb-2">
+                          <h3 className="font-medium text-base truncate">{product.name}</h3>
+                          <p className="font-bold text-base text-[#635bff] flex-shrink-0 ml-4">
                             ₦{product.price.toLocaleString()}
                           </p>
                         </div>
-                        <div className="flex justify-between items-center mt-1">
-                          <p className="text-xs text-gray-500 truncate">{product.category}</p>
-                          <div className="flex items-center space-x-2 flex-shrink-0">
+                        <div className="flex justify-between items-center">
+                          <p className="text-sm text-gray-500 truncate">{product.category}</p>
+                          <div className="flex items-center space-x-3 flex-shrink-0">
                             <Button
                               variant="outline"
-                              size="icon"
-                              className="h-6 w-6 bg-transparent"
+                              size="sm"
+                              className="h-8 w-8 p-0 bg-transparent"
                               onClick={(e) => {
                                 e.stopPropagation()
                                 const existingItem = cart.find((item) => item.id === product.id)
@@ -1270,13 +1276,13 @@ export default function CashierPage() {
                                 }
                               }}
                             >
-                              <Minus className="h-3 w-3" />
+                              <Minus className="h-4 w-4" />
                             </Button>
 
                             {editingQuantity === product.id ? (
                               <input
                                 type="text"
-                                className="w-8 text-center border rounded"
+                                className="w-10 text-center border rounded"
                                 value={quantityValue}
                                 onChange={handleQuantityChange}
                                 onBlur={() => handleQuantityBlur(product.id)}
@@ -1286,7 +1292,7 @@ export default function CashierPage() {
                             ) : (
                               <input
                                 type="text"
-                                className="w-8 text-center border border-gray-200 rounded"
+                                className="w-10 text-center border border-gray-200 rounded cursor-pointer"
                                 value={cart.find((item) => item.id === product.id)?.quantity || 0}
                                 onClick={(e) => {
                                   e.stopPropagation()
@@ -1300,15 +1306,15 @@ export default function CashierPage() {
 
                             <Button
                               variant="outline"
-                              size="icon"
-                              className="h-6 w-6 bg-transparent"
+                              size="sm"
+                              className="h-8 w-8 p-0 bg-transparent"
                               onClick={(e) => {
                                 e.preventDefault()
                                 e.stopPropagation()
                                 addToCart(product)
                               }}
                             >
-                              <Plus className="h-3 w-3" />
+                              <Plus className="h-4 w-4" />
                             </Button>
                           </div>
                         </div>
@@ -1321,14 +1327,14 @@ export default function CashierPage() {
           </div>
 
           {/* Desktop Cart Section */}
-          <div className="w-1/4 border-l flex flex-col h-full bg-gray-50 relative min-w-0">
-            <div className="p-3 xl:p-4 border-b bg-white flex justify-between items-center flex-shrink-0">
-              <h2 className="text-lg font-bold truncate">Current Order</h2>
+          <div className="w-1/4 border-l flex flex-col h-full bg-gray-50">
+            <div className="p-4 border-b bg-white flex justify-between items-center">
+              <h2 className="text-lg font-bold">Current Order</h2>
               {cart.length > 0 && (
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-red-500 hover:text-red-700 hover:bg-red-50 flex-shrink-0"
+                  className="text-red-500 hover:text-red-700 hover:bg-red-50"
                   onClick={clearCart}
                 >
                   Clear All
@@ -1337,7 +1343,7 @@ export default function CashierPage() {
             </div>
 
             {/* Cart Items */}
-            <div className="flex-1 overflow-y-auto p-3 xl:p-4 flex flex-col min-h-0" ref={cartContainerRef}>
+            <div className="flex-1 overflow-y-auto p-4 flex flex-col" ref={cartContainerRef}>
               {cart.length === 0 ? (
                 <div className="text-center text-gray-500 mt-8">
                   <ShoppingCart className="mx-auto h-12 w-12 text-gray-300" />
@@ -1345,42 +1351,42 @@ export default function CashierPage() {
                 </div>
               ) : (
                 <>
-                  <div className="space-y-3 xl:space-y-4 flex-1">
+                  <div className="space-y-3 flex-1">
                     {cart.map((item) => (
                       <div
                         key={item.id}
-                        className="flex items-center justify-between bg-white p-2 xl:p-3 rounded-lg shadow-sm"
+                        className="flex items-center justify-between bg-white p-3 rounded-lg shadow-sm"
                       >
                         <div className="flex items-center min-w-0 flex-1">
-                          <div className="w-10 h-10 xl:w-12 xl:h-12 relative mr-2 xl:mr-3 flex-shrink-0">
+                          <div className="w-12 h-12 relative mr-3 flex-shrink-0">
                             <Image
                               src={item.image || "/placeholder.svg"}
                               alt={item.name}
                               fill
-                              style={{ objectFit: "contain" }}
+                              className="object-contain"
                             />
                           </div>
                           <div className="min-w-0 flex-1">
                             <h3 className="font-medium text-sm truncate">{item.name}</h3>
-                            <p className="text-xs xl:text-sm text-[#635bff]">
+                            <p className="text-sm text-[#635bff]">
                               ₦{item.price.toLocaleString()} x {item.quantity}
                             </p>
                           </div>
                         </div>
-                        <div className="flex items-center space-x-1 xl:space-x-2 flex-shrink-0">
+                        <div className="flex items-center space-x-2 flex-shrink-0">
                           <Button
                             variant="outline"
-                            size="icon"
-                            className="h-6 w-6 xl:h-8 xl:w-8 bg-transparent"
+                            size="sm"
+                            className="h-8 w-8 p-0 bg-transparent"
                             onClick={() => removeFromCart(item.id)}
                           >
-                            <Minus className="h-3 w-3 xl:h-4 xl:w-4" />
+                            <Minus className="h-4 w-4" />
                           </Button>
 
                           {editingQuantity === item.id ? (
                             <input
                               type="text"
-                              className="w-6 xl:w-8 text-center border rounded text-sm"
+                              className="w-10 text-center border rounded text-sm"
                               value={quantityValue}
                               onChange={handleQuantityChange}
                               onBlur={() => handleQuantityBlur(item.id)}
@@ -1389,7 +1395,7 @@ export default function CashierPage() {
                           ) : (
                             <input
                               type="text"
-                              className="w-6 xl:w-8 text-center border border-gray-200 rounded text-sm"
+                              className="w-10 text-center border border-gray-200 rounded text-sm cursor-pointer"
                               value={item.quantity}
                               onClick={() => startEditingQuantity(item.id, item.quantity)}
                               readOnly
@@ -1398,28 +1404,28 @@ export default function CashierPage() {
 
                           <Button
                             variant="outline"
-                            size="icon"
-                            className="h-6 w-6 xl:h-8 xl:w-8 bg-transparent"
+                            size="sm"
+                            className="h-8 w-8 p-0 bg-transparent"
                             onClick={() => addToCart(item)}
                           >
-                            <Plus className="h-3 w-3 xl:h-4 xl:w-4" />
+                            <Plus className="h-4 w-4" />
                           </Button>
                           <Button
                             variant="destructive"
-                            size="icon"
-                            className="h-6 w-6 xl:h-8 xl:w-8"
+                            size="sm"
+                            className="h-8 w-8 p-0"
                             onClick={() => deleteFromCart(item.id)}
                           >
-                            <Trash2 className="h-3 w-3 xl:h-4 xl:w-4" />
+                            <Trash2 className="h-4 w-4" />
                           </Button>
                         </div>
                       </div>
                     ))}
                   </div>
 
-                  {/* Cart Summary - moved inside the scrollable area */}
-                  <div className="mt-4 pt-4 border-t flex-shrink-0" ref={cartSummaryRef}>
-                    <div className="space-y-1 mb-3">
+                  {/* Cart Summary */}
+                  <div className="mt-4 pt-4 border-t" ref={cartSummaryRef}>
+                    <div className="space-y-2 mb-4">
                       <div className="flex justify-between text-sm">
                         <span>Subtotal:</span>
                         <span>₦{subtotal.toLocaleString()}</span>
@@ -1444,7 +1450,7 @@ export default function CashierPage() {
                         <span>Loyalty Points:</span>
                         <span className="text-red-500">-₦{loyaltyPoints.toLocaleString()}</span>
                       </div>
-                      <div className="flex justify-between font-bold mt-2 pt-2 border-t">
+                      <div className="flex justify-between font-bold text-base mt-3 pt-3 border-t">
                         <span>Total:</span>
                         <span>₦{total.toLocaleString()}</span>
                       </div>
@@ -1455,52 +1461,47 @@ export default function CashierPage() {
             </div>
 
             {/* Cart Footer */}
-            <div className="p-3 xl:p-4 border-t bg-white flex-shrink-0">
-              <div className="flex space-x-1 xl:space-x-2 mb-3">
+            <div className="p-4 border-t bg-white">
+              <div className="flex space-x-2 mb-3">
                 <Button
                   variant="outline"
                   size="sm"
-                  className="flex-1 h-7 xl:h-8 text-xs bg-transparent"
+                  className="flex-1 h-8 text-xs bg-transparent"
                   onClick={() => setIsLoyaltyDialogOpen(true)}
                 >
-                  <Award className="h-3 w-3 xl:h-3.5 xl:w-3.5 mr-1" />
-                  <span className="hidden xl:inline">Loyalty</span>
-                  <span className="xl:hidden">Loy</span>
+                  <Award className="h-3.5 w-3.5 mr-1" />
+                  Loyalty
                 </Button>
                 <Button
                   variant="outline"
                   size="sm"
-                  className="flex-1 h-7 xl:h-8 text-xs bg-transparent"
+                  className="flex-1 h-8 text-xs bg-transparent"
                   onClick={() => setIsDiscountDialogOpen(true)}
                 >
-                  <Tag className="h-3 w-3 xl:h-3.5 xl:w-3.5 mr-1" />
-                  <span className="hidden xl:inline">Discount</span>
-                  <span className="xl:hidden">Disc</span>
+                  <Tag className="h-3.5 w-3.5 mr-1" />
+                  Discount
                 </Button>
                 <Button
                   variant="outline"
                   size="sm"
-                  className="flex-1 h-7 xl:h-8 text-xs bg-transparent"
+                  className="flex-1 h-8 text-xs bg-transparent"
                   onClick={() => setIsDeliveryDialogOpen(true)}
                 >
-                  <Truck className="h-3 w-3 xl:h-3.5 xl:w-3.5 mr-1" />
-                  <span className="hidden xl:inline">Delivery</span>
-                  <span className="xl:hidden">Del</span>
+                  <Truck className="h-3.5 w-3.5 mr-1" />
+                  Delivery
                 </Button>
               </div>
 
               <div className="flex flex-col space-y-2">
                 <Button
-                  className="w-full bg-[#635bff] text-white hover:bg-[#635bff]/90 text-sm xl:text-lg py-4 xl:py-7 shadow-[0_4px_14px_0_rgba(99,91,255,0.4)]"
+                  className="w-full bg-[#635bff] text-white hover:bg-[#635bff]/90 text-lg py-6 shadow-[0_4px_14px_0_rgba(99,91,255,0.4)]"
                   onClick={() => setIsPaymentModalOpen(true)}
                   disabled={cart.length === 0}
                 >
-                  <span className="truncate">
-                    Checkout {cart.reduce((sum, item) => sum + item.quantity, 0)} (₦{total.toLocaleString()})
-                  </span>
+                  Checkout {itemCount} (₦{total.toLocaleString()})
                 </Button>
-                <Button variant="outline" className="w-full text-sm bg-transparent" onClick={holdOrder}>
-                  <Pause className="mr-2 h-4 w-4 xl:h-5 xl:w-5" />
+                <Button variant="outline" className="w-full bg-transparent" onClick={holdOrder}>
+                  <Pause className="mr-2 h-5 w-5" />
                   Hold Order
                 </Button>
               </div>
@@ -1509,41 +1510,223 @@ export default function CashierPage() {
         </div>
       </div>
 
-      {/* Mobile Bottom Navigation */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t shadow-lg z-40 flex-shrink-0">
-        <div className="flex items-center justify-between p-2">
-          <div className="flex-1 min-w-0">
-            {cart.length > 0 && (
-              <div className="text-center">
-                <p className="text-xs text-gray-500">{cart.reduce((sum, item) => sum + item.quantity, 0)} items</p>
-                <p className="font-bold text-sm truncate">₦{total.toLocaleString()}</p>
+      {/* Mobile Cart Summary - Floating */}
+      <div className="lg:hidden fixed bottom-16 left-0 right-0 bg-white border-t shadow-lg z-30">
+        {cart.length > 0 && (
+          <div className="p-3">
+            {/* Collapsed Summary */}
+            <div
+              className="flex items-center justify-between cursor-pointer"
+              onClick={() => setCartSummaryExpanded(!cartSummaryExpanded)}
+            >
+              <div className="flex items-center space-x-3">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-10 w-10 p-0 relative bg-transparent"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setIsMobileCartOpen(true)
+                  }}
+                >
+                  <ShoppingCart className="h-4 w-4" />
+                  <Badge className="absolute -top-2 -right-2 h-5 w-5 p-0 text-xs bg-[#635bff] text-white flex items-center justify-center">
+                    {itemCount}
+                  </Badge>
+                </Button>
+                <div>
+                  <p className="text-sm font-medium">{itemCount} items</p>
+                  <p className="text-xs text-gray-500">Tap to view cart</p>
+                </div>
+              </div>
+              <div className="flex items-center space-x-2">
+                <div className="text-right">
+                  <p className="font-bold text-lg">₦{total.toLocaleString()}</p>
+                </div>
+                <ChevronUp className={`h-4 w-4 transition-transform ${cartSummaryExpanded ? "rotate-180" : ""}`} />
+              </div>
+            </div>
+
+            {/* Expanded Summary */}
+            {cartSummaryExpanded && (
+              <div className="mt-3 pt-3 border-t space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span>Subtotal:</span>
+                  <span>₦{subtotal.toLocaleString()}</span>
+                </div>
+                {discount > 0 && (
+                  <div className="flex justify-between text-sm">
+                    <span>Discount:</span>
+                    <span className="text-red-500">-₦{discount.toLocaleString()}</span>
+                  </div>
+                )}
+                {deliveryFee > 0 && (
+                  <div className="flex justify-between text-sm">
+                    <span>Delivery Fee:</span>
+                    <span>₦{deliveryFee.toLocaleString()}</span>
+                  </div>
+                )}
+                <div className="flex justify-between text-sm">
+                  <span>VAT (8%):</span>
+                  <span>₦{vat.toLocaleString()}</span>
+                </div>
+                {loyaltyPoints > 0 && (
+                  <div className="flex justify-between text-sm">
+                    <span>Loyalty Points:</span>
+                    <span className="text-red-500">-₦{loyaltyPoints.toLocaleString()}</span>
+                  </div>
+                )}
+                <div className="flex space-x-2 mt-3">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="flex-1 h-8 text-xs bg-transparent"
+                    onClick={() => setIsLoyaltyDialogOpen(true)}
+                  >
+                    <Award className="h-3 w-3 mr-1" />
+                    Loyalty
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="flex-1 h-8 text-xs bg-transparent"
+                    onClick={() => setIsDiscountDialogOpen(true)}
+                  >
+                    <Tag className="h-3 w-3 mr-1" />
+                    Discount
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="flex-1 h-8 text-xs bg-transparent"
+                    onClick={() => setIsDeliveryDialogOpen(true)}
+                  >
+                    <Truck className="h-3 w-3 mr-1" />
+                    Delivery
+                  </Button>
+                </div>
               </div>
             )}
           </div>
+        )}
+      </div>
 
-          <div className="flex space-x-2 flex-shrink-0">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={holdOrder}
-              disabled={cart.length === 0}
-              className="flex items-center space-x-1 text-xs bg-transparent"
-            >
-              <Pause className="h-3 w-3 sm:h-4 sm:w-4" />
-              <span>Hold</span>
-            </Button>
+      {/* Mobile Bottom Navigation */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t shadow-lg z-40">
+        <div className="flex items-center justify-between p-3">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={holdOrder}
+            disabled={cart.length === 0}
+            className="flex items-center space-x-1 bg-transparent"
+          >
+            <Pause className="h-4 w-4" />
+            <span>Hold</span>
+          </Button>
 
-            <Button
-              className="bg-[#635bff] text-white hover:bg-[#635bff]/90 shadow-[0_4px_14px_0_rgba(99,91,255,0.4)] flex items-center space-x-1 text-xs"
-              onClick={() => setIsPaymentModalOpen(true)}
-              disabled={cart.length === 0}
-            >
-              <ShoppingCart className="h-3 w-3 sm:h-4 sm:w-4" />
-              <span>Checkout</span>
-            </Button>
-          </div>
+          <Button
+            className="bg-[#635bff] text-white hover:bg-[#635bff]/90 shadow-[0_4px_14px_0_rgba(99,91,255,0.4)] flex items-center space-x-2 px-6 py-3"
+            onClick={() => setIsPaymentModalOpen(true)}
+            disabled={cart.length === 0}
+          >
+            <span>Checkout</span>
+            {cart.length > 0 && <span>₦{total.toLocaleString()}</span>}
+          </Button>
         </div>
       </div>
+
+      {/* Mobile Cart Sheet */}
+      <Sheet open={isMobileCartOpen} onOpenChange={setIsMobileCartOpen}>
+        <SheetContent side="bottom" className="h-[80vh]">
+          <SheetHeader>
+            <SheetTitle>Cart Items ({itemCount})</SheetTitle>
+          </SheetHeader>
+          <div className="flex flex-col h-full">
+            {cart.length === 0 ? (
+              <div className="flex-1 flex flex-col items-center justify-center text-center text-gray-500">
+                <ShoppingCart className="h-12 w-12 mb-4" />
+                <p>Your cart is empty</p>
+              </div>
+            ) : (
+              <>
+                <div className="flex-1 overflow-y-auto py-4">
+                  <div className="space-y-3">
+                    {cart.map((item) => (
+                      <div key={item.id} className="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
+                        <div className="flex items-center min-w-0 flex-1">
+                          <div className="w-12 h-12 relative mr-3 flex-shrink-0">
+                            <Image
+                              src={item.image || "/placeholder.svg"}
+                              alt={item.name}
+                              fill
+                              className="object-contain rounded"
+                            />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <h3 className="font-medium text-sm truncate">{item.name}</h3>
+                            <p className="text-sm text-[#635bff]">
+                              ₦{item.price.toLocaleString()} x {item.quantity}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex items-center space-x-2 flex-shrink-0">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="h-8 w-8 p-0 bg-transparent"
+                            onClick={() => removeFromCart(item.id)}
+                          >
+                            <Minus className="h-4 w-4" />
+                          </Button>
+                          <span className="text-sm font-medium min-w-[20px] text-center">{item.quantity}</span>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="h-8 w-8 p-0 bg-transparent"
+                            onClick={() => addToCart(item)}
+                          >
+                            <Plus className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="destructive"
+                            size="sm"
+                            className="h-8 w-8 p-0"
+                            onClick={() => deleteFromCart(item.id)}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="border-t pt-4">
+                  <div className="space-y-2 mb-4">
+                    <div className="flex justify-between text-sm">
+                      <span>Subtotal:</span>
+                      <span>₦{subtotal.toLocaleString()}</span>
+                    </div>
+                    <div className="flex justify-between font-bold">
+                      <span>Total:</span>
+                      <span>₦{total.toLocaleString()}</span>
+                    </div>
+                  </div>
+                  <Button
+                    className="w-full bg-[#635bff] text-white hover:bg-[#635bff]/90"
+                    onClick={() => {
+                      setIsMobileCartOpen(false)
+                      setIsPaymentModalOpen(true)
+                    }}
+                  >
+                    Proceed to Checkout
+                  </Button>
+                </div>
+              </>
+            )}
+          </div>
+        </SheetContent>
+      </Sheet>
 
       {/* Mobile Filters Sheet */}
       <Sheet open={isFiltersOpen} onOpenChange={setIsFiltersOpen}>
@@ -1606,17 +1789,17 @@ export default function CashierPage() {
       {/* Payment Modal */}
       {isPaymentModalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white p-4 sm:p-6 rounded-lg shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto">
+          <div className="bg-white p-6 rounded-lg shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto">
             <h2 className="text-lg font-bold mb-4">Select Payment Method</h2>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 gap-4">
               {paymentMethods.map((method) => (
                 <button
                   key={method.id}
-                  className={`flex flex-col items-center justify-center p-3 sm:p-4 border rounded-lg hover:shadow-md transition-shadow ${method.color} cursor-pointer`}
+                  className={`flex flex-col items-center justify-center p-4 border rounded-lg hover:shadow-md transition-shadow ${method.color} cursor-pointer`}
                   onClick={() => handlePaymentMethodSelect(method.id)}
                 >
                   {method.icon}
-                  <span className="mt-2 text-xs sm:text-sm text-center">{method.name}</span>
+                  <span className="mt-2 text-sm text-center">{method.name}</span>
                 </button>
               ))}
             </div>
@@ -1634,15 +1817,13 @@ export default function CashierPage() {
         <DialogContent className="sm:max-w-[90vw] max-w-full w-full h-[90vh] sm:h-auto p-0 rounded-lg">
           <div className="flex flex-col sm:flex-row h-full">
             {/* Left side - Bank selection */}
-            <div className="w-full sm:w-1/2 p-4 sm:p-6 flex flex-col min-h-0">
-              <DialogHeader className="flex-shrink-0">
-                <DialogTitle className="text-xl sm:text-2xl">QR Code Payment</DialogTitle>
-                <DialogDescription className="text-sm sm:text-base">
-                  Scan this QR code with your banking app to pay
-                </DialogDescription>
+            <div className="w-full sm:w-1/2 p-6 flex flex-col">
+              <DialogHeader>
+                <DialogTitle className="text-2xl">QR Code Payment</DialogTitle>
+                <DialogDescription>Scan this QR code with your banking app to pay</DialogDescription>
               </DialogHeader>
 
-              <div className="space-y-4 sm:space-y-6 py-4 flex-1 overflow-y-auto">
+              <div className="space-y-6 py-4 flex-1 overflow-y-auto">
                 <div>
                   <label className="text-sm font-medium mb-2 block">Select Bank</label>
                   <Select value={selectedQrBank} onValueChange={setSelectedQrBank}>
@@ -1658,11 +1839,11 @@ export default function CashierPage() {
                                 src={bank.logo || "/placeholder.svg"}
                                 alt={bank.name}
                                 fill
-                                style={{ objectFit: "contain" }}
+                                className="object-contain"
                               />
                             </div>
-                            <span className="truncate">{bank.name}</span>
-                            {bank.ussd && <span className="ml-2 text-xs text-gray-500 flex-shrink-0">{bank.ussd}</span>}
+                            <span>{bank.name}</span>
+                            {bank.ussd && <span className="ml-2 text-xs text-gray-500">{bank.ussd}</span>}
                           </div>
                         </SelectItem>
                       ))}
@@ -1678,7 +1859,7 @@ export default function CashierPage() {
                 </div>
 
                 <Button
-                  className="w-full bg-[#635bff] hover:bg-[#635bff]/90 shadow-[0_4px_14px_0_rgba(99,91,255,0.4)] flex-shrink-0"
+                  className="w-full bg-[#635bff] hover:bg-[#635bff]/90 shadow-[0_4px_14px_0_rgba(99,91,255,0.4)]"
                   onClick={handlePaymentComplete}
                 >
                   Complete Payment
@@ -1687,10 +1868,10 @@ export default function CashierPage() {
             </div>
 
             {/* Right side - QR Code */}
-            <div className="w-full sm:w-1/2 bg-gray-50 flex flex-col items-center justify-center p-4 sm:p-6 min-h-0">
+            <div className="w-full sm:w-1/2 bg-gray-50 flex flex-col items-center justify-center p-6">
               <QRCodeDisplay
                 value={`oranjpay:payment:${total}:${Date.now()}`}
-                size={200}
+                size={250}
                 amount={total}
                 bankName={banks.find((b) => b.code === selectedQrBank)?.name || "OranjPay Bank"}
                 accountName="OranjPay Merchant"
@@ -1706,15 +1887,13 @@ export default function CashierPage() {
         <DialogContent className="sm:max-w-[90vw] max-w-full w-full h-[90vh] sm:h-auto p-0 rounded-lg">
           <div className="flex flex-col sm:flex-row h-full">
             {/* Left side - Bank selection */}
-            <div className="w-full sm:w-1/2 p-4 sm:p-6 flex flex-col min-h-0">
-              <DialogHeader className="flex-shrink-0">
-                <DialogTitle className="text-xl sm:text-2xl">Bank Transfer Payment</DialogTitle>
-                <DialogDescription className="text-sm sm:text-base">
-                  Transfer to this account to complete your payment
-                </DialogDescription>
+            <div className="w-full sm:w-1/2 p-6 flex flex-col">
+              <DialogHeader>
+                <DialogTitle className="text-2xl">Bank Transfer Payment</DialogTitle>
+                <DialogDescription>Transfer to this account to complete your payment</DialogDescription>
               </DialogHeader>
 
-              <div className="space-y-4 sm:space-y-6 py-4 flex-1 overflow-y-auto">
+              <div className="space-y-6 py-4 flex-1 overflow-y-auto">
                 <div>
                   <label className="text-sm font-medium mb-2 block">Select Bank</label>
                   <Select value={selectedBank} onValueChange={setSelectedBank}>
@@ -1730,10 +1909,10 @@ export default function CashierPage() {
                                 src={bank.logo || "/placeholder.svg"}
                                 alt={bank.name}
                                 fill
-                                style={{ objectFit: "contain" }}
+                                className="object-contain"
                               />
                             </div>
-                            <span className="truncate">{bank.name}</span>
+                            <span>{bank.name}</span>
                           </div>
                         </SelectItem>
                       ))}
@@ -1743,25 +1922,23 @@ export default function CashierPage() {
 
                 <div>
                   <label className="text-sm font-medium mb-2 block">Virtual Account Number</label>
-                  <div className="flex items-center justify-between border rounded-md p-3 sm:p-5 bg-gray-50">
+                  <div className="flex items-center justify-between border rounded-md p-5 bg-gray-50">
                     {loadingVirtualAccount ? (
                       <div className="w-full flex justify-center">
-                        <div className="h-6 sm:h-8 w-32 sm:w-48 bg-gray-200 animate-pulse rounded"></div>
+                        <div className="h-8 w-48 bg-gray-200 animate-pulse rounded"></div>
                       </div>
                     ) : (
                       <>
-                        <span className="text-lg sm:text-2xl xl:text-3xl font-mono font-bold truncate">
-                          {virtualAccount}
-                        </span>
+                        <span className="text-3xl font-mono font-bold">{virtualAccount}</span>
                         <Button
                           variant="ghost"
                           size="sm"
                           onClick={() => copyToClipboard(virtualAccount)}
-                          className="h-8 w-8 sm:h-10 sm:w-10 p-0 flex-shrink-0 ml-2"
+                          className="h-10 w-10 p-0 ml-2"
                         >
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
-                            className="h-4 w-4 sm:h-5 sm:w-5"
+                            className="h-5 w-5"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -1777,7 +1954,7 @@ export default function CashierPage() {
                       </>
                     )}
                   </div>
-                  <p className="text-sm text-gray-500 mt-1 truncate">
+                  <p className="text-sm text-gray-500 mt-1">
                     {loadingVirtualAccount
                       ? "Loading account details..."
                       : `Account Name: OranjPay Demo Store - ${banks.find((b) => b.code === selectedBank)?.name}`}
@@ -1792,7 +1969,7 @@ export default function CashierPage() {
                 </div>
 
                 <Button
-                  className="w-full bg-[#635bff] hover:bg-[#635bff]/90 shadow-[0_4px_14px_0_rgba(99,91,255,0.4)] flex-shrink-0"
+                  className="w-full bg-[#635bff] hover:bg-[#635bff]/90 shadow-[0_4px_14px_0_rgba(99,91,255,0.4)]"
                   onClick={handlePaymentComplete}
                 >
                   Complete Payment
@@ -1801,38 +1978,38 @@ export default function CashierPage() {
             </div>
 
             {/* Right side - Instructions */}
-            <div className="w-full sm:w-1/2 bg-gray-50 flex flex-col items-center justify-center p-4 sm:p-6 min-h-0 overflow-y-auto">
+            <div className="w-full sm:w-1/2 bg-gray-50 flex flex-col items-center justify-center p-6 overflow-y-auto">
               <div className="max-w-md text-center">
-                <h3 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">How to Pay</h3>
+                <h3 className="text-2xl font-bold mb-6">How to Pay</h3>
 
-                <div className="space-y-4 sm:space-y-6">
-                  <div className="bg-white p-3 sm:p-4 rounded-lg shadow-sm">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#635bff]/20 text-[#635bff] rounded-full flex items-center justify-center mx-auto mb-3">
-                      <span className="font-bold text-base sm:text-lg">1</span>
+                <div className="space-y-6">
+                  <div className="bg-white p-4 rounded-lg shadow-sm">
+                    <div className="w-12 h-12 bg-[#635bff]/20 text-[#635bff] rounded-full flex items-center justify-center mx-auto mb-3">
+                      <span className="font-bold text-lg">1</span>
                     </div>
                     <h4 className="font-medium mb-2">Select Your Bank</h4>
                     <p className="text-gray-600 text-sm">Choose your bank from the dropdown menu on the left</p>
                   </div>
 
-                  <div className="bg-white p-3 sm:p-4 rounded-lg shadow-sm">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#635bff]/20 text-[#635bff] rounded-full flex items-center justify-center mx-auto mb-3">
-                      <span className="font-bold text-base sm:text-lg">2</span>
+                  <div className="bg-white p-4 rounded-lg shadow-sm">
+                    <div className="w-12 h-12 bg-[#635bff]/20 text-[#635bff] rounded-full flex items-center justify-center mx-auto mb-3">
+                      <span className="font-bold text-lg">2</span>
                     </div>
                     <h4 className="font-medium mb-2">Copy Account Number</h4>
                     <p className="text-gray-600 text-sm">Copy the generated virtual account number</p>
                   </div>
 
-                  <div className="bg-white p-3 sm:p-4 rounded-lg shadow-sm">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#635bff]/20 text-[#635bff] rounded-full flex items-center justify-center mx-auto mb-3">
-                      <span className="font-bold text-base sm:text-lg">3</span>
+                  <div className="bg-white p-4 rounded-lg shadow-sm">
+                    <div className="w-12 h-12 bg-[#635bff]/20 text-[#635bff] rounded-full flex items-center justify-center mx-auto mb-3">
+                      <span className="font-bold text-lg">3</span>
                     </div>
                     <h4 className="font-medium mb-2">Make Transfer</h4>
                     <p className="text-gray-600 text-sm">Transfer ₦{total.toLocaleString()} to the account number</p>
                   </div>
 
-                  <div className="bg-white p-3 sm:p-4 rounded-lg shadow-sm">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#635bff]/20 text-[#635bff] rounded-full flex items-center justify-center mx-auto mb-3">
-                      <span className="font-bold text-base sm:text-lg">4</span>
+                  <div className="bg-white p-4 rounded-lg shadow-sm">
+                    <div className="w-12 h-12 bg-[#635bff]/20 text-[#635bff] rounded-full flex items-center justify-center mx-auto mb-3">
+                      <span className="font-bold text-lg">4</span>
                     </div>
                     <h4 className="font-medium mb-2">Verify Payment</h4>
                     <p className="text-gray-600 text-sm">Click "Complete Payment" once you've made the transfer</p>
@@ -1862,7 +2039,7 @@ export default function CashierPage() {
                   <div key={order.id} className="p-4 border-b bg-white rounded-lg shadow-sm mb-3">
                     <div className="flex justify-between items-start">
                       <div className="min-w-0 flex-1">
-                        <h3 className="font-bold text-lg truncate">{order.id}</h3>
+                        <h3 className="font-bold text-lg">{order.id}</h3>
                         <p className="text-gray-500 text-xs">
                           {order.timestamp.toLocaleDateString()} {order.timestamp.toLocaleTimeString()}
                         </p>
@@ -1887,16 +2064,10 @@ export default function CashierPage() {
                           {order.items.length > 4 && (
                             <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center border-2 border-white relative">
                               <span className="text-xs font-medium">+{order.items.length - 4}</span>
-                              <div className="absolute invisible group-hover:visible bg-black text-white text-xs rounded p-2 w-48 -top-2 left-full z-50">
-                                {order.items
-                                  .slice(4)
-                                  .map((item) => item.name)
-                                  .join(", ")}
-                              </div>
                             </div>
                           )}
                         </div>
-                        <p className="text-sm text-gray-600 truncate min-w-0 flex-1">
+                        <p className="text-sm text-gray-600 truncate">
                           {order.items.map((item) => item.name).join(", ")}
                         </p>
                       </div>
@@ -1937,70 +2108,52 @@ export default function CashierPage() {
             <div className="flex flex-col space-y-3">
               <Button
                 variant="outline"
-                className="flex items-center justify-start h-14 sm:h-16 text-base px-4 bg-transparent"
+                className="flex items-center justify-start h-16 text-base px-4 bg-transparent"
                 onClick={() => {
                   setIsMainMenuOpen(false)
                   setIsHeldOrdersOpen(true)
                 }}
               >
-                <Pause className="h-8 w-8 sm:h-10 sm:w-10 mr-4 text-purple-600 flex-shrink-0" />
+                <Pause className="h-10 w-10 mr-4 text-purple-600 flex-shrink-0" />
                 <span>Held Orders</span>
               </Button>
 
-              <Button
-                variant="outline"
-                className="flex items-center justify-start h-14 sm:h-16 text-base px-4 bg-transparent"
-              >
-                <ListOrdered className="h-8 w-8 sm:h-10 sm:w-10 mr-4 text-blue-600 flex-shrink-0" />
+              <Button variant="outline" className="flex items-center justify-start h-16 text-base px-4 bg-transparent">
+                <ListOrdered className="h-10 w-10 mr-4 text-blue-600 flex-shrink-0" />
                 <span>Section Order</span>
               </Button>
 
-              <Button
-                variant="outline"
-                className="flex items-center justify-start h-14 sm:h-16 text-base px-4 bg-transparent"
-              >
-                <BarChart4 className="h-8 w-8 sm:h-10 sm:w-10 mr-4 text-green-600 flex-shrink-0" />
+              <Button variant="outline" className="flex items-center justify-start h-16 text-base px-4 bg-transparent">
+                <BarChart4 className="h-10 w-10 mr-4 text-green-600 flex-shrink-0" />
                 <span>Sales</span>
               </Button>
 
-              <Button
-                variant="outline"
-                className="flex items-center justify-start h-14 sm:h-16 text-base px-4 bg-transparent"
-              >
-                <Calendar className="h-8 w-8 sm:h-10 sm:w-10 mr-4 text-amber-600 flex-shrink-0" />
+              <Button variant="outline" className="flex items-center justify-start h-16 text-base px-4 bg-transparent">
+                <Calendar className="h-10 w-10 mr-4 text-amber-600 flex-shrink-0" />
                 <span>End of Day</span>
               </Button>
 
-              <Button
-                variant="outline"
-                className="flex items-center justify-start h-14 sm:h-16 text-base px-4 bg-transparent"
-              >
-                <CreditCard className="h-8 w-8 sm:h-10 sm:w-10 mr-4 text-indigo-600 flex-shrink-0" />
+              <Button variant="outline" className="flex items-center justify-start h-16 text-base px-4 bg-transparent">
+                <CreditCard className="h-10 w-10 mr-4 text-indigo-600 flex-shrink-0" />
                 <span>Payments</span>
               </Button>
 
-              <Button
-                variant="outline"
-                className="flex items-center justify-start h-14 sm:h-16 text-base px-4 bg-transparent"
-              >
-                <RotateCcw className="h-8 w-8 sm:h-10 sm:w-10 mr-4 text-rose-600 flex-shrink-0" />
+              <Button variant="outline" className="flex items-center justify-start h-16 text-base px-4 bg-transparent">
+                <RotateCcw className="h-10 w-10 mr-4 text-rose-600 flex-shrink-0" />
                 <span>Returns</span>
               </Button>
 
-              <Button
-                variant="outline"
-                className="flex items-center justify-start h-14 sm:h-16 text-base px-4 bg-transparent"
-              >
-                <Settings className="h-8 w-8 sm:h-10 sm:w-10 mr-4 text-teal-600 flex-shrink-0" />
+              <Button variant="outline" className="flex items-center justify-start h-16 text-base px-4 bg-transparent">
+                <Settings className="h-10 w-10 mr-4 text-teal-600 flex-shrink-0" />
                 <span>Settings</span>
               </Button>
 
               <Button
                 variant="ghost"
-                className="flex items-center justify-start h-14 sm:h-16 text-base px-4 mt-4 text-red-600 hover:text-red-700 hover:bg-red-50"
+                className="flex items-center justify-start h-16 text-base px-4 mt-4 text-red-600 hover:text-red-700 hover:bg-red-50"
                 onClick={handleLogout}
               >
-                <LogOut className="h-8 w-8 sm:h-10 sm:w-10 mr-4 flex-shrink-0" />
+                <LogOut className="h-10 w-10 mr-4 flex-shrink-0" />
                 <span>Logout</span>
               </Button>
             </div>

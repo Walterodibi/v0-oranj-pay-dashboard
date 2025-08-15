@@ -418,11 +418,86 @@
   display: none;
 }
 
+/* Mobile-first responsive improvements */
+@media (max-width: 640px) {
+  /* Tighter mobile grid */
+  .mobile-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  /* Compact mobile cards */
+  .mobile-product-card {
+    min-height: 140px;
+  }
+
+  /* Better mobile spacing */
+  .mobile-spacing {
+    padding: 0.5rem;
+  }
+
+  /* Mobile cart summary positioning */
+  .mobile-cart-summary {
+    bottom: 4rem;
+  }
+}
+
+/* Professional spacing system */
+.space-system-xs {
+  margin: 0.25rem;
+}
+.space-system-sm {
+  margin: 0.5rem;
+}
+.space-system-md {
+  margin: 1rem;
+}
+.space-system-lg {
+  margin: 1.5rem;
+}
+.space-system-xl {
+  margin: 2rem;
+}
+
+/* Touch-friendly button sizes */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Smooth transitions */
+.smooth-transition {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Z-index management */
+.z-mobile-header {
+  z-index: 50;
+}
+.z-mobile-cart {
+  z-index: 40;
+}
+.z-mobile-summary {
+  z-index: 30;
+}
+.z-mobile-nav {
+  z-index: 20;
+}
+
+/* Professional shadows */
+.shadow-professional {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.shadow-professional-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
 /* Responsive breakpoints for extra large screens */
 @media (min-width: 1536px) {
   \
   .3
-  xl\:grid-cols-5 {
+  xl-grid-cols-5 {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
@@ -434,28 +509,10 @@
   white-space: nowrap;
 }
 
-/* Responsive text sizing */
-@media (max-width: 640px) {
-  .xs\:block {
-    display: block;
-  }
-}
-
-/* Ensure modals and dialogs are properly sized on mobile */
-@media (max-width: 640px) {
-  .sm\:max-w-\[90vw\] {
-    max-width: 90vw;
-  }
-
-  .sm\:h-auto {
-    height: auto;
-  }
-}
-
 /* Fix for very small screens */
 @media (max-width: 375px) {
-  .product-grid {
-    grid-template-columns: repeat(2, minmax(140px, 1fr));
+  .xs-grid-adjustment {
+    grid-template-columns: repeat(3, minmax(110px, 1fr));
   }
 }
 
@@ -468,17 +525,30 @@
   min-width: 0px;
 }
 
-/* Responsive grid adjustments */
-@media (min-width: 1280px) and (max-width: 1535px) {
-  .xl\:grid-cols-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+/* Mobile cart floating animation */
+@keyframes float-cart {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
   }
 }
 
-@media (min-width: 1536px) {
-  \
-  .2
-  xl\:grid-cols-4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+.animate-float-cart {
+  animation: float-cart 3s ease-in-out infinite;
+}
+
+/* Professional focus states */
+.focus-professional:focus {
+  outline: 2px solid #635bff;
+  outline-offset: 2px;
+}
+
+/* Improved mobile touch interactions */
+@media (hover: none) and (pointer: coarse) {
+  .hover-shadow-md:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
   }
 }
