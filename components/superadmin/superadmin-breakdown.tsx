@@ -2,88 +2,64 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Store, TrendingUp } from "lucide-react"
-
-const storeData = [
-  {
-    id: 1,
-    name: "Main Store",
-    admin: "Sarah Johnson",
-    revenue: "₦2,450,000",
-    orders: 156,
-    customers: 234,
-    products: 45,
-    status: "Active",
-    growth: "+8.2%",
-  },
-  {
-    id: 2,
-    name: "Branch Store",
-    admin: "Michael Chen",
-    revenue: "₦3,200,000",
-    orders: 203,
-    customers: 189,
-    products: 67,
-    status: "Active",
-    growth: "+15.4%",
-  },
-  {
-    id: 3,
-    name: "Mall Kiosk",
-    admin: "Jessica Williams",
-    revenue: "₦890,000",
-    orders: 67,
-    customers: 98,
-    products: 23,
-    status: "Active",
-    growth: "+3.1%",
-  },
-]
+import { Store, Users, Package, ShoppingCart } from "lucide-react"
 
 export function SuperAdminBreakdown() {
+  const breakdownData = [
+    {
+      title: "Active Stores",
+      value: "12",
+      change: "+2",
+      icon: Store,
+      color: "text-blue-600",
+      bgColor: "bg-blue-100",
+    },
+    {
+      title: "Total Customers",
+      value: "2,847",
+      change: "+156",
+      icon: Users,
+      color: "text-green-600",
+      bgColor: "bg-green-100",
+    },
+    {
+      title: "Products",
+      value: "1,234",
+      change: "+45",
+      icon: Package,
+      color: "text-purple-600",
+      bgColor: "bg-purple-100",
+    },
+    {
+      title: "Orders Today",
+      value: "89",
+      change: "+12",
+      icon: ShoppingCart,
+      color: "text-orange-600",
+      bgColor: "bg-orange-100",
+    },
+  ]
+
   return (
-    <Card className="bg-white border">
-      <CardHeader className="p-3 pb-2">
-        <CardTitle className="text-sm font-medium">Store Performance</CardTitle>
-        <p className="text-xs text-gray-600">Overview of all store locations and their metrics</p>
+    <Card className="bg-white">
+      <CardHeader className="pb-2">
+        <CardTitle className="text-sm font-medium">System Overview</CardTitle>
       </CardHeader>
-      <CardContent className="p-3 pt-0">
-        <div className="space-y-2">
-          {storeData.map((store) => (
-            <div key={store.id} className="flex items-center justify-between p-2 rounded border hover:bg-gray-50">
-              <div className="flex items-center gap-3">
-                <div className="p-1.5 bg-blue-100 rounded">
-                  <Store className="h-3 w-3 text-blue-600" />
+      <CardContent className="pt-0">
+        <div className="space-y-3">
+          {breakdownData.map((item, index) => (
+            <div key={index} className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className={`w-6 h-6 ${item.bgColor} rounded flex items-center justify-center`}>
+                  <item.icon className={`h-3 w-3 ${item.color}`} />
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h4 className="text-xs font-medium text-gray-900">{store.name}</h4>
-                    <Badge className="bg-green-100 text-green-700 text-xs px-1.5 py-0.5">{store.status}</Badge>
-                  </div>
-                  <p className="text-xs text-gray-600">Managed by {store.admin}</p>
-                </div>
+                <span className="text-xs font-medium">{item.title}</span>
               </div>
-              <div className="flex items-center gap-4 text-xs">
-                <div className="text-center">
-                  <div className="font-medium text-gray-900">{store.revenue}</div>
-                  <div className="text-gray-500">Revenue</div>
-                </div>
-                <div className="text-center">
-                  <div className="font-medium text-gray-900">{store.orders}</div>
-                  <div className="text-gray-500">Orders</div>
-                </div>
-                <div className="text-center">
-                  <div className="font-medium text-gray-900">{store.customers}</div>
-                  <div className="text-gray-500">Customers</div>
-                </div>
-                <div className="text-center">
-                  <div className="font-medium text-gray-900">{store.products}</div>
-                  <div className="text-gray-500">Products</div>
-                </div>
-                <div className="flex items-center text-green-600">
-                  <TrendingUp className="h-2.5 w-2.5 mr-1" />
-                  <span className="font-medium">{store.growth}</span>
-                </div>
+              <div className="text-right">
+                <div className="text-xs font-bold">{item.value}</div>
+                <Badge variant="outline" className="text-xs px-1 py-0 text-green-600">
+                  {item.change}
+                </Badge>
               </div>
             </div>
           ))}

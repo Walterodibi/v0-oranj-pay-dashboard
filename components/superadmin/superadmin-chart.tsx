@@ -1,48 +1,66 @@
 "use client"
 
-import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-
-const data = [
-  { name: "Jan", revenue: 4000, orders: 240 },
-  { name: "Feb", revenue: 3000, orders: 139 },
-  { name: "Mar", revenue: 2000, orders: 980 },
-  { name: "Apr", revenue: 2780, orders: 390 },
-  { name: "May", revenue: 1890, orders: 480 },
-  { name: "Jun", revenue: 2390, orders: 380 },
-  { name: "Jul", revenue: 3490, orders: 430 },
-]
+import { Badge } from "@/components/ui/badge"
+import { TrendingUp } from "lucide-react"
 
 export function SuperAdminChart() {
   return (
-    <Card className="bg-white border">
-      <CardHeader className="p-3 pb-2">
-        <CardTitle className="text-sm font-medium">Revenue Overview</CardTitle>
-        <p className="text-xs text-gray-600">Monthly performance across all stores</p>
+    <Card className="bg-white">
+      <CardHeader className="pb-2">
+        <div className="flex items-center justify-between">
+          <CardTitle className="text-sm font-medium">Revenue Overview</CardTitle>
+          <Badge variant="outline" className="text-xs px-1.5 py-0.5">
+            Last 30 days
+          </Badge>
+        </div>
       </CardHeader>
-      <CardContent className="p-3 pt-0">
-        <div className="h-48">
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={data}>
-              <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: "#6B7280" }} />
-              <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: "#6B7280" }} />
-              <Tooltip
-                contentStyle={{
-                  fontSize: "12px",
-                  backgroundColor: "white",
-                  border: "1px solid #E5E7EB",
-                  borderRadius: "6px",
-                }}
-              />
-              <Line
-                type="monotone"
-                dataKey="revenue"
-                stroke="#3B82F6"
-                strokeWidth={2}
-                dot={{ fill: "#3B82F6", strokeWidth: 2, r: 3 }}
-              />
-            </LineChart>
-          </ResponsiveContainer>
+      <CardContent className="pt-0">
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="text-2xl font-bold">₦8,540,000</div>
+              <div className="flex items-center text-xs text-green-600 mt-1">
+                <TrendingUp className="h-3 w-3 mr-1" />
+                +12.5% from last month
+              </div>
+            </div>
+          </div>
+
+          {/* Simple chart representation */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-gray-600">Week 1</span>
+              <span className="font-medium">₦2,100,000</span>
+            </div>
+            <div className="w-full bg-gray-200 rounded-full h-2">
+              <div className="bg-blue-500 h-2 rounded-full" style={{ width: "75%" }}></div>
+            </div>
+
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-gray-600">Week 2</span>
+              <span className="font-medium">₦2,300,000</span>
+            </div>
+            <div className="w-full bg-gray-200 rounded-full h-2">
+              <div className="bg-green-500 h-2 rounded-full" style={{ width: "85%" }}></div>
+            </div>
+
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-gray-600">Week 3</span>
+              <span className="font-medium">₦2,040,000</span>
+            </div>
+            <div className="w-full bg-gray-200 rounded-full h-2">
+              <div className="bg-yellow-500 h-2 rounded-full" style={{ width: "70%" }}></div>
+            </div>
+
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-gray-600">Week 4</span>
+              <span className="font-medium">₦2,100,000</span>
+            </div>
+            <div className="w-full bg-gray-200 rounded-full h-2">
+              <div className="bg-purple-500 h-2 rounded-full" style={{ width: "75%" }}></div>
+            </div>
+          </div>
         </div>
       </CardContent>
     </Card>

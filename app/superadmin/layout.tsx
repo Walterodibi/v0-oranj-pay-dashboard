@@ -20,7 +20,7 @@ export default function SuperAdminLayout({
         <Suspense fallback={<div>Loading...</div>}>
           <SuperAdminSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         </Suspense>
-        <main className="flex-1 lg:ml-56 mt-12">{children}</main>
+        <main className="flex-1 lg:ml-56 mt-12 pt-2">{children}</main>
       </div>
     </div>
   )

@@ -22,6 +22,8 @@ import {
   X,
   Tag,
   Building,
+  Warehouse,
+  FileText,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -31,14 +33,14 @@ interface SidebarProps {
 }
 
 const navigation = [
-  { name: "Home", href: "/superadmin", icon: Home },
+  { name: "Dashboard", href: "/superadmin", icon: Home },
+  { name: "Inventory", href: "/superadmin/inventory", icon: Warehouse },
   { name: "Orders", href: "/superadmin/transactions", icon: ShoppingCart, badge: "3" },
   { name: "Products", href: "/superadmin/products", icon: Package },
   { name: "Customers", href: "/superadmin/customers", icon: Users },
+  { name: "Storefronts", href: "/superadmin/storefronts", icon: Store },
   { name: "Analytics", href: "/superadmin/analytics", icon: BarChart3 },
-  { name: "Marketing", href: "/superadmin/promotions", icon: Tag },
-  { name: "Discounts", href: "/superadmin/loyalty", icon: Gift },
-  { name: "Content", href: "/superadmin/storefronts", icon: Store },
+  { name: "Reports", href: "/superadmin/reports", icon: FileText },
 ]
 
 const userManagement = [
@@ -50,6 +52,8 @@ const userManagement = [
 const systemSettings = [
   { name: "Payment Settings", href: "/superadmin/payment-settings", icon: CreditCard },
   { name: "POS Settings", href: "/superadmin/pos-settings", icon: Building },
+  { name: "Promotions", href: "/superadmin/promotions", icon: Tag },
+  { name: "Loyalty Programs", href: "/superadmin/loyalty", icon: Gift },
   { name: "System Settings", href: "/superadmin/settings", icon: Settings },
 ]
 
@@ -78,7 +82,7 @@ export function SuperAdminSidebar({ open, onClose }: SidebarProps) {
             </Button>
           </div>
 
-          <div className="flex-1 px-2 pb-3">
+          <div className="flex-1 px-2 pb-3 pt-2">
             {/* Main Navigation */}
             <nav className="space-y-0.5">
               {navigation.map((item) => {

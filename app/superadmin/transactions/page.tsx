@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Search, Calendar, Filter, MoreHorizontal } from "lucide-react"
+import { Search, Filter, MoreHorizontal } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
@@ -110,41 +110,27 @@ export default function OrdersPage() {
         </div>
       </div>
 
-      {/* Stats - Ultra compact */}
-      <div className="grid grid-cols-6 gap-3 mb-3">
+      {/* Analytics Banner - Consistent with products page */}
+      <div className="grid grid-cols-3 gap-3 mb-3">
         <div className="bg-white p-2 rounded border">
-          <div className="flex items-center gap-1.5 mb-1">
-            <Calendar className="h-2.5 w-2.5 text-gray-500" />
-            <span className="text-xs text-gray-600">Today</span>
+          <div className="text-xs text-gray-600 mb-1">Average order value</div>
+          <div className="text-base font-semibold">₦45,250</div>
+          <div className="text-xs text-green-600">+8.2% from last month</div>
+        </div>
+        <div className="bg-white p-2 rounded border">
+          <div className="text-xs text-gray-600 mb-1">Orders by fulfillment status</div>
+          <div className="flex gap-3 text-xs">
+            <span className="text-green-600 border-b border-green-600 pb-0.5">Fulfilled: 68%</span>
+            <span className="text-yellow-600">Pending: 32%</span>
           </div>
-          <div className="text-xs text-gray-600">Orders</div>
-          <div className="text-base font-semibold">0</div>
-          <div className="text-xs text-gray-500">—</div>
         </div>
         <div className="bg-white p-2 rounded border">
-          <div className="text-xs text-gray-600">Items ordered</div>
-          <div className="text-base font-semibold">0</div>
-          <div className="text-xs text-gray-500">—</div>
-        </div>
-        <div className="bg-white p-2 rounded border">
-          <div className="text-xs text-gray-600">Returns</div>
-          <div className="text-base font-semibold">NGN 0</div>
-          <div className="text-xs text-gray-500">—</div>
-        </div>
-        <div className="bg-white p-2 rounded border">
-          <div className="text-xs text-gray-600">Orders fulfilled</div>
-          <div className="text-base font-semibold">0</div>
-          <div className="text-xs text-gray-500">—</div>
-        </div>
-        <div className="bg-white p-2 rounded border">
-          <div className="text-xs text-gray-600">Orders delivered</div>
-          <div className="text-base font-semibold">0</div>
-          <div className="text-xs text-gray-500">—</div>
-        </div>
-        <div className="bg-white p-2 rounded border">
-          <div className="text-xs text-gray-600">Order to fulfill</div>
-          <div className="text-base font-semibold">0</div>
-          <div className="text-xs text-gray-500">—</div>
+          <div className="text-xs text-gray-600 mb-1">Payment method breakdown</div>
+          <div className="flex gap-3 text-xs">
+            <span className="text-blue-600 border-b border-blue-600 pb-0.5">Card: 45%</span>
+            <span className="text-gray-500">Cash: 35%</span>
+            <span className="text-purple-600">Transfer: 20%</span>
+          </div>
         </div>
       </div>
 
