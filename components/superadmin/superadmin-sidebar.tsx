@@ -10,21 +10,20 @@ import {
   ShoppingCart,
   Package,
   Users,
-  Megaphone,
-  Percent,
-  FileText,
-  TrendingUp,
-  Globe,
+  UserCog,
+  Store,
   CreditCard,
   Settings,
   ChevronDown,
   ChevronRight,
   Shield,
-  UserCog,
-  Store,
   Truck,
   Gift,
   X,
+  FileText,
+  Warehouse,
+  Tag,
+  Building,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -36,33 +35,32 @@ interface SidebarProps {
 const navigation = [
   { name: "Home", href: "/superadmin", icon: Home },
   { name: "Analytics", href: "/superadmin/analytics", icon: BarChart3 },
-  { name: "Orders", href: "/superadmin/orders", icon: ShoppingCart },
+  { name: "Transactions", href: "/superadmin/transactions", icon: ShoppingCart },
   { name: "Products", href: "/superadmin/products", icon: Package },
+  { name: "Inventory", href: "/superadmin/inventory", icon: Warehouse },
   { name: "Customers", href: "/superadmin/customers", icon: Users },
-  { name: "Marketing", href: "/superadmin/marketing", icon: Megaphone },
-  { name: "Discounts", href: "/superadmin/discounts", icon: Percent },
-  { name: "Content", href: "/superadmin/content", icon: FileText },
-  { name: "Reports", href: "/superadmin/reports", icon: TrendingUp },
+  { name: "Storefronts", href: "/superadmin/storefronts", icon: Store },
+  { name: "Promotions", href: "/superadmin/promotions", icon: Tag },
+  { name: "Loyalty Programs", href: "/superadmin/loyalty", icon: Gift },
+  { name: "Reports", href: "/superadmin/reports", icon: FileText },
 ]
 
-const salesChannels = [
-  { name: "Online Store", href: "/superadmin/online-store", icon: Globe },
-  { name: "Point of Sale", href: "/superadmin/pos", icon: Store },
-]
-
-const apps = [
+const userManagement = [
   { name: "Admin Management", href: "/superadmin/admin-management", icon: UserCog },
   { name: "Cashier Management", href: "/superadmin/cashier-management", icon: Shield },
-  { name: "Store Management", href: "/superadmin/store-management", icon: Store },
   { name: "Driver Management", href: "/superadmin/driver-management", icon: Truck },
-  { name: "Loyalty Programs", href: "/superadmin/loyalty", icon: Gift },
-  { name: "Payment Gateway", href: "/superadmin/payments", icon: CreditCard },
+]
+
+const systemSettings = [
+  { name: "Payment Settings", href: "/superadmin/payment-settings", icon: CreditCard },
+  { name: "POS Settings", href: "/superadmin/pos-settings", icon: Building },
+  { name: "System Settings", href: "/superadmin/settings", icon: Settings },
 ]
 
 export function SuperAdminSidebar({ open, onClose }: SidebarProps) {
   const pathname = usePathname()
-  const [salesChannelsOpen, setSalesChannelsOpen] = useState(true)
-  const [appsOpen, setAppsOpen] = useState(true)
+  const [userManagementOpen, setUserManagementOpen] = useState(true)
+  const [systemSettingsOpen, setSystemSettingsOpen] = useState(true)
 
   return (
     <>
@@ -105,22 +103,22 @@ export function SuperAdminSidebar({ open, onClose }: SidebarProps) {
               })}
             </nav>
 
-            {/* Sales Channels */}
+            {/* User Management */}
             <div className="mt-8">
               <button
-                onClick={() => setSalesChannelsOpen(!salesChannelsOpen)}
+                onClick={() => setUserManagementOpen(!userManagementOpen)}
                 className="flex items-center w-full px-3 py-2 text-sm font-medium text-gray-400 hover:text-white transition-colors"
               >
-                {salesChannelsOpen ? (
+                {userManagementOpen ? (
                   <ChevronDown className="mr-2 h-4 w-4" />
                 ) : (
                   <ChevronRight className="mr-2 h-4 w-4" />
                 )}
-                Sales channels
+                User Management
               </button>
-              {salesChannelsOpen && (
+              {userManagementOpen && (
                 <div className="mt-1 space-y-1">
-                  {salesChannels.map((item) => {
+                  {userManagement.map((item) => {
                     const isActive = pathname === item.href
                     return (
                       <Link
@@ -140,18 +138,22 @@ export function SuperAdminSidebar({ open, onClose }: SidebarProps) {
               )}
             </div>
 
-            {/* Apps */}
+            {/* System Settings */}
             <div className="mt-8">
               <button
-                onClick={() => setAppsOpen(!appsOpen)}
+                onClick={() => setSystemSettingsOpen(!systemSettingsOpen)}
                 className="flex items-center w-full px-3 py-2 text-sm font-medium text-gray-400 hover:text-white transition-colors"
               >
-                {appsOpen ? <ChevronDown className="mr-2 h-4 w-4" /> : <ChevronRight className="mr-2 h-4 w-4" />}
-                Apps
+                {systemSettingsOpen ? (
+                  <ChevronDown className="mr-2 h-4 w-4" />
+                ) : (
+                  <ChevronRight className="mr-2 h-4 w-4" />
+                )}
+                System Settings
               </button>
-              {appsOpen && (
+              {systemSettingsOpen && (
                 <div className="mt-1 space-y-1">
-                  {apps.map((item) => {
+                  {systemSettings.map((item) => {
                     const isActive = pathname === item.href
                     return (
                       <Link
@@ -170,22 +172,6 @@ export function SuperAdminSidebar({ open, onClose }: SidebarProps) {
                 </div>
               )}
             </div>
-          </div>
-
-          {/* Settings at bottom */}
-          <div className="p-3 border-t border-gray-700">
-            <Link
-              href="/superadmin/settings"
-              className={cn(
-                "flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors",
-                pathname === "/superadmin/settings"
-                  ? "bg-gray-700 text-white"
-                  : "text-gray-300 hover:bg-gray-700 hover:text-white",
-              )}
-            >
-              <Settings className="mr-3 h-5 w-5" />
-              Settings
-            </Link>
           </div>
         </div>
       </div>
