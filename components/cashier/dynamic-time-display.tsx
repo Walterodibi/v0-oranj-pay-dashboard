@@ -18,10 +18,11 @@ export function DynamicTimeDisplay({ className = "" }: TimeDisplayProps) {
     return () => clearInterval(timer)
   }, [])
 
-  // Format time as HH:MM AM/PM
+  // Format time as HH:MM:SS AM/PM
   const formattedTime = currentTime.toLocaleTimeString("en-US", {
     hour: "numeric",
     minute: "2-digit",
+    second: "2-digit",
     hour12: true,
   })
 
@@ -73,7 +74,7 @@ export function DynamicTimeDisplay({ className = "" }: TimeDisplayProps) {
   }
 
   return (
-    <div className={`relative overflow-hidden rounded-md h-12 w-40 flex items-center justify-center ${className}`}>
+    <div className={`relative overflow-hidden rounded-md h-8 w-32 flex items-center justify-center ${className}`}>
       {/* Black background */}
       <div className="absolute inset-0 bg-black"></div>
 
@@ -83,38 +84,38 @@ export function DynamicTimeDisplay({ className = "" }: TimeDisplayProps) {
       {/* Stars (only visible at night) */}
       {!isDaytime && (
         <div className="absolute inset-0">
-          <div className="absolute h-0.5 w-0.5 rounded-full bg-white top-1 left-3 opacity-70"></div>
-          <div className="absolute h-0.5 w-0.5 rounded-full bg-white top-3 left-7 opacity-90"></div>
-          <div className="absolute h-1 w-1 rounded-full bg-white top-2 left-12 opacity-80"></div>
-          <div className="absolute h-0.5 w-0.5 rounded-full bg-white top-5 left-5 opacity-60"></div>
-          <div className="absolute h-0.5 w-0.5 rounded-full bg-white top-6 left-14 opacity-70"></div>
-          <div className="absolute h-0.5 w-0.5 rounded-full bg-white top-1 left-20 opacity-90"></div>
-          <div className="absolute h-1 w-1 rounded-full bg-white top-4 left-24 opacity-80"></div>
-          <div className="absolute h-0.5 w-0.5 rounded-full bg-white top-2 left-28 opacity-70"></div>
-          <div className="absolute h-0.5 w-0.5 rounded-full bg-white top-7 left-32 opacity-90"></div>
+          <div className="absolute h-0.5 w-0.5 rounded-full bg-white top-1 left-2 opacity-70"></div>
+          <div className="absolute h-0.5 w-0.5 rounded-full bg-white top-2 left-5 opacity-90"></div>
+          <div className="absolute h-0.5 w-0.5 rounded-full bg-white top-1.5 left-8 opacity-80"></div>
+          <div className="absolute h-0.5 w-0.5 rounded-full bg-white top-3 left-3 opacity-60"></div>
+          <div className="absolute h-0.5 w-0.5 rounded-full bg-white top-4 left-10 opacity-70"></div>
+          <div className="absolute h-0.5 w-0.5 rounded-full bg-white top-1 left-14 opacity-90"></div>
+          <div className="absolute h-0.5 w-0.5 rounded-full bg-white top-2.5 left-18 opacity-80"></div>
+          <div className="absolute h-0.5 w-0.5 rounded-full bg-white top-1 left-20 opacity-70"></div>
+          <div className="absolute h-0.5 w-0.5 rounded-full bg-white top-4 left-22 opacity-90"></div>
         </div>
       )}
 
       {/* Clouds (only visible during day) */}
       {isDaytime && (
         <div className="absolute inset-0">
-          <div className="absolute h-1.5 w-6 rounded-full bg-white top-2 left-5 opacity-40"></div>
-          <div className="absolute h-1.5 w-8 rounded-full bg-white top-3 left-20 opacity-30"></div>
-          <div className="absolute h-1.5 w-5 rounded-full bg-white top-4 left-12 opacity-20"></div>
+          <div className="absolute h-1 w-4 rounded-full bg-white top-1.5 left-3 opacity-40"></div>
+          <div className="absolute h-1 w-5 rounded-full bg-white top-2 left-14 opacity-30"></div>
+          <div className="absolute h-1 w-3 rounded-full bg-white top-2.5 left-8 opacity-20"></div>
         </div>
       )}
 
       {/* Building silhouette */}
-      <div className="absolute bottom-0 left-0 right-0 h-3 flex items-end">
+      <div className="absolute bottom-0 left-0 right-0 h-2 flex items-end">
         {/* Modern mall/shop buildings silhouette */}
         <div className="w-full flex items-end justify-center">
-          <div className="h-3 w-3 bg-black border-t border-l border-r border-gray-700 rounded-t-sm"></div>
-          <div className="h-2 w-4 bg-black border-t border-l border-r border-gray-700 rounded-t-sm"></div>
-          <div className="h-3 w-3 bg-black border-t border-l border-r border-gray-700 rounded-t-sm"></div>
-          <div className="h-2.5 w-5 bg-black border-t border-l border-r border-gray-700 rounded-t-sm"></div>
+          <div className="h-2 w-2 bg-black border-t border-l border-r border-gray-700 rounded-t-sm"></div>
+          <div className="h-1.5 w-3 bg-black border-t border-l border-r border-gray-700 rounded-t-sm"></div>
+          <div className="h-2 w-2 bg-black border-t border-l border-r border-gray-700 rounded-t-sm"></div>
+          <div className="h-1.5 w-3 bg-black border-t border-l border-r border-gray-700 rounded-t-sm"></div>
+          <div className="h-1.5 w-2 bg-black border-t border-l border-r border-gray-700 rounded-t-sm"></div>
           <div className="h-2 w-3 bg-black border-t border-l border-r border-gray-700 rounded-t-sm"></div>
-          <div className="h-3 w-4 bg-black border-t border-l border-r border-gray-700 rounded-t-sm"></div>
-          <div className="h-2 w-3 bg-black border-t border-l border-r border-gray-700 rounded-t-sm"></div>
+          <div className="h-1.5 w-2 bg-black border-t border-l border-r border-gray-700 rounded-t-sm"></div>
         </div>
       </div>
 
@@ -124,20 +125,20 @@ export function DynamicTimeDisplay({ className = "" }: TimeDisplayProps) {
         style={{
           left: `${celestialPosition}%`,
           top: isDaytime
-            ? `${Math.sin((celestialPosition / 100) * Math.PI) * 70 + 15}%`
-            : `${Math.sin((celestialPosition / 100) * Math.PI) * 70 + 15}%`,
+            ? `${Math.sin((celestialPosition / 100) * Math.PI) * 60 + 20}%`
+            : `${Math.sin((celestialPosition / 100) * Math.PI) * 60 + 20}%`,
           transform: "translate(-50%, -50%)",
         }}
       >
         {isDaytime ? (
-          <div className="h-4 w-4 rounded-full bg-yellow-300 shadow-lg shadow-yellow-300/50"></div>
+          <div className="h-2.5 w-2.5 rounded-full bg-yellow-300 shadow-lg shadow-yellow-300/50"></div>
         ) : (
-          <div className="h-3.5 w-3.5 rounded-full bg-gray-200 shadow-lg shadow-gray-200/30"></div>
+          <div className="h-2 w-2 rounded-full bg-gray-200 shadow-lg shadow-gray-200/30"></div>
         )}
       </div>
 
       {/* Time display */}
-      <div className="relative z-10 font-mono font-extrabold text-white text-shadow-md text-lg tracking-tight">
+      <div className="relative z-10 font-mono font-bold text-white text-shadow-md text-xs tracking-tight">
         {formattedTime}
       </div>
     </div>

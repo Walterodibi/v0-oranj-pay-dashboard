@@ -688,6 +688,11 @@ export default function CashierPage() {
     return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
   }
 
+  // Check if product is in cart
+  const isProductInCart = (productId: number) => {
+    return cart.some((item) => item.id === productId)
+  }
+
   return (
     <div className="flex flex-col h-screen bg-gray-50 overflow-hidden">
       {/* Mobile Header */}
@@ -695,13 +700,13 @@ export default function CashierPage() {
         <div className="absolute inset-0 opacity-20">
           <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <pattern id="contourPattern" width="100" height="100" patternUnits="userSpaceOnUse">
+              <pattern id="mobileContourPattern" width="100" height="100" patternUnits="userSpaceOnUse">
                 <path d="M0,50 Q25,0 50,50 T100,50" fill="none" stroke="currentColor" strokeWidth="2" />
                 <path d="M0,70 Q25,20 50,70 T100,70" fill="none" stroke="currentColor" strokeWidth="2" />
                 <path d="M0,30 Q25,80 50,30 T100,30" fill="none" stroke="currentColor" strokeWidth="2" />
               </pattern>
             </defs>
-            <rect width="100%" height="100%" fill="url(#contourPattern)" />
+            <rect width="100%" height="100%" fill="url(#mobileContourPattern)" />
           </svg>
         </div>
 
@@ -765,13 +770,13 @@ export default function CashierPage() {
         <div className="absolute inset-0 opacity-20">
           <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <pattern id="contourPattern" width="100" height="100" patternUnits="userSpaceOnUse">
+              <pattern id="desktopContourPattern" width="100" height="100" patternUnits="userSpaceOnUse">
                 <path d="M0,50 Q25,0 50,50 T100,50" fill="none" stroke="currentColor" strokeWidth="2" />
                 <path d="M0,70 Q25,20 50,70 T100,70" fill="none" stroke="currentColor" strokeWidth="2" />
                 <path d="M0,30 Q25,80 50,30 T100,30" fill="none" stroke="currentColor" strokeWidth="2" />
               </pattern>
             </defs>
-            <rect width="100%" height="100%" fill="url(#contourPattern)" />
+            <rect width="100%" height="100%" fill="url(#desktopContourPattern)" />
           </svg>
         </div>
 
@@ -935,10 +940,12 @@ export default function CashierPage() {
                 viewMode === "grid" ? (
                   <Card
                     key={product.id}
-                    className="cursor-pointer hover:shadow-md transition-shadow overflow-hidden"
+                    className={`cursor-pointer hover:shadow-md transition-shadow overflow-hidden ${
+                      isProductInCart(product.id) ? "ring-2 ring-[#635bff] bg-[#635bff]/5" : ""
+                    }`}
                     onClick={() => addToCart(product)}
                   >
-                    <div className="relative h-20 w-full">
+                    <div className="relative h-24 w-full">
                       <Image
                         src={product.image || "/placeholder.svg"}
                         alt={product.name}
@@ -946,14 +953,14 @@ export default function CashierPage() {
                         className="object-cover"
                       />
                       <div className="absolute top-0.5 left-0.5 bg-white/90 rounded text-xs px-1 py-0.5 text-gray-600">
-                        {product.type.charAt(0)}
+                        {product.type === "Product" ? "P" : "S"}
                       </div>
                       <div className="absolute bottom-0.5 left-0.5 px-1 py-0.5 rounded bg-green-600 text-white text-xs">
                         {product.stock}
                       </div>
                     </div>
                     <CardContent className="p-2">
-                      <h3 className="font-medium text-xs truncate mb-1">{product.name}</h3>
+                      <h3 className="font-medium text-xs mb-1 leading-tight">{product.name}</h3>
                       <p className="font-bold text-xs text-[#635bff] mb-2">₦{product.price.toLocaleString()}</p>
 
                       <div className="flex items-center justify-between">
@@ -996,7 +1003,9 @@ export default function CashierPage() {
                 ) : (
                   <div
                     key={product.id}
-                    className="flex items-center bg-white rounded-lg shadow-sm p-3 cursor-pointer hover:shadow-md transition-shadow"
+                    className={`flex items-center bg-white rounded-lg shadow-sm p-3 cursor-pointer hover:shadow-md transition-shadow ${
+                      isProductInCart(product.id) ? "ring-2 ring-[#635bff] bg-[#635bff]/5" : ""
+                    }`}
                     onClick={() => addToCart(product)}
                   >
                     <div className="relative h-12 w-12 mr-3 flex-shrink-0">
@@ -1007,7 +1016,7 @@ export default function CashierPage() {
                         className="object-cover rounded"
                       />
                       <div className="absolute top-0 left-0 bg-white/90 rounded text-xs px-1 py-0.5 text-gray-600">
-                        {product.type.charAt(0)}
+                        {product.type === "Product" ? "P" : "S"}
                       </div>
                       <div className="absolute bottom-0 right-0 px-1 py-0.5 rounded-tl bg-green-600 text-white text-xs">
                         {product.stock}
@@ -1015,13 +1024,13 @@ export default function CashierPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex justify-between items-start mb-1">
-                        <h3 className="font-medium text-sm truncate flex-1">{product.name}</h3>
+                        <h3 className="font-medium text-sm flex-1 leading-tight">{product.name}</h3>
                         <p className="font-bold text-sm text-[#635bff] ml-2 flex-shrink-0">
                           ₦{product.price.toLocaleString()}
                         </p>
                       </div>
                       <div className="flex justify-between items-center">
-                        <p className="text-xs text-gray-500 truncate flex-1">{product.category}</p>
+                        <p className="text-xs text-gray-500 flex-1">{product.category}</p>
                         <div className="flex items-center space-x-2 flex-shrink-0">
                           <Button
                             variant="outline"
@@ -1145,7 +1154,9 @@ export default function CashierPage() {
                   viewMode === "grid" ? (
                     <Card
                       key={product.id}
-                      className="cursor-pointer hover:shadow-md transition-shadow overflow-hidden flex flex-col h-full max-w-[200px] mx-auto"
+                      className={`cursor-pointer hover:shadow-md transition-shadow overflow-hidden flex flex-col h-full max-w-[200px] mx-auto ${
+                        isProductInCart(product.id) ? "ring-2 ring-[#635bff] bg-[#635bff]/5" : ""
+                      }`}
                       onClick={() => addToCart(product)}
                     >
                       <div className="relative h-40 w-full">
@@ -1163,11 +1174,9 @@ export default function CashierPage() {
                         </div>
                       </div>
                       <CardContent className="p-3 flex flex-col justify-between flex-1">
-                        <div className="flex justify-between items-start w-full mb-3">
-                          <h3 className="font-medium text-sm truncate max-w-[100px]">{product.name}</h3>
-                          <p className="font-bold text-sm text-[#635bff] text-right whitespace-nowrap ml-2">
-                            ₦{product.price.toLocaleString()}
-                          </p>
+                        <div className="flex flex-col w-full mb-3">
+                          <h3 className="font-medium text-sm mb-1 leading-tight">{product.name}</h3>
+                          <p className="font-bold text-sm text-[#635bff]">₦{product.price.toLocaleString()}</p>
                         </div>
 
                         <div className="flex items-center justify-between mt-auto">
@@ -1193,7 +1202,7 @@ export default function CashierPage() {
                           {editingQuantity === product.id ? (
                             <input
                               type="text"
-                              className="w-10 text-center border rounded text-sm"
+                              className="w-10 h-8 text-center border rounded text-sm"
                               value={quantityValue}
                               onChange={handleQuantityChange}
                               onBlur={() => handleQuantityBlur(product.id)}
@@ -1203,7 +1212,7 @@ export default function CashierPage() {
                           ) : (
                             <input
                               type="text"
-                              className="w-10 text-center border border-gray-200 rounded text-sm cursor-pointer"
+                              className="w-10 h-8 text-center border border-gray-200 rounded text-sm cursor-pointer"
                               value={cart.find((item) => item.id === product.id)?.quantity || 0}
                               onClick={(e) => {
                                 e.stopPropagation()
@@ -1233,7 +1242,9 @@ export default function CashierPage() {
                   ) : (
                     <div
                       key={product.id}
-                      className="flex items-center bg-white rounded-lg shadow-sm p-4 cursor-pointer hover:shadow-md transition-shadow"
+                      className={`flex items-center bg-white rounded-lg shadow-sm p-4 cursor-pointer hover:shadow-md transition-shadow ${
+                        isProductInCart(product.id) ? "ring-2 ring-[#635bff] bg-[#635bff]/5" : ""
+                      }`}
                       onClick={() => addToCart(product)}
                     >
                       <div className="relative h-16 w-16 mr-4 flex-shrink-0">
@@ -1252,13 +1263,13 @@ export default function CashierPage() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex justify-between items-center mb-2">
-                          <h3 className="font-medium text-base truncate">{product.name}</h3>
+                          <h3 className="font-medium text-base">{product.name}</h3>
                           <p className="font-bold text-base text-[#635bff] flex-shrink-0 ml-4">
                             ₦{product.price.toLocaleString()}
                           </p>
                         </div>
                         <div className="flex justify-between items-center">
-                          <p className="text-sm text-gray-500 truncate">{product.category}</p>
+                          <p className="text-sm text-gray-500">{product.category}</p>
                           <div className="flex items-center space-x-3 flex-shrink-0">
                             <Button
                               variant="outline"
@@ -1282,7 +1293,7 @@ export default function CashierPage() {
                             {editingQuantity === product.id ? (
                               <input
                                 type="text"
-                                className="w-10 text-center border rounded"
+                                className="w-10 h-8 text-center border rounded"
                                 value={quantityValue}
                                 onChange={handleQuantityChange}
                                 onBlur={() => handleQuantityBlur(product.id)}
@@ -1292,7 +1303,7 @@ export default function CashierPage() {
                             ) : (
                               <input
                                 type="text"
-                                className="w-10 text-center border border-gray-200 rounded cursor-pointer"
+                                className="w-10 h-8 text-center border border-gray-200 rounded cursor-pointer"
                                 value={cart.find((item) => item.id === product.id)?.quantity || 0}
                                 onClick={(e) => {
                                   e.stopPropagation()
@@ -1386,7 +1397,7 @@ export default function CashierPage() {
                           {editingQuantity === item.id ? (
                             <input
                               type="text"
-                              className="w-10 text-center border rounded text-sm"
+                              className="w-10 h-8 text-center border rounded text-sm"
                               value={quantityValue}
                               onChange={handleQuantityChange}
                               onBlur={() => handleQuantityBlur(item.id)}
@@ -1395,7 +1406,7 @@ export default function CashierPage() {
                           ) : (
                             <input
                               type="text"
-                              className="w-10 text-center border border-gray-200 rounded text-sm cursor-pointer"
+                              className="w-10 h-8 text-center border border-gray-200 rounded text-sm cursor-pointer"
                               value={item.quantity}
                               onClick={() => startEditingQuantity(item.id, item.quantity)}
                               readOnly
