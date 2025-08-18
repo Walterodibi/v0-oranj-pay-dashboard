@@ -36,7 +36,7 @@ export function DynamicTimeDisplay() {
     <div className="flex items-center gap-2 text-sm">
       <Clock className="h-4 w-4 text-gray-500" />
       <div className="text-right">
-        <div className="font-mono font-semibold">{formatTime(currentTime)}</div>
+        <div className="font-mono font-bold">{formatTime(currentTime)}</div>
         <div className="text-xs text-gray-500">{formatDate(currentTime)}</div>
       </div>
     </div>

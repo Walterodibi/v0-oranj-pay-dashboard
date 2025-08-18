@@ -3,134 +3,119 @@
 import type React from "react"
 
 import { useState } from "react"
-import { useAuth } from "@/contexts/auth-context"
 import { useRouter } from "next/navigation"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { useAuth } from "@/contexts/auth-context"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { useToast } from "@/components/ui/use-toast"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import Image from "next/image"
 
 export default function LoginPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
-  const [isLoading, setIsLoading] = useState(false)
+  const [role, setRole] = useState("")
+  const [loading, setLoading] = useState(false)
   const { login } = useAuth()
   const router = useRouter()
-  const { toast } = useToast()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setIsLoading(true)
+    setLoading(true)
 
     try {
-      const success = await login(email, password)
-      if (success) {
-        toast({
-          title: "Login successful",
-          description: "Welcome back!",
-        })
-        // Redirect will be handled by the auth context
-      } else {
-        toast({
-          title: "Login failed",
-          description: "Invalid email or password",
-          variant: "destructive",
-        })
+      await login(email, password, role as "superadmin" | "admin" | "cashier")
+
+      // Redirect based on role
+      switch (role) {
+        case "superadmin":
+          router.push("/superadmin")
+          break
+        case "admin":
+          router.push("/admin/dashboard")
+          break
+        case "cashier":
+          router.push("/cashier")
+          break
+        default:
+          break
       }
     } catch (error) {
-      toast({
-        title: "Error",
-        description: "An error occurred during login",
-        variant: "destructive",
-      })
+      console.error("Login failed:", error)
     } finally {
-      setIsLoading(false)
+      setLoading(false)
     }
-  }
-
-  const handleDemoLogin = (role: "admin" | "cashier" | "superadmin") => {
-    const demoCredentials = {
-      admin: { email: "admin@oranjpay.com", password: "admin123" },
-      cashier: { email: "cashier@oranjpay.com", password: "cashier123" },
-      superadmin: { email: "superadmin@oranjpay.com", password: "superadmin123" },
-    }
-
-    setEmail(demoCredentials[role].email)
-    setPassword(demoCredentials[role].password)
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-orange-50 to-orange-100 p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <div className="flex justify-center mb-4">
-            <Image src="/images/OranjPay-Black.png" alt="OranjPay" width={150} height={45} className="h-12 w-auto" />
-          </div>
-          <CardTitle className="text-2xl">Sign In</CardTitle>
-          <CardDescription>Enter your credentials to access your dashboard</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </div>
-            <Button type="submit" className="w-full bg-orange-500 hover:bg-orange-600" disabled={isLoading}>
-              {isLoading ? "Signing in..." : "Sign In"}
-            </Button>
-          </form>
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-md w-full space-y-8">
+        <div className="text-center">
+          <Image src="/images/OranjPay-Black.png" alt="OranjPay" width={120} height={40} className="mx-auto" />
+          <h2 className="mt-6 text-3xl font-extrabold text-gray-900">Sign in to your account</h2>
+          <p className="mt-2 text-sm text-gray-600">Access your OranjPay dashboard</p>
+        </div>
 
-          <div className="mt-6">
-            <div className="text-center text-sm text-gray-500 mb-4">Demo Accounts</div>
-            <div className="space-y-2">
-              <Button
-                variant="outline"
-                size="sm"
-                className="w-full bg-transparent"
-                onClick={() => handleDemoLogin("superadmin")}
-              >
-                SuperAdmin Demo
+        <Card>
+          <CardHeader>
+            <CardTitle>Login</CardTitle>
+            <CardDescription>Enter your credentials to access the system</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  required
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="role">Role</Label>
+                <Select value={role} onValueChange={setRole} required>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select your role" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="superadmin">Super Admin</SelectItem>
+                    <SelectItem value="admin">Admin</SelectItem>
+                    <SelectItem value="cashier">Cashier</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <Button type="submit" className="w-full bg-orange-500 hover:bg-orange-600" disabled={loading}>
+                {loading ? "Signing in..." : "Sign in"}
               </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                className="w-full bg-transparent"
-                onClick={() => handleDemoLogin("admin")}
-              >
-                Admin Demo
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                className="w-full bg-transparent"
-                onClick={() => handleDemoLogin("cashier")}
-              >
-                Cashier Demo
-              </Button>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+            </form>
+          </CardContent>
+        </Card>
+
+        <div className="text-center text-sm text-gray-600">
+          <p>Demo Credentials:</p>
+          <p>SuperAdmin: admin@oranjpay.com / admin123</p>
+          <p>Admin: manager@oranjpay.com / manager123</p>
+          <p>Cashier: cashier@oranjpay.com / cashier123</p>
+        </div>
+      </div>
     </div>
   )
 }

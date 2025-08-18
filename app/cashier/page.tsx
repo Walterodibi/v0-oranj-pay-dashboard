@@ -1,343 +1,361 @@
 "use client"
 
 import { useState } from "react"
-import { Card, CardContent } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
-import { DynamicTimeDisplay } from "@/components/cashier/dynamic-time-display"
 import { CustomerSelector } from "@/components/cashier/customer-selector"
 import { DeliveryAssignment } from "@/components/cashier/delivery-assignment"
 import { PaymentModal } from "@/components/cashier/payment-modal"
 import { ReceiptModal } from "@/components/cashier/receipt-modal"
-import { useAuth } from "@/contexts/auth-context"
-import { Search, ShoppingCart, Plus, Minus, Trash2, User, LogOut, Calculator } from "lucide-react"
+import { Search, Plus, Minus, Trash2, ShoppingCart, CreditCard, Package, Scan } from "lucide-react"
 import Image from "next/image"
 
-interface Product {
+interface CartItem {
   id: string
   name: string
   price: number
-  image: string
-  category: string
-  stock: number
-}
-
-interface CartItem extends Product {
   quantity: number
+  image: string
+  sku: string
 }
 
-const products: Product[] = [
-  { id: "1", name: "Coca Cola 35cl", price: 250, image: "/products/coca-cola.png", category: "Beverages", stock: 50 },
+interface Customer {
+  id: string
+  name: string
+  phone: string
+  email: string
+  loyaltyPoints: number
+}
+
+const products = [
+  {
+    id: "1",
+    name: "Coca-Cola 35cl",
+    price: 200,
+    stock: 50,
+    image: "/products/coca-cola.png",
+    sku: "CC-001",
+    category: "Beverages",
+  },
   {
     id: "2",
     name: "Chivita Juice 1L",
     price: 500,
-    image: "/products/juice-chivita.png",
-    category: "Beverages",
     stock: 30,
+    image: "/products/juice-chivita.png",
+    sku: "CJ-002",
+    category: "Beverages",
   },
-  { id: "3", name: "Beef Sausage", price: 500, image: "/products/beef-sausage.png", category: "Food", stock: 25 },
-  { id: "4", name: "Whisky 75cl", price: 2500, image: "/products/whisky.png", category: "Alcohol", stock: 15 },
-  { id: "5", name: "Dettol Soap", price: 300, image: "/products/dettol.png", category: "Personal Care", stock: 40 },
-  { id: "6", name: "Nivea Cream", price: 800, image: "/products/nivea.png", category: "Personal Care", stock: 20 },
-  { id: "7", name: "Joy Dishwashing", price: 450, image: "/products/joy-soap.png", category: "Household", stock: 35 },
+  {
+    id: "3",
+    name: "Beef Sausage",
+    price: 1200,
+    stock: 20,
+    image: "/products/beef-sausage.png",
+    sku: "BS-003",
+    category: "Meat",
+  },
+  {
+    id: "4",
+    name: "Whisky 750ml",
+    price: 5000,
+    stock: 15,
+    image: "/products/whisky.png",
+    sku: "WH-004",
+    category: "Alcohol",
+  },
+  {
+    id: "5",
+    name: "Dettol Soap",
+    price: 350,
+    stock: 40,
+    image: "/products/dettol.png",
+    sku: "DS-005",
+    category: "Personal Care",
+  },
+  {
+    id: "6",
+    name: "Nivea Cream",
+    price: 800,
+    stock: 25,
+    image: "/products/nivea.png",
+    sku: "NV-006",
+    category: "Personal Care",
+  },
 ]
 
-export default function CashierPage() {
-  const { user, logout } = useAuth()
+export default function CashierPOS() {
   const [cart, setCart] = useState<CartItem[]>([])
-  const [searchTerm, setSearchTerm] = useState("")
-  const [selectedCategory, setSelectedCategory] = useState("All")
-  const [selectedCustomer, setSelectedCustomer] = useState<any>(null)
-  const [assignedDriver, setAssignedDriver] = useState<any>(null)
+  const [searchQuery, setSearchQuery] = useState("")
+  const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null)
   const [showPaymentModal, setShowPaymentModal] = useState(false)
   const [showReceiptModal, setShowReceiptModal] = useState(false)
-  const [completedTransaction, setCompletedTransaction] = useState<any>(null)
+  const [showDeliveryModal, setShowDeliveryModal] = useState(false)
+  const [lastTransaction, setLastTransaction] = useState<any>(null)
 
-  const categories = ["All", "Beverages", "Food", "Alcohol", "Personal Care", "Household"]
+  const filteredProducts = products.filter(
+    (product) =>
+      product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.sku.toLowerCase().includes(searchQuery.toLowerCase()),
+  )
 
-  const filteredProducts = products.filter((product) => {
-    const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase())
-    const matchesCategory = selectedCategory === "All" || product.category === selectedCategory
-    return matchesSearch && matchesCategory
-  })
-
-  const addToCart = (product: Product) => {
-    setCart((prev) => {
-      const existing = prev.find((item) => item.id === product.id)
-      if (existing) {
-        return prev.map((item) =>
-          item.id === product.id ? { ...item, quantity: Math.min(item.quantity + 1, product.stock) } : item,
-        )
-      }
-      return [...prev, { ...product, quantity: 1 }]
-    })
+  const addToCart = (product: any) => {
+    const existingItem = cart.find((item) => item.id === product.id)
+    if (existingItem) {
+      setCart(cart.map((item) => (item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item)))
+    } else {
+      setCart([
+        ...cart,
+        {
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          quantity: 1,
+          image: product.image,
+          sku: product.sku,
+        },
+      ])
+    }
   }
 
   const updateQuantity = (id: string, quantity: number) => {
     if (quantity <= 0) {
       removeFromCart(id)
-      return
+    } else {
+      setCart(cart.map((item) => (item.id === id ? { ...item, quantity } : item)))
     }
-
-    setCart((prev) => prev.map((item) => (item.id === id ? { ...item, quantity } : item)))
   }
 
   const removeFromCart = (id: string) => {
-    setCart((prev) => prev.filter((item) => item.id !== id))
+    setCart(cart.filter((item) => item.id !== id))
   }
 
   const clearCart = () => {
     setCart([])
     setSelectedCustomer(null)
-    setAssignedDriver(null)
   }
 
-  const getTotalAmount = () => {
+  const getCartTotal = () => {
     return cart.reduce((total, item) => total + item.price * item.quantity, 0)
   }
 
-  const getTotalItems = () => {
+  const getCartItemCount = () => {
     return cart.reduce((total, item) => total + item.quantity, 0)
   }
 
-  const handlePaymentComplete = (paymentDetails: any) => {
+  const handlePayment = (paymentData: any) => {
     const transaction = {
       id: `TXN-${Date.now()}`,
       items: cart,
       customer: selectedCustomer,
-      driver: assignedDriver,
-      total: getTotalAmount(),
-      payment: paymentDetails,
+      total: getCartTotal(),
+      payment: paymentData,
       timestamp: new Date(),
     }
 
-    setCompletedTransaction(transaction)
+    setLastTransaction(transaction)
     setShowPaymentModal(false)
     setShowReceiptModal(true)
-    clearCart()
+
+    // Clear cart after successful payment
+    setTimeout(() => {
+      clearCart()
+    }, 1000)
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white shadow-sm border-b">
-        <div className="flex items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-4">
-            <Image src="/images/OranjPay-Black.png" alt="OranjPay" width={120} height={36} className="h-9 w-auto" />
-            <div className="h-8 w-px bg-gray-300" />
-            <div>
-              <h1 className="text-xl font-semibold text-gray-900">POS Terminal</h1>
-              <p className="text-sm text-gray-500">Cashier Station</p>
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100vh-120px)]">
+      {/* Products Section */}
+      <div className="lg:col-span-2 space-y-4">
+        {/* Search Bar */}
+        <Card>
+          <CardContent className="p-4">
+            <div className="flex gap-2">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Input
+                  placeholder="Search products by name or SKU..."
+                  className="pl-10"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+              </div>
+              <Button variant="outline">
+                <Scan className="mr-2 h-4 w-4" />
+                Scan
+              </Button>
             </div>
-          </div>
+          </CardContent>
+        </Card>
 
-          <div className="flex items-center gap-4">
-            <DynamicTimeDisplay />
-            <div className="flex items-center gap-2">
-              <User className="h-4 w-4 text-gray-500" />
-              <span className="text-sm font-medium">{user?.name}</span>
-            </div>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={logout}
-              className="text-red-600 hover:text-red-700 hover:bg-red-50 bg-transparent"
-            >
-              <LogOut className="h-4 w-4 mr-2" />
-              Logout
-            </Button>
-          </div>
+        {/* Products Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 overflow-y-auto max-h-[calc(100vh-250px)]">
+          {filteredProducts.map((product) => (
+            <Card key={product.id} className="cursor-pointer hover:shadow-md transition-shadow">
+              <CardContent className="p-3">
+                <div className="aspect-square mb-2 relative">
+                  <Image
+                    src={product.image || "/placeholder.svg"}
+                    alt={product.name}
+                    fill
+                    className="object-cover rounded"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-medium text-sm truncate">{product.name}</h3>
+                  <p className="text-xs text-gray-500">{product.sku}</p>
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-green-600">₦{product.price.toLocaleString()}</span>
+                    <Badge variant="outline" className="text-xs">
+                      {product.stock} left
+                    </Badge>
+                  </div>
+                  <Button
+                    size="sm"
+                    className="w-full bg-orange-500 hover:bg-orange-600"
+                    onClick={() => addToCart(product)}
+                    disabled={product.stock === 0}
+                  >
+                    <Plus className="mr-1 h-3 w-3" />
+                    Add
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
         </div>
       </div>
 
-      <div className="flex h-[calc(100vh-80px)]">
-        {/* Products Section */}
-        <div className="flex-1 p-6">
-          {/* Search and Filters */}
-          <div className="mb-6">
-            <div className="flex gap-4 mb-4">
-              <div className="flex-1 relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-                <Input
-                  placeholder="Search products..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10"
-                />
-              </div>
-            </div>
+      {/* Cart Section */}
+      <div className="space-y-4">
+        {/* Customer Selection */}
+        <CustomerSelector selectedCustomer={selectedCustomer} onCustomerSelect={setSelectedCustomer} />
 
-            <div className="flex gap-2 flex-wrap">
-              {categories.map((category) => (
-                <Button
-                  key={category}
-                  variant={selectedCategory === category ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setSelectedCategory(category)}
-                  className={selectedCategory === category ? "bg-orange-500 hover:bg-orange-600" : ""}
-                >
-                  {category}
-                </Button>
-              ))}
-            </div>
-          </div>
-
-          {/* Products Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-            {filteredProducts.map((product) => (
-              <Card
-                key={product.id}
-                className="cursor-pointer hover:shadow-md transition-shadow"
-                onClick={() => addToCart(product)}
-              >
-                <CardContent className="p-4">
-                  <div className="aspect-square mb-3 bg-gray-100 rounded-lg overflow-hidden">
-                    <Image
-                      src={product.image || "/placeholder.svg"}
-                      alt={product.name}
-                      width={150}
-                      height={150}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <h3 className="font-medium text-sm mb-1 line-clamp-2">{product.name}</h3>
-                  <p className="text-lg font-bold text-orange-600 mb-2">₦{product.price.toLocaleString()}</p>
-                  <div className="flex items-center justify-between">
-                    <Badge variant={product.stock > 10 ? "secondary" : "destructive"} className="text-xs">
-                      {product.stock} left
-                    </Badge>
-                    <Button size="sm" className="h-8 w-8 p-0 bg-orange-500 hover:bg-orange-600">
-                      <Plus className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-
-        {/* Cart Section */}
-        <div className="w-96 bg-white border-l shadow-lg">
-          <div className="p-6 border-b">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xl font-semibold">Cart</h2>
+        {/* Cart */}
+        <Card className="flex-1">
+          <CardHeader className="pb-3">
+            <CardTitle className="flex items-center justify-between text-lg">
               <div className="flex items-center gap-2">
-                <ShoppingCart className="h-5 w-5 text-gray-500" />
-                <Badge variant="secondary">{getTotalItems()}</Badge>
+                <ShoppingCart className="h-5 w-5" />
+                Cart ({getCartItemCount()})
               </div>
-            </div>
-
-            <CustomerSelector selectedCustomer={selectedCustomer} onCustomerSelect={setSelectedCustomer} />
-
-            {selectedCustomer && (
-              <DeliveryAssignment assignedDriver={assignedDriver} onDriverAssign={setAssignedDriver} />
-            )}
-          </div>
-
-          <div className="flex-1 overflow-y-auto p-6">
+              {cart.length > 0 && (
+                <Button variant="outline" size="sm" onClick={clearCart}>
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              )}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
             {cart.length === 0 ? (
-              <div className="text-center text-gray-500 mt-8">
-                <ShoppingCart className="h-12 w-12 mx-auto mb-4 text-gray-300" />
-                <p>Your cart is empty</p>
+              <div className="text-center py-8 text-gray-500">
+                <Package className="h-12 w-12 mx-auto mb-2 opacity-50" />
+                <p>Cart is empty</p>
                 <p className="text-sm">Add products to get started</p>
               </div>
             ) : (
-              <div className="space-y-4">
-                {cart.map((item) => (
-                  <div key={item.id} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                    <Image
-                      src={item.image || "/placeholder.svg"}
-                      alt={item.name}
-                      width={50}
-                      height={50}
-                      className="w-12 h-12 object-cover rounded"
-                    />
-                    <div className="flex-1">
-                      <h4 className="font-medium text-sm">{item.name}</h4>
-                      <p className="text-orange-600 font-semibold">₦{item.price.toLocaleString()}</p>
-                    </div>
-                    <div className="flex items-center gap-2">
+              <>
+                <div className="space-y-2 max-h-64 overflow-y-auto">
+                  {cart.map((item) => (
+                    <div key={item.id} className="flex items-center gap-2 p-2 bg-gray-50 rounded">
+                      <Image
+                        src={item.image || "/placeholder.svg"}
+                        alt={item.name}
+                        width={40}
+                        height={40}
+                        className="rounded object-cover"
+                      />
+                      <div className="flex-1 min-w-0">
+                        <p className="font-medium text-sm truncate">{item.name}</p>
+                        <p className="text-xs text-gray-500">₦{item.price.toLocaleString()}</p>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="h-6 w-6 p-0 bg-transparent"
+                          onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                        >
+                          <Minus className="h-3 w-3" />
+                        </Button>
+                        <span className="w-8 text-center text-sm">{item.quantity}</span>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="h-6 w-6 p-0 bg-transparent"
+                          onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                        >
+                          <Plus className="h-3 w-3" />
+                        </Button>
+                      </div>
                       <Button
                         size="sm"
-                        variant="outline"
-                        className="h-8 w-8 p-0 bg-transparent"
-                        onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                      >
-                        <Minus className="h-3 w-3" />
-                      </Button>
-                      <span className="w-8 text-center text-sm font-medium">{item.quantity}</span>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        className="h-8 w-8 p-0 bg-transparent"
-                        onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                        disabled={item.quantity >= item.stock}
-                      >
-                        <Plus className="h-3 w-3" />
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        className="h-8 w-8 p-0 text-red-600 hover:text-red-700 hover:bg-red-50 bg-transparent"
+                        variant="ghost"
+                        className="h-6 w-6 p-0 text-red-500"
                         onClick={() => removeFromCart(item.id)}
                       >
                         <Trash2 className="h-3 w-3" />
                       </Button>
                     </div>
+                  ))}
+                </div>
+
+                {/* Cart Total */}
+                <div className="border-t pt-3 space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span>Subtotal:</span>
+                    <span>₦{getCartTotal().toLocaleString()}</span>
                   </div>
-                ))}
-              </div>
+                  <div className="flex justify-between text-sm">
+                    <span>Tax (7.5%):</span>
+                    <span>₦{Math.round(getCartTotal() * 0.075).toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between font-bold text-lg border-t pt-2">
+                    <span>Total:</span>
+                    <span>₦{Math.round(getCartTotal() * 1.075).toLocaleString()}</span>
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="space-y-2">
+                  <Button className="w-full bg-green-600 hover:bg-green-700" onClick={() => setShowPaymentModal(true)}>
+                    <CreditCard className="mr-2 h-4 w-4" />
+                    Process Payment
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="w-full bg-transparent"
+                    onClick={() => setShowDeliveryModal(true)}
+                  >
+                    Assign Delivery
+                  </Button>
+                </div>
+              </>
             )}
-          </div>
-
-          {cart.length > 0 && (
-            <div className="p-6 border-t bg-gray-50">
-              <div className="space-y-3 mb-4">
-                <div className="flex justify-between text-sm">
-                  <span>Subtotal:</span>
-                  <span>₦{getTotalAmount().toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span>Tax (7.5%):</span>
-                  <span>₦{Math.round(getTotalAmount() * 0.075).toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between text-lg font-bold border-t pt-2">
-                  <span>Total:</span>
-                  <span className="text-orange-600">₦{Math.round(getTotalAmount() * 1.075).toLocaleString()}</span>
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <Button
-                  className="w-full bg-orange-500 hover:bg-orange-600"
-                  onClick={() => setShowPaymentModal(true)}
-                  disabled={cart.length === 0}
-                >
-                  <Calculator className="h-4 w-4 mr-2" />
-                  Proceed to Payment
-                </Button>
-                <Button variant="outline" className="w-full bg-transparent" onClick={clearCart}>
-                  Clear Cart
-                </Button>
-              </div>
-            </div>
-          )}
-        </div>
+          </CardContent>
+        </Card>
       </div>
 
+      {/* Modals */}
       <PaymentModal
-        isOpen={showPaymentModal}
+        open={showPaymentModal}
         onClose={() => setShowPaymentModal(false)}
-        total={Math.round(getTotalAmount() * 1.075)}
-        onPaymentComplete={handlePaymentComplete}
+        total={Math.round(getCartTotal() * 1.075)}
+        onPaymentComplete={handlePayment}
       />
 
-      <ReceiptModal
-        isOpen={showReceiptModal}
-        onClose={() => setShowReceiptModal(false)}
-        transaction={completedTransaction}
+      <ReceiptModal open={showReceiptModal} onClose={() => setShowReceiptModal(false)} transaction={lastTransaction} />
+
+      <DeliveryAssignment
+        open={showDeliveryModal}
+        onClose={() => setShowDeliveryModal(false)}
+        order={{
+          items: cart,
+          customer: selectedCustomer,
+          total: getCartTotal(),
+        }}
       />
     </div>
   )

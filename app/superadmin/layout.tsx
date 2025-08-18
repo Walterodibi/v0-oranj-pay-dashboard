@@ -1,4 +1,8 @@
+"use client"
+
 import type React from "react"
+import { useState } from "react"
+import { Suspense } from "react"
 import { SuperAdminSidebar } from "@/components/superadmin/superadmin-sidebar"
 import { SuperAdminHeader } from "@/components/superadmin/superadmin-header"
 
@@ -7,12 +11,16 @@ export default function SuperAdminLayout({
 }: {
   children: React.ReactNode
 }) {
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+
   return (
-    <div className="flex h-screen bg-gray-50">
-      <SuperAdminSidebar />
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <SuperAdminHeader />
-        <main className="flex-1 overflow-y-auto p-4">{children}</main>
+    <div className="min-h-screen bg-white">
+      <SuperAdminHeader onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
+      <div className="flex">
+        <Suspense fallback={<div>Loading...</div>}>
+          <SuperAdminSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+        </Suspense>
+        <main className="flex-1 lg:ml-56 mt-12 pt-2">{children}</main>
       </div>
     </div>
   )

@@ -1,20 +1,26 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { Badge } from "@/components/ui/badge"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
+import { Card, CardContent } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
-import { Printer, Download, CheckCircle, Calendar, User, Truck } from "lucide-react"
+import { Printer, Download, Mail } from "lucide-react"
 import Image from "next/image"
 
 interface ReceiptModalProps {
-  isOpen: boolean
+  open: boolean
   onClose: () => void
   transaction: any
 }
 
-export function ReceiptModal({ isOpen, onClose, transaction }: ReceiptModalProps) {
+export function ReceiptModal({ open, onClose, transaction }: ReceiptModalProps) {
   if (!transaction) return null
 
   const handlePrint = () => {
@@ -23,149 +29,137 @@ export function ReceiptModal({ isOpen, onClose, transaction }: ReceiptModalProps
 
   const handleDownload = () => {
     // Implement PDF download logic
-    console.log("Downloading receipt...")
+    console.log("Download receipt as PDF")
+  }
+
+  const handleEmail = () => {
+    // Implement email receipt logic
+    console.log("Email receipt to customer")
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
+    <Dialog open={open} onOpenChange={onClose}>
+      <DialogContent className="sm:max-w-[400px]">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <CheckCircle className="h-5 w-5 text-green-500" />
-            Payment Successful
-          </DialogTitle>
+          <DialogTitle>Transaction Receipt</DialogTitle>
+          <DialogDescription>Transaction completed successfully</DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4">
-          {/* Success Message */}
-          <Card className="border-green-200 bg-green-50">
-            <CardContent className="p-4 text-center">
-              <CheckCircle className="h-12 w-12 text-green-500 mx-auto mb-2" />
-              <p className="font-medium text-green-700">Transaction Completed</p>
-              <p className="text-sm text-green-600">Receipt generated successfully</p>
-            </CardContent>
-          </Card>
-
-          {/* Receipt */}
-          <Card>
-            <CardHeader className="text-center pb-4">
-              <Image
-                src="/images/OranjPay-Black.png"
-                alt="OranjPay"
-                width={120}
-                height={36}
-                className="h-8 w-auto mx-auto mb-2"
-              />
-              <CardTitle className="text-lg">Sales Receipt</CardTitle>
-              <p className="text-sm text-gray-500">Transaction ID: {transaction.id}</p>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {/* Transaction Details */}
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 text-sm">
-                  <Calendar className="h-4 w-4 text-gray-400" />
-                  <span>{transaction.timestamp.toLocaleString()}</span>
-                </div>
-
-                {transaction.customer && (
-                  <div className="flex items-center gap-2 text-sm">
-                    <User className="h-4 w-4 text-gray-400" />
-                    <span>{transaction.customer.name}</span>
-                    <Badge variant="secondary" className="bg-orange-100 text-orange-700 text-xs">
-                      {transaction.customer.loyaltyPoints} pts
-                    </Badge>
-                  </div>
-                )}
-
-                {transaction.driver && (
-                  <div className="flex items-center gap-2 text-sm">
-                    <Truck className="h-4 w-4 text-gray-400" />
-                    <span>Driver: {transaction.driver.name}</span>
-                  </div>
-                )}
+        <Card>
+          <CardContent className="p-6 space-y-4">
+            {/* Store Header */}
+            <div className="text-center">
+              <Image src="/images/OranjPay-Black.png" alt="OranjPay" width={120} height={40} className="mx-auto mb-2" />
+              <div className="text-sm text-gray-600">
+                <p>123 Main Street, Lagos</p>
+                <p>Tel: +234 800 123 4567</p>
               </div>
+            </div>
 
-              <Separator />
+            <Separator />
 
-              {/* Items */}
-              <div className="space-y-3">
-                <h4 className="font-medium text-sm">Items Purchased</h4>
-                {transaction.items.map((item: any, index: number) => (
-                  <div key={index} className="flex justify-between text-sm">
-                    <div className="flex-1">
-                      <p className="font-medium">{item.name}</p>
-                      <p className="text-gray-500">
-                        {item.quantity} × ₦{item.price.toLocaleString()}
-                      </p>
+            {/* Transaction Details */}
+            <div className="space-y-2 text-sm">
+              <div className="flex justify-between">
+                <span>Receipt #:</span>
+                <span className="font-mono">{transaction.id}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Date:</span>
+                <span>{transaction.timestamp.toLocaleDateString()}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Time:</span>
+                <span>{transaction.timestamp.toLocaleTimeString()}</span>
+              </div>
+              {transaction.customer && (
+                <div className="flex justify-between">
+                  <span>Customer:</span>
+                  <span>{transaction.customer.name}</span>
+                </div>
+              )}
+            </div>
+
+            <Separator />
+
+            {/* Items */}
+            <div className="space-y-2">
+              {transaction.items.map((item: any, index: number) => (
+                <div key={index} className="flex justify-between text-sm">
+                  <div className="flex-1">
+                    <div>{item.name}</div>
+                    <div className="text-gray-500">
+                      {item.quantity} x ₦{item.price.toLocaleString()}
                     </div>
-                    <p className="font-medium">₦{(item.quantity * item.price).toLocaleString()}</p>
                   </div>
-                ))}
+                  <div className="font-medium">₦{(item.quantity * item.price).toLocaleString()}</div>
+                </div>
+              ))}
+            </div>
+
+            <Separator />
+
+            {/* Totals */}
+            <div className="space-y-1 text-sm">
+              <div className="flex justify-between">
+                <span>Subtotal:</span>
+                <span>₦{transaction.total.toLocaleString()}</span>
               </div>
-
-              <Separator />
-
-              {/* Totals */}
-              <div className="space-y-2">
-                <div className="flex justify-between text-sm">
-                  <span>Subtotal:</span>
-                  <span>₦{transaction.total.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span>Tax (7.5%):</span>
-                  <span>₦{Math.round(transaction.total * 0.075).toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between text-lg font-bold border-t pt-2">
-                  <span>Total:</span>
-                  <span className="text-orange-600">₦{Math.round(transaction.total * 1.075).toLocaleString()}</span>
-                </div>
+              <div className="flex justify-between">
+                <span>Tax (7.5%):</span>
+                <span>₦{Math.round(transaction.total * 0.075).toLocaleString()}</span>
               </div>
+              <div className="flex justify-between font-bold text-base">
+                <span>Total:</span>
+                <span>₦{Math.round(transaction.total * 1.075).toLocaleString()}</span>
+              </div>
+            </div>
 
-              <Separator />
+            <Separator />
 
-              {/* Payment Details */}
-              <div className="space-y-2">
-                <h4 className="font-medium text-sm">Payment Details</h4>
-                <div className="flex justify-between text-sm">
-                  <span>Method:</span>
-                  <Badge variant="secondary" className="capitalize">
-                    {transaction.payment.method}
-                  </Badge>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span>Amount Paid:</span>
-                  <span>₦{transaction.payment.amountReceived.toLocaleString()}</span>
-                </div>
-                {transaction.payment.change > 0 && (
-                  <div className="flex justify-between text-sm">
+            {/* Payment Details */}
+            <div className="space-y-1 text-sm">
+              <div className="flex justify-between">
+                <span>Payment Method:</span>
+                <span className="capitalize">{transaction.payment.method}</span>
+              </div>
+              {transaction.payment.method === "cash" && (
+                <>
+                  <div className="flex justify-between">
+                    <span>Amount Received:</span>
+                    <span>₦{transaction.payment.amountReceived.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between">
                     <span>Change:</span>
-                    <span className="text-green-600">₦{transaction.payment.change.toLocaleString()}</span>
+                    <span>₦{transaction.payment.change.toLocaleString()}</span>
                   </div>
-                )}
-                <div className="flex justify-between text-sm">
-                  <span>Reference:</span>
-                  <span className="font-mono text-xs">{transaction.payment.reference}</span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+                </>
+              )}
+            </div>
 
-          {/* Action Buttons */}
-          <div className="flex gap-3">
-            <Button variant="outline" onClick={handlePrint} className="flex-1 bg-transparent">
-              <Printer className="h-4 w-4 mr-2" />
-              Print
-            </Button>
-            <Button variant="outline" onClick={handleDownload} className="flex-1 bg-transparent">
-              <Download className="h-4 w-4 mr-2" />
-              Download
-            </Button>
-          </div>
+            <Separator />
 
-          <Button onClick={onClose} className="w-full bg-orange-500 hover:bg-orange-600">
-            New Transaction
+            <div className="text-center text-xs text-gray-500">
+              <p>Thank you for your business!</p>
+              <p>Powered by OranjPay POS System</p>
+            </div>
+          </CardContent>
+        </Card>
+
+        <DialogFooter className="flex gap-2">
+          <Button variant="outline" onClick={handleEmail} size="sm">
+            <Mail className="mr-2 h-4 w-4" />
+            Email
           </Button>
-        </div>
+          <Button variant="outline" onClick={handleDownload} size="sm">
+            <Download className="mr-2 h-4 w-4" />
+            Download
+          </Button>
+          <Button onClick={handlePrint} size="sm" className="bg-orange-500 hover:bg-orange-600">
+            <Printer className="mr-2 h-4 w-4" />
+            Print
+          </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   )

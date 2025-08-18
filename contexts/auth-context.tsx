@@ -1,50 +1,26 @@
 "use client"
 
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react"
-import { useRouter } from "next/navigation"
 
 interface User {
   id: string
   email: string
   name: string
-  role: "admin" | "cashier" | "superadmin"
+  role: "superadmin" | "admin" | "cashier"
 }
 
 interface AuthContextType {
   user: User | null
-  login: (email: string, password: string) => Promise<boolean>
+  login: (email: string, password: string, role: "superadmin" | "admin" | "cashier") => Promise<void>
   logout: () => void
-  isLoading: boolean
+  loading: boolean
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
-// Demo users
-const demoUsers: User[] = [
-  {
-    id: "1",
-    email: "admin@oranjpay.com",
-    name: "Admin User",
-    role: "admin",
-  },
-  {
-    id: "2",
-    email: "cashier@oranjpay.com",
-    name: "Cashier User",
-    role: "cashier",
-  },
-  {
-    id: "3",
-    email: "superadmin@oranjpay.com",
-    name: "Super Admin",
-    role: "superadmin",
-  },
-]
-
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
-  const router = useRouter()
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     // Check for stored user session
@@ -52,48 +28,41 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (storedUser) {
       setUser(JSON.parse(storedUser))
     }
-    setIsLoading(false)
+    setLoading(false)
   }, [])
 
-  const login = async (email: string, password: string): Promise<boolean> => {
-    // Demo authentication
-    const demoUser = demoUsers.find((u) => u.email === email)
-
-    if (
-      demoUser &&
-      ((email === "admin@oranjpay.com" && password === "admin123") ||
-        (email === "cashier@oranjpay.com" && password === "cashier123") ||
-        (email === "superadmin@oranjpay.com" && password === "superadmin123"))
-    ) {
-      setUser(demoUser)
-      localStorage.setItem("oranjpay_user", JSON.stringify(demoUser))
-
-      // Redirect based on role
-      switch (demoUser.role) {
-        case "admin":
-          router.push("/admin/dashboard")
-          break
-        case "cashier":
-          router.push("/cashier")
-          break
-        case "superadmin":
-          router.push("/superadmin")
-          break
-      }
-
-      return true
+  const login = async (email: string, password: string, role: "superadmin" | "admin" | "cashier") => {
+    // Mock authentication - in real app, this would call an API
+    const mockUsers = {
+      "admin@oranjpay.com": { id: "1", name: "Super Admin", role: "superadmin" as const },
+      "manager@oranjpay.com": { id: "2", name: "Store Manager", role: "admin" as const },
+      "cashier@oranjpay.com": { id: "3", name: "Cashier User", role: "cashier" as const },
     }
 
-    return false
+    const mockUser = mockUsers[email as keyof typeof mockUsers]
+
+    if (
+      mockUser &&
+      (password === "admin123" || password === "manager123" || password === "cashier123") &&
+      mockUser.role === role
+    ) {
+      const userData = {
+        ...mockUser,
+        email,
+      }
+      setUser(userData)
+      localStorage.setItem("oranjpay_user", JSON.stringify(userData))
+    } else {
+      throw new Error("Invalid credentials")
+    }
   }
 
   const logout = () => {
     setUser(null)
     localStorage.removeItem("oranjpay_user")
-    router.push("/login")
   }
 
-  return <AuthContext.Provider value={{ user, login, logout, isLoading }}>{children}</AuthContext.Provider>
+  return <AuthContext.Provider value={{ user, login, logout, loading }}>{children}</AuthContext.Provider>
 }
 
 export function useAuth() {
