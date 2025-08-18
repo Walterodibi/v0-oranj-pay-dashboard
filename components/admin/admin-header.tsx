@@ -2,6 +2,9 @@
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Badge } from "@/components/ui/badge"
+import { useAuth } from "@/contexts/auth-context"
+import { Search, Bell, User, LogOut, Settings } from "lucide-react"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,46 +13,35 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { useAuth } from "@/contexts/auth-context"
-import { Menu, Search, Bell, User, LogOut, Settings } from "lucide-react"
-import Image from "next/image"
 
-interface HeaderProps {
-  onMenuClick: () => void
-}
-
-export function AdminHeader({ onMenuClick }: HeaderProps) {
+export function AdminHeader() {
   const { user, logout } = useAuth()
 
   return (
-    <header className="bg-white shadow-sm border-b">
-      <div className="flex items-center justify-between h-16 px-6">
-        <div className="flex items-center space-x-4">
-          <Button variant="ghost" size="sm" onClick={onMenuClick} className="lg:hidden">
-            <Menu className="h-5 w-5" />
-          </Button>
-
-          <Image src="/images/OranjPay-Black.png" alt="OranjPay" width={120} height={40} className="h-8 w-auto" />
+    <header className="bg-white border-b border-gray-200 px-6 py-4">
+      <div className="flex items-center justify-between">
+        {/* Search */}
+        <div className="flex-1 max-w-md">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+            <Input placeholder="Search..." className="pl-10" />
+          </div>
         </div>
 
-        <div className="flex items-center space-x-4">
-          {/* Search */}
-          <div className="relative hidden md:block">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-            <Input placeholder="Search..." className="pl-10 w-64" />
-          </div>
-
+        {/* Right side */}
+        <div className="flex items-center gap-4">
           {/* Notifications */}
-          <Button variant="ghost" size="sm">
+          <Button variant="ghost" size="sm" className="relative">
             <Bell className="h-5 w-5" />
+            <Badge className="absolute -top-1 -right-1 h-5 w-5 p-0 text-xs bg-red-500">3</Badge>
           </Button>
 
           {/* User Menu */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="sm" className="flex items-center space-x-2">
+              <Button variant="ghost" className="flex items-center gap-2">
                 <User className="h-5 w-5" />
-                <span className="hidden md:block">{user?.name}</span>
+                <span className="hidden md:inline">{user?.name}</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
@@ -64,7 +56,7 @@ export function AdminHeader({ onMenuClick }: HeaderProps) {
                 Settings
               </DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={logout}>
+              <DropdownMenuItem onClick={logout} className="text-red-600">
                 <LogOut className="mr-2 h-4 w-4" />
                 Logout
               </DropdownMenuItem>

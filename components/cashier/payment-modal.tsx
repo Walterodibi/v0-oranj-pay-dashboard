@@ -4,61 +4,82 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { Separator } from "@/components/ui/separator"
-import { CreditCard, Smartphone, Banknote, QrCode } from "lucide-react"
+import { Card, CardContent } from "@/components/ui/card"
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { CreditCard, Banknote, Smartphone, QrCode, Calculator, CheckCircle } from "lucide-react"
 
 interface PaymentModalProps {
-  open: boolean
+  isOpen: boolean
   onClose: () => void
   total: number
-  onPaymentComplete: (paymentMethod: string, amountPaid: number) => void
+  onPaymentComplete: (paymentDetails: any) => void
 }
 
-export function PaymentModal({ open, onClose, total, onPaymentComplete }: PaymentModalProps) {
-  const [paymentMethod, setPaymentMethod] = useState<string>("")
-  const [amountPaid, setAmountPaid] = useState<string>(total.toString())
+export function PaymentModal({ isOpen, onClose, total, onPaymentComplete }: PaymentModalProps) {
+  const [paymentMethod, setPaymentMethod] = useState<"cash" | "card" | "transfer" | "qr">("cash")
+  const [amountReceived, setAmountReceived] = useState("")
   const [isProcessing, setIsProcessing] = useState(false)
 
   const paymentMethods = [
-    { id: "cash", name: "Cash", icon: Banknote },
-    { id: "card", name: "Card", icon: CreditCard },
-    { id: "transfer", name: "Bank Transfer", icon: Smartphone },
-    { id: "qr", name: "QR Code", icon: QrCode },
+    { id: "cash", name: "Cash", icon: Banknote, color: "bg-green-500" },
+    { id: "card", name: "Card", icon: CreditCard, color: "bg-blue-500" },
+    { id: "transfer", name: "Transfer", icon: Smartphone, color: "bg-purple-500" },
+    { id: "qr", name: "QR Code", icon: QrCode, color: "bg-orange-500" },
   ]
 
-  const handlePayment = async () => {
-    if (!paymentMethod) return
+  const getChange = () => {
+    const received = Number.parseFloat(amountReceived) || 0
+    return Math.max(0, received - total)
+  }
 
+  const handlePayment = async () => {
     setIsProcessing(true)
 
     // Simulate payment processing
     await new Promise((resolve) => setTimeout(resolve, 2000))
 
-    onPaymentComplete(paymentMethod, Number.parseFloat(amountPaid))
-    setIsProcessing(false)
+    const paymentDetails = {
+      method: paymentMethod,
+      amount: total,
+      amountReceived: paymentMethod === "cash" ? Number.parseFloat(amountReceived) : total,
+      change: paymentMethod === "cash" ? getChange() : 0,
+      timestamp: new Date(),
+      reference: `PAY-${Date.now()}`,
+    }
 
-    // Reset form
-    setPaymentMethod("")
-    setAmountPaid(total.toString())
+    onPaymentComplete(paymentDetails)
+    setIsProcessing(false)
+    setAmountReceived("")
   }
 
-  const change = Number.parseFloat(amountPaid) - total
+  const canProcessPayment = () => {
+    if (paymentMethod === "cash") {
+      const received = Number.parseFloat(amountReceived) || 0
+      return received >= total
+    }
+    return true
+  }
 
   return (
-    <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md">
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Process Payment</DialogTitle>
-          <DialogDescription>Select payment method and complete the transaction</DialogDescription>
+          <DialogTitle className="flex items-center gap-2">
+            <Calculator className="h-5 w-5" />
+            Process Payment
+          </DialogTitle>
         </DialogHeader>
 
         <div className="space-y-6">
           {/* Total Amount */}
-          <div className="text-center p-4 bg-gray-50 rounded-lg">
-            <div className="text-sm text-gray-600">Total Amount</div>
-            <div className="text-2xl font-bold text-orange-600">₦{total.toLocaleString()}</div>
-          </div>
+          <Card>
+            <CardContent className="p-4">
+              <div className="text-center">
+                <p className="text-sm text-gray-500 mb-1">Total Amount</p>
+                <p className="text-3xl font-bold text-orange-600">₦{total.toLocaleString()}</p>
+              </div>
+            </CardContent>
+          </Card>
 
           {/* Payment Methods */}
           <div>
@@ -70,8 +91,8 @@ export function PaymentModal({ open, onClose, total, onPaymentComplete }: Paymen
                   <Button
                     key={method.id}
                     variant={paymentMethod === method.id ? "default" : "outline"}
-                    className="h-16 flex-col space-y-2"
-                    onClick={() => setPaymentMethod(method.id)}
+                    className={`h-16 flex-col gap-2 ${paymentMethod === method.id ? method.color : ""}`}
+                    onClick={() => setPaymentMethod(method.id as any)}
                   >
                     <Icon className="h-5 w-5" />
                     <span className="text-xs">{method.name}</span>
@@ -81,42 +102,72 @@ export function PaymentModal({ open, onClose, total, onPaymentComplete }: Paymen
             </div>
           </div>
 
-          {/* Amount Paid (for cash) */}
+          {/* Cash Payment Details */}
           {paymentMethod === "cash" && (
-            <div>
-              <Label htmlFor="amount-paid" className="text-sm font-medium">
-                Amount Paid
-              </Label>
-              <Input
-                id="amount-paid"
-                type="number"
-                value={amountPaid}
-                onChange={(e) => setAmountPaid(e.target.value)}
-                className="mt-1"
-              />
-              {change >= 0 && (
-                <div className="mt-2 text-sm">
-                  <span className="text-gray-600">Change: </span>
-                  <span className="font-medium text-green-600">₦{change.toLocaleString()}</span>
-                </div>
+            <div className="space-y-4">
+              <div>
+                <Label htmlFor="amount-received">Amount Received</Label>
+                <Input
+                  id="amount-received"
+                  type="number"
+                  placeholder="Enter amount received"
+                  value={amountReceived}
+                  onChange={(e) => setAmountReceived(e.target.value)}
+                  className="text-lg"
+                />
+              </div>
+
+              {amountReceived && (
+                <Card className={getChange() >= 0 ? "border-green-200 bg-green-50" : "border-red-200 bg-red-50"}>
+                  <CardContent className="p-3">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm font-medium">Change:</span>
+                      <span className={`text-lg font-bold ${getChange() >= 0 ? "text-green-600" : "text-red-600"}`}>
+                        ₦{Math.abs(getChange()).toLocaleString()}
+                      </span>
+                    </div>
+                    {getChange() < 0 && <p className="text-xs text-red-600 mt-1">Insufficient amount received</p>}
+                  </CardContent>
+                </Card>
               )}
-              {change < 0 && <div className="mt-2 text-sm text-red-600">Insufficient amount paid</div>}
             </div>
           )}
 
-          <Separator />
+          {/* Non-cash payment info */}
+          {paymentMethod !== "cash" && (
+            <Card className="border-blue-200 bg-blue-50">
+              <CardContent className="p-4 text-center">
+                <div className="flex items-center justify-center gap-2 text-blue-600 mb-2">
+                  <CheckCircle className="h-5 w-5" />
+                  <span className="font-medium">Ready to Process</span>
+                </div>
+                <p className="text-sm text-blue-600">
+                  {paymentMethod === "card" && "Insert or tap card on terminal"}
+                  {paymentMethod === "transfer" && "Customer will transfer to business account"}
+                  {paymentMethod === "qr" && "Customer will scan QR code to pay"}
+                </p>
+              </CardContent>
+            </Card>
+          )}
 
           {/* Action Buttons */}
-          <div className="flex space-x-3">
-            <Button variant="outline" onClick={onClose} className="flex-1 bg-transparent">
+          <div className="flex gap-3">
+            <Button variant="outline" onClick={onClose} className="flex-1 bg-transparent" disabled={isProcessing}>
               Cancel
             </Button>
             <Button
               onClick={handlePayment}
-              disabled={!paymentMethod || (paymentMethod === "cash" && change < 0) || isProcessing}
-              className="flex-1 bg-orange-600 hover:bg-orange-700"
+              disabled={!canProcessPayment() || isProcessing}
+              className="flex-1 bg-orange-500 hover:bg-orange-600"
             >
-              {isProcessing ? "Processing..." : "Complete Payment"}
+              {isProcessing ? (
+                <div className="flex items-center gap-2">
+                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                  Processing...
+                </div>
+              ) : (
+                "Complete Payment"
+              )}
             </Button>
           </div>
         </div>

@@ -1,165 +1,228 @@
 "use client"
 
-import { useState } from "react"
-import { Calendar, Users, TrendingUp, Clock, CheckCircle, AlertCircle } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Progress } from "@/components/ui/progress"
 import { SuperAdminChart } from "@/components/superadmin/superadmin-chart"
 import { SuperAdminBreakdown } from "@/components/superadmin/superadmin-breakdown"
+import { Users, Store, TrendingUp, DollarSign, Activity, AlertTriangle, CheckCircle } from "lucide-react"
 
 export default function SuperAdminDashboard() {
-  const [selectedPeriod, setSelectedPeriod] = useState("today")
-
-  const tasks = [
-    {
-      id: 1,
-      title: "Review pending admin applications",
-      description: "3 new applications waiting for approval",
-      priority: "high",
-      dueDate: "Today",
-      completed: false,
-      icon: Users,
-    },
-    {
-      id: 2,
-      title: "Update payment gateway settings",
-      description: "Configure new payment methods for stores",
-      priority: "medium",
-      dueDate: "Tomorrow",
-      completed: false,
-      icon: CheckCircle,
-    },
-    {
-      id: 3,
-      title: "Generate monthly revenue report",
-      description: "Compile data from all stores and admins",
-      priority: "low",
-      dueDate: "This week",
-      completed: true,
-      icon: TrendingUp,
-    },
-    {
-      id: 4,
-      title: "System maintenance scheduled",
-      description: "Backup database and update security patches",
-      priority: "high",
-      dueDate: "Friday",
-      completed: false,
-      icon: AlertCircle,
-    },
-  ]
-
-  const getPriorityColor = (priority: string) => {
-    switch (priority) {
-      case "high":
-        return "bg-red-100 text-red-700"
-      case "medium":
-        return "bg-yellow-100 text-yellow-700"
-      case "low":
-        return "bg-green-100 text-green-700"
-      default:
-        return "bg-gray-100 text-gray-700"
-    }
-  }
-
   return (
-    <div className="p-4">
+    <div className="space-y-4">
       {/* Header */}
-      <div className="flex items-center justify-between mb-3">
+      <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-lg font-medium text-gray-900">Dashboard</h1>
-          <div className="flex items-center gap-2 mt-1">
-            <Calendar className="h-3 w-3 text-gray-500" />
-            <span className="text-xs text-gray-600">Jan 16, 2024</span>
-            <div className="flex items-center gap-1 ml-4">
-              <div className="w-1.5 h-1.5 bg-green-500 rounded-full"></div>
-              <span className="text-xs text-gray-600">12 live visitors right now</span>
+          <h1 className="text-2xl font-bold text-gray-900">System Overview</h1>
+          <p className="text-sm text-gray-500">Monitor and manage your entire OranjPay ecosystem</p>
+        </div>
+        <div className="flex gap-2">
+          <Button variant="outline" size="sm">
+            <Activity className="h-4 w-4 mr-2" />
+            System Health
+          </Button>
+          <Button size="sm" className="bg-orange-500 hover:bg-orange-600">
+            Generate Report
+          </Button>
+        </div>
+      </div>
+
+      {/* Key Metrics */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <Card className="border-l-4 border-l-green-500">
+          <CardHeader className="pb-2">
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-sm font-medium text-gray-600">Total Revenue</CardTitle>
+              <DollarSign className="h-4 w-4 text-green-500" />
             </div>
-          </div>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <Button variant="outline" size="sm" className="h-7 text-xs bg-transparent px-2">
-            <Calendar className="mr-1 h-2.5 w-2.5" />
-            Today
-          </Button>
-          <Button variant="outline" size="sm" className="h-7 text-xs bg-transparent px-2">
-            Export
-          </Button>
-        </div>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-gray-900">₦2,847,392</div>
+            <div className="flex items-center text-xs text-green-600 mt-1">
+              <TrendingUp className="h-3 w-3 mr-1" />
+              +12.5% from last month
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-l-4 border-l-blue-500">
+          <CardHeader className="pb-2">
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-sm font-medium text-gray-600">Active Stores</CardTitle>
+              <Store className="h-4 w-4 text-blue-500" />
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-gray-900">47</div>
+            <div className="flex items-center text-xs text-blue-600 mt-1">
+              <CheckCircle className="h-3 w-3 mr-1" />3 new this week
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-l-4 border-l-purple-500">
+          <CardHeader className="pb-2">
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-sm font-medium text-gray-600">Total Users</CardTitle>
+              <Users className="h-4 w-4 text-purple-500" />
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-gray-900">1,247</div>
+            <div className="flex items-center text-xs text-purple-600 mt-1">
+              <TrendingUp className="h-3 w-3 mr-1" />
+              +8.2% growth
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-l-4 border-l-orange-500">
+          <CardHeader className="pb-2">
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-sm font-medium text-gray-600">System Uptime</CardTitle>
+              <Activity className="h-4 w-4 text-orange-500" />
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-gray-900">99.8%</div>
+            <div className="flex items-center text-xs text-orange-600 mt-1">
+              <CheckCircle className="h-3 w-3 mr-1" />
+              Excellent performance
+            </div>
+          </CardContent>
+        </Card>
       </div>
 
-      {/* Stats - Ultra compact */}
-      <div className="grid grid-cols-4 gap-3 mb-3">
-        <div className="bg-white p-2 rounded border">
-          <div className="text-xs text-gray-600">Total Revenue</div>
-          <div className="text-base font-bold">₦8,540,000</div>
-          <div className="flex items-center text-xs text-green-600 mt-0.5">
-            <TrendingUp className="h-2.5 w-2.5 mr-1" />
-            +12.5%
-          </div>
-        </div>
-        <div className="bg-white p-2 rounded border">
-          <div className="text-xs text-gray-600">Active Stores</div>
-          <div className="text-base font-bold">12</div>
-          <div className="text-xs text-gray-500">3 regions</div>
-        </div>
-        <div className="bg-white p-2 rounded border">
-          <div className="text-xs text-gray-600">Total Orders</div>
-          <div className="text-base font-bold">426</div>
-          <div className="text-xs text-gray-500">Today</div>
-        </div>
-        <div className="bg-white p-2 rounded border">
-          <div className="text-xs text-gray-600">Active Admins</div>
-          <div className="text-base font-bold">8</div>
-          <div className="text-xs text-gray-500">Online now</div>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-        {/* Chart */}
+      {/* Charts Section */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-2">
           <SuperAdminChart />
         </div>
-
-        {/* Tasks */}
-        <div className="bg-white rounded border">
-          <div className="p-3 border-b">
-            <h3 className="text-sm font-medium">Tasks & Alerts</h3>
-            <p className="text-xs text-gray-600">Important items requiring attention</p>
-          </div>
-          <div className="p-3 space-y-2">
-            {tasks.map((task) => (
-              <div key={task.id} className="flex items-start gap-2 p-2 rounded hover:bg-gray-50">
-                <div className={`p-1 rounded ${task.completed ? "bg-green-100" : "bg-gray-100"}`}>
-                  <task.icon className={`h-3 w-3 ${task.completed ? "text-green-600" : "text-gray-600"}`} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <h4
-                      className={`text-xs font-medium ${task.completed ? "line-through text-gray-500" : "text-gray-900"}`}
-                    >
-                      {task.title}
-                    </h4>
-                    <Badge className={`${getPriorityColor(task.priority)} text-xs px-1.5 py-0.5`}>
-                      {task.priority}
-                    </Badge>
-                  </div>
-                  <p className="text-xs text-gray-600 mt-0.5">{task.description}</p>
-                  <div className="flex items-center gap-1 mt-1">
-                    <Clock className="h-2.5 w-2.5 text-gray-400" />
-                    <span className="text-xs text-gray-500">{task.dueDate}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+        <div>
+          <SuperAdminBreakdown />
         </div>
       </div>
 
-      {/* Bottom section */}
-      <div className="mt-3">
-        <SuperAdminBreakdown />
+      {/* System Status & Recent Activity */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {/* System Status */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">System Status</CardTitle>
+            <CardDescription>Current status of all system components</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span className="text-sm">Payment Gateway</span>
+              </div>
+              <Badge variant="secondary" className="bg-green-100 text-green-700">
+                Operational
+              </Badge>
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span className="text-sm">Database</span>
+              </div>
+              <Badge variant="secondary" className="bg-green-100 text-green-700">
+                Operational
+              </Badge>
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 text-yellow-500" />
+                <span className="text-sm">API Services</span>
+              </div>
+              <Badge variant="secondary" className="bg-yellow-100 text-yellow-700">
+                Degraded
+              </Badge>
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span className="text-sm">Mobile App</span>
+              </div>
+              <Badge variant="secondary" className="bg-green-100 text-green-700">
+                Operational
+              </Badge>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Recent Activity */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">Recent Activity</CardTitle>
+            <CardDescription>Latest system events and user actions</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-start gap-3">
+              <div className="w-2 h-2 bg-green-500 rounded-full mt-2"></div>
+              <div className="flex-1">
+                <p className="text-sm font-medium">New store registered</p>
+                <p className="text-xs text-gray-500">Lagos Store #48 - 2 minutes ago</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+              <div className="flex-1">
+                <p className="text-sm font-medium">System backup completed</p>
+                <p className="text-xs text-gray-500">Daily backup - 15 minutes ago</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <div className="w-2 h-2 bg-orange-500 rounded-full mt-2"></div>
+              <div className="flex-1">
+                <p className="text-sm font-medium">High transaction volume</p>
+                <p className="text-xs text-gray-500">Peak hours detected - 1 hour ago</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <div className="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
+              <div className="flex-1">
+                <p className="text-sm font-medium">User permissions updated</p>
+                <p className="text-xs text-gray-500">Admin role modified - 2 hours ago</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
       </div>
+
+      {/* Performance Metrics */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-lg">Performance Metrics</CardTitle>
+          <CardDescription>Key performance indicators across the platform</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="space-y-2">
+              <div className="flex justify-between text-sm">
+                <span>Transaction Success Rate</span>
+                <span className="font-medium">98.7%</span>
+              </div>
+              <Progress value={98.7} className="h-2" />
+            </div>
+            <div className="space-y-2">
+              <div className="flex justify-between text-sm">
+                <span>Average Response Time</span>
+                <span className="font-medium">245ms</span>
+              </div>
+              <Progress value={85} className="h-2" />
+            </div>
+            <div className="space-y-2">
+              <div className="flex justify-between text-sm">
+                <span>User Satisfaction</span>
+                <span className="font-medium">94.2%</span>
+              </div>
+              <Progress value={94.2} className="h-2" />
+            </div>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   )
 }
