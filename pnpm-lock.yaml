@@ -9,7 +9,7 @@ importers:
   .:
     dependencies:
       '@dnd-kit/core':
-        specifier: latest
+        specifier: ^6.1.0
         version: 6.3.1(react-dom@18.0.0(react@18.0.0))(react@18.0.0)
       '@dnd-kit/sortable':
         specifier: latest
@@ -173,6 +173,9 @@ importers:
       vaul:
         specifier: ^0.7.9
         version: 0.7.9(@types/react-dom@18.0.0)(@types/react@18.0.0)(react-dom@18.0.0(react@18.0.0))(react@18.0.0)
+      zod:
+        specifier: ^3.22.4
+        version: 3.22.4
     devDependencies:
       '@types/node':
         specifier: ^22
@@ -196,7 +199,7 @@ importers:
         specifier: ^8.5
         version: 8.5.3
       tailwindcss:
-        specifier: ^3.3.0
+        specifier: ^3.4.17
         version: 3.4.17
       typescript:
         specifier: ^5
@@ -3159,6 +3162,9 @@ packages:
     resolution: {integrity: sha512-4lLa/EcQCB0cJkyts+FpIRx5G/llPxfP6VQU5KByHEhLxY3IJCH0f0Hy1MHI8sClTvsIb8qwRJ6R/ZdlDJ/leQ==}
     engines: {node: '>= 14.6'}
     hasBin: true
+
+  zod@3.22.4:
+    resolution: {integrity: sha512-iC+8Io04lddc+mVqQ9AZ7OQ2MrUKGN+oIQyq1vemgt46jwCwLfhq7/pwnBnNXXXZb8VTVLKwp9EDkx+ryxIWmg==}
 
 snapshots:
 
@@ -6460,3 +6466,5 @@ snapshots:
   wrappy@1.0.2: {}
 
   yaml@2.8.0: {}
+
+  zod@3.22.4: {}
