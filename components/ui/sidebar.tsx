@@ -1,7 +1,5 @@
 "use client"
 
-import { SidebarMenuButton } from "@/components/ui/sidebar"
-
 import { Button } from "@/components/ui/button"
 import React, { createContext, useContext, useState, forwardRef } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -263,16 +261,18 @@ const SidebarMenuItemText = React.forwardRef<HTMLDivElement, React.HTMLAttribute
 )
 SidebarMenuItemText.displayName = "SidebarMenuItemText"
 
-// Export all components, including SidebarMenuItemButton
+const SidebarMenuButton = SidebarMenuItemButton
+
+// Export all components, including SidebarMenuButton
 export {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
   SidebarMenu,
-  SidebarMenuButton,
+  SidebarMenuButton, // Now properly defined as alias
   SidebarMenuItem,
-  SidebarMenuItemButton, // This is the export that was missing
+  SidebarMenuItemButton,
   SidebarMenuItemIcon,
   SidebarMenuItemText,
   SidebarMenuAction,
