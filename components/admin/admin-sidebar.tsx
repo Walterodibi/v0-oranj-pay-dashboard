@@ -17,6 +17,7 @@ import {
   CreditCardIcon as BankCard,
   ChevronDown,
   Wallet,
+  Gift,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useSidebar } from "@/components/ui/sidebar"
@@ -79,6 +80,11 @@ export function AdminSidebar() {
       href: "/admin/products",
     },
     {
+      title: "Loyalty Program",
+      icon: Gift,
+      href: "/admin/loyalty",
+    },
+    {
       title: "Inventory",
       icon: ClipboardList,
       href: "/admin/inventory",
@@ -105,14 +111,14 @@ export function AdminSidebar() {
       href: "/admin/pos",
     },
     {
-      title: "Payment Methods",
-      icon: CreditCard,
-      href: "/admin/payments",
-    },
-    {
       title: "Storefronts",
       icon: Store,
       href: "/admin/storefronts",
+    },
+    {
+      title: "Payment Methods",
+      icon: CreditCard,
+      href: "/admin/payments",
     },
     {
       title: "Settings",
