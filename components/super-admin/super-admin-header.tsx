@@ -1,6 +1,6 @@
 "use client"
 
-import { Search, Bell, Settings, ChevronDown } from "lucide-react"
+import { Search, Bell, Settings } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -17,16 +17,18 @@ export function SuperAdminHeader() {
   const { user, logout } = useAuth()
 
   return (
-    <header className="bg-gray-800 border-b border-gray-700 px-6 py-3">
-      <div className="flex items-center justify-between">
+    <header className="bg-[#303030] border-b border-gray-600 px-4 py-0 h-14 flex items-center">
+      <div className="flex items-center justify-between w-full">
         {/* Left side - Logo and Search */}
-        <div className="flex items-center gap-6">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-7 h-7 bg-gradient-to-r from-orange-500 to-red-500 rounded flex items-center justify-center">
               <span className="text-white font-bold text-sm">O</span>
             </div>
-            <span className="text-white font-semibold">OranjPay</span>
-            <span className="text-gray-400 text-sm">Super Admin</span>
+            <span className="text-white font-medium text-sm">OranjPay</span>
+            <span className="text-gray-400 text-xs bg-gray-600 px-2 py-1 rounded text-[10px] font-medium">
+              Super Admin
+            </span>
           </div>
 
           <div className="relative">
@@ -34,30 +36,34 @@ export function SuperAdminHeader() {
             <Input
               type="search"
               placeholder="Search"
-              className="pl-10 w-96 bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:bg-gray-600"
+              className="pl-10 pr-16 w-80 h-8 bg-[#404040] border-[#505050] text-white text-sm placeholder-gray-400 focus:bg-[#454545] focus:border-gray-400 rounded"
             />
-            <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-              <kbd className="px-2 py-1 text-xs text-gray-400 bg-gray-600 rounded">CTRL K</kbd>
+            <div className="absolute right-2 top-1/2 transform -translate-y-1/2">
+              <kbd className="px-1.5 py-0.5 text-[10px] text-gray-400 bg-[#505050] rounded font-medium">CTRL</kbd>
+              <kbd className="ml-0.5 px-1.5 py-0.5 text-[10px] text-gray-400 bg-[#505050] rounded font-medium">K</kbd>
             </div>
           </div>
         </div>
 
         {/* Right side - Notifications and User */}
-        <div className="flex items-center gap-4">
-          <Button variant="ghost" size="sm" className="text-gray-300 hover:text-white hover:bg-gray-700">
+        <div className="flex items-center gap-2">
+          <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-gray-300 hover:text-white hover:bg-[#404040]">
             <Bell className="h-4 w-4" />
           </Button>
 
-          <Button variant="ghost" size="sm" className="text-gray-300 hover:text-white hover:bg-gray-700">
+          <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-gray-300 hover:text-white hover:bg-[#404040]">
             <Settings className="h-4 w-4" />
           </Button>
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="flex items-center gap-2 text-white hover:bg-gray-700">
-                <Avatar className="h-8 w-8">
+              <Button
+                variant="ghost"
+                className="flex items-center gap-2 h-8 px-2 text-white hover:bg-[#404040] rounded"
+              >
+                <Avatar className="h-6 w-6">
                   <AvatarImage src={user?.avatar || "/placeholder.svg"} />
-                  <AvatarFallback className="bg-cyan-500 text-white">
+                  <AvatarFallback className="bg-cyan-500 text-white text-xs">
                     {user?.name
                       ?.split(" ")
                       .map((n) => n[0])
@@ -66,7 +72,6 @@ export function SuperAdminHeader() {
                   </AvatarFallback>
                 </Avatar>
                 <span className="text-sm font-medium">{user?.name}</span>
-                <ChevronDown className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">

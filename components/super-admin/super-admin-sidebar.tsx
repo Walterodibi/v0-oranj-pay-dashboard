@@ -10,13 +10,9 @@ import {
   Settings,
   CreditCard,
   Store,
-  UserCheck,
   Building,
-  Shield,
-  Database,
   Activity,
   FileText,
-  Truck,
   MessageSquare,
   HelpCircle,
 } from "lucide-react"
@@ -24,20 +20,14 @@ import { cn } from "@/lib/utils"
 
 const navigation = [
   { name: "Home", href: "/super-admin/dashboard", icon: Home },
-  { name: "Orders", href: "/super-admin/orders", icon: ShoppingBag },
+  { name: "Orders", href: "/super-admin/orders", icon: ShoppingBag, badge: "3" },
   { name: "Products", href: "/super-admin/products", icon: Package },
   { name: "Customers", href: "/super-admin/customers", icon: Users },
-  { name: "Inventory", href: "/super-admin/inventory", icon: Database },
   { name: "Analytics", href: "/super-admin/analytics", icon: BarChart3 },
-  { name: "Payments", href: "/super-admin/payments", icon: CreditCard },
-  { name: "Stores", href: "/super-admin/stores", icon: Store },
-  { name: "Staff", href: "/super-admin/staff", icon: UserCheck },
-  { name: "Businesses", href: "/super-admin/businesses", icon: Building },
-  { name: "System", href: "/super-admin/system", icon: Shield },
-  { name: "Reports", href: "/super-admin/reports", icon: FileText },
-  { name: "Logistics", href: "/super-admin/logistics", icon: Truck },
-  { name: "Support", href: "/super-admin/support", icon: MessageSquare },
-  { name: "Settings", href: "/super-admin/settings", icon: Settings },
+  { name: "Marketing", href: "/super-admin/marketing", icon: Activity },
+  { name: "Discounts", href: "/super-admin/discounts", icon: CreditCard },
+  { name: "Content", href: "/super-admin/content", icon: FileText },
+  { name: "Markets", href: "/super-admin/markets", icon: Building },
 ]
 
 const salesChannels = [{ name: "Online Store", href: "/super-admin/online-store", icon: Store }]
@@ -45,16 +35,17 @@ const salesChannels = [{ name: "Online Store", href: "/super-admin/online-store"
 const apps = [
   { name: "Email", href: "/super-admin/email", icon: MessageSquare },
   { name: "Flow", href: "/super-admin/flow", icon: Activity },
-  { name: "Help Center", href: "/super-admin/help", icon: HelpCircle },
+  { name: "Air Product Reviews", href: "/super-admin/reviews", icon: HelpCircle },
+  { name: "Chatway Live Chat FAQ W...", href: "/super-admin/chat", icon: MessageSquare },
 ]
 
 export function SuperAdminSidebar() {
   const pathname = usePathname()
 
   return (
-    <div className="w-64 bg-white border-r border-gray-200 flex flex-col">
+    <div className="w-60 bg-[#f7f7f7] border-r border-gray-200 flex flex-col h-full">
       {/* Navigation */}
-      <nav className="flex-1 px-3 py-4 space-y-1">
+      <nav className="flex-1 px-2 py-4 space-y-0">
         {navigation.map((item) => {
           const isActive = pathname === item.href
           return (
@@ -62,14 +53,18 @@ export function SuperAdminSidebar() {
               key={item.name}
               href={item.href}
               className={cn(
-                "flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-md transition-colors",
-                isActive ? "bg-gray-100 text-gray-900" : "text-gray-600 hover:bg-gray-50 hover:text-gray-900",
+                "flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition-colors relative",
+                isActive
+                  ? "bg-[#f0f0f0] text-gray-900 font-semibold"
+                  : "text-gray-700 hover:bg-gray-100 hover:text-gray-900",
               )}
             >
-              <item.icon className="h-4 w-4" />
-              {item.name}
-              {item.name === "Orders" && (
-                <span className="ml-auto bg-gray-200 text-gray-700 text-xs px-2 py-0.5 rounded-full">3</span>
+              <item.icon className="h-5 w-5 flex-shrink-0" />
+              <span className="flex-1">{item.name}</span>
+              {item.badge && (
+                <span className="bg-gray-200 text-gray-700 text-xs px-1.5 py-0.5 rounded-full font-medium">
+                  {item.badge}
+                </span>
               )}
             </Link>
           )
@@ -77,15 +72,17 @@ export function SuperAdminSidebar() {
 
         {/* Sales channels section */}
         <div className="pt-6">
-          <h3 className="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Sales channels</h3>
-          <div className="mt-2 space-y-1">
+          <div className="flex items-center justify-between px-3 mb-2">
+            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Sales channels</h3>
+          </div>
+          <div className="space-y-0">
             {salesChannels.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-gray-600 rounded-md hover:bg-gray-50 hover:text-gray-900"
+                className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-gray-700 rounded hover:bg-gray-100 hover:text-gray-900"
               >
-                <item.icon className="h-4 w-4" />
+                <item.icon className="h-5 w-5 flex-shrink-0" />
                 {item.name}
               </Link>
             ))}
@@ -94,21 +91,39 @@ export function SuperAdminSidebar() {
 
         {/* Apps section */}
         <div className="pt-6">
-          <h3 className="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Apps</h3>
-          <div className="mt-2 space-y-1">
+          <div className="flex items-center justify-between px-3 mb-2">
+            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Apps</h3>
+          </div>
+          <div className="space-y-0">
             {apps.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-gray-600 rounded-md hover:bg-gray-50 hover:text-gray-900"
+                className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-gray-700 rounded hover:bg-gray-100 hover:text-gray-900"
               >
-                <item.icon className="h-4 w-4" />
-                {item.name}
+                <item.icon className="h-5 w-5 flex-shrink-0" />
+                <span className="truncate">{item.name}</span>
               </Link>
             ))}
           </div>
         </div>
       </nav>
+
+      {/* Settings at bottom */}
+      <div className="border-t border-gray-200 p-2">
+        <Link
+          href="/super-admin/settings"
+          className={cn(
+            "flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition-colors",
+            pathname === "/super-admin/settings"
+              ? "bg-[#f0f0f0] text-gray-900 font-semibold"
+              : "text-gray-700 hover:bg-gray-100 hover:text-gray-900",
+          )}
+        >
+          <Settings className="h-5 w-5 flex-shrink-0" />
+          Settings
+        </Link>
+      </div>
     </div>
   )
 }

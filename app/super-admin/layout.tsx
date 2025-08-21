@@ -13,11 +13,11 @@ export default function SuperAdminLayout({
 }) {
   return (
     <ProtectedRoute requiredRole="super-admin">
-      <div className="flex h-screen bg-gray-50">
+      <div className="flex h-screen bg-gray-100">
         <SuperAdminSidebar />
         <div className="flex-1 flex flex-col overflow-hidden">
           <SuperAdminHeader />
-          <main className="flex-1 overflow-y-auto">{children}</main>
+          <main className="flex-1 overflow-y-auto bg-gray-50">{children}</main>
         </div>
       </div>
     </ProtectedRoute>
