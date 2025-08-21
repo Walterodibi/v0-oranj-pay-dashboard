@@ -51,11 +51,14 @@ export default function LoginPage() {
   const [isAnimating, setIsAnimating] = useState(false)
   const [adminLoading, setAdminLoading] = useState(false)
   const [cashierLoading, setCashierLoading] = useState(false)
+  const [superAdminLoading, setSuperAdminLoading] = useState(false)
 
   // Redirect if already logged in
   useEffect(() => {
     if (user) {
-      if (user.role === "admin") {
+      if (user.role === "super-admin") {
+        router.push("/super-admin/dashboard")
+      } else if (user.role === "admin") {
         router.push("/admin/dashboard")
       } else {
         router.push("/cashier")
@@ -98,7 +101,10 @@ export default function LoginPage() {
   const handleDemoLogin = async (role: string) => {
     try {
       setError("")
-      if (role === "admin") {
+      if (role === "super-admin") {
+        setSuperAdminLoading(true)
+        await login("superadmin@oranjpay.com", "superadmin123")
+      } else if (role === "admin") {
         setAdminLoading(true)
         await login("admin@oranjpay.com", "admin123")
       } else {
@@ -111,6 +117,7 @@ export default function LoginPage() {
     } finally {
       setAdminLoading(false)
       setCashierLoading(false)
+      setSuperAdminLoading(false)
     }
   }
 
@@ -290,6 +297,40 @@ export default function LoginPage() {
                   <CardContent className="space-y-4">
                     <div className="rounded-lg border border-white/20 p-3 glassmorphism-panel">
                       <div className="flex items-center gap-3">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-100/80 text-teal-600 backdrop-blur-sm">
+                          <LockKeyhole size={20} />
+                        </div>
+                        <div>
+                          <h3 className="font-medium">Super Admin Account</h3>
+                          <p className="text-xs text-muted-foreground">Developer access to all systems</p>
+                        </div>
+                      </div>
+                      <div className="mt-2 grid grid-cols-2 gap-2 text-xs text-muted-foreground">
+                        <div>
+                          <span className="font-medium">Email:</span> superadmin@oranjpay.com
+                        </div>
+                        <div>
+                          <span className="font-medium">Password:</span> superadmin123
+                        </div>
+                      </div>
+                      <Button
+                        className="mt-3 w-full bg-teal-600/90 hover:bg-teal-700 glassmorphism-button"
+                        size="sm"
+                        onClick={() => handleDemoLogin("super-admin")}
+                        disabled={adminLoading || cashierLoading || superAdminLoading || isLoading}
+                      >
+                        {superAdminLoading ? (
+                          <>
+                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            Signing in...
+                          </>
+                        ) : (
+                          "Use Super Admin Account"
+                        )}
+                      </Button>
+                    </div>
+                    <div className="rounded-lg border border-white/20 p-3 glassmorphism-panel">
+                      <div className="flex items-center gap-3">
                         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-100/80 text-purple-600 backdrop-blur-sm">
                           <LockKeyhole size={20} />
                         </div>
@@ -310,7 +351,7 @@ export default function LoginPage() {
                         className="mt-3 w-full bg-purple-600/90 hover:bg-purple-700 glassmorphism-button"
                         size="sm"
                         onClick={() => handleDemoLogin("admin")}
-                        disabled={adminLoading || cashierLoading || isLoading}
+                        disabled={adminLoading || cashierLoading || superAdminLoading || isLoading}
                       >
                         {adminLoading ? (
                           <>
@@ -344,7 +385,7 @@ export default function LoginPage() {
                         className="mt-3 w-full bg-orange-600/90 hover:bg-orange-700 glassmorphism-button"
                         size="sm"
                         onClick={() => handleDemoLogin("cashier")}
-                        disabled={adminLoading || cashierLoading || isLoading}
+                        disabled={adminLoading || cashierLoading || superAdminLoading || isLoading}
                       >
                         {cashierLoading ? (
                           <>

@@ -9,7 +9,7 @@ import { useAuth } from "@/contexts/auth-context"
 
 interface ProtectedRouteProps {
   children: React.ReactNode
-  requiredRole?: "admin" | "cashier"
+  requiredRole?: "super-admin" | "admin" | "cashier" // Added super-admin role
 }
 
 export function ProtectedRoute({ children, requiredRole }: ProtectedRouteProps) {
@@ -27,10 +27,19 @@ export function ProtectedRoute({ children, requiredRole }: ProtectedRouteProps) 
 
       // Check if user has required role
       if (requiredRole && user.role !== requiredRole) {
+        // Super admin has access to everything
+        if (user.role === "super-admin") {
+          setIsAuthorized(true)
+          return
+        }
+
+        // Redirect based on user role
         if (user.role === "admin") {
           router.push("/admin/dashboard")
-        } else {
+        } else if (user.role === "cashier") {
           router.push("/cashier")
+        } else {
+          router.push("/super-admin/dashboard")
         }
         return
       }

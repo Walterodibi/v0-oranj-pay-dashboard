@@ -9,24 +9,31 @@ export interface User {
   id: string
   name: string
   email: string
-  role: "admin" | "cashier"
+  role: "super-admin" | "admin" | "cashier" // Added super-admin role
   avatar?: string
 }
 
 // Mock users for demo
 const mockUsers = {
+  superAdmin: {
+    id: "super-admin-1",
+    name: "Super Admin",
+    email: "superadmin@oranjpay.com",
+    role: "super-admin" as const,
+    avatar: "/placeholder.svg?height=32&width=32",
+  },
   admin: {
     id: "admin-1",
     name: "Admin User",
     email: "admin@oranjpay.com",
-    role: "admin",
+    role: "admin" as const,
     avatar: "/placeholder.svg?height=32&width=32",
   },
   cashier: {
     id: "cashier-1",
     name: "Cashier User",
     email: "cashier@oranjpay.com",
-    role: "cashier",
+    role: "cashier" as const,
     avatar: "/placeholder.svg?height=32&width=32",
   },
 }
@@ -69,6 +76,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     // Simulate API call delay
     await new Promise((resolve) => setTimeout(resolve, 800))
+
+    // Check super admin credentials
+    if (email === "superadmin@oranjpay.com" && password === "superadmin123") {
+      const superAdminUser = mockUsers.superAdmin
+      setUser(superAdminUser)
+      localStorage.setItem("oranjpay-user", JSON.stringify(superAdminUser))
+      router.push("/super-admin/dashboard")
+      setIsLoading(false)
+      return true
+    }
 
     // Check admin credentials
     if (email === "admin@oranjpay.com" && password === "admin123") {
