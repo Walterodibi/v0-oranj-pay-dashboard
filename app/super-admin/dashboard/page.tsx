@@ -8,12 +8,12 @@ import { ArrowUpRight, TrendingUp, ShoppingBag, Calendar, Megaphone, Circle } fr
 
 export default function SuperAdminDashboard() {
   return (
-    <div className="bg-white min-h-screen">
-      <div className="px-6 py-4 border-b border-gray-200">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
+    <div className="bg-white min-h-full">
+      <div className="px-4 sm:px-6 py-4 border-b border-gray-200">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <Select defaultValue="last-30-days">
-              <SelectTrigger className="w-[140px] h-8 text-sm border-gray-300 bg-white">
+              <SelectTrigger className="w-full sm:w-[140px] h-8 text-sm border-gray-300 bg-white">
                 <Calendar className="h-4 w-4 mr-2 text-gray-500" />
                 <SelectValue />
               </SelectTrigger>
@@ -25,7 +25,7 @@ export default function SuperAdminDashboard() {
             </Select>
 
             <Select defaultValue="all-channels">
-              <SelectTrigger className="w-[120px] h-8 text-sm border-gray-300 bg-white">
+              <SelectTrigger className="w-full sm:w-[120px] h-8 text-sm border-gray-300 bg-white">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -38,20 +38,20 @@ export default function SuperAdminDashboard() {
 
           <div className="flex items-center gap-2 px-3 py-1.5 bg-white border border-gray-300 rounded text-sm">
             <div className="w-2 h-2 bg-green-500 rounded-full" />
-            <span className="text-gray-700">0 live visitors</span>
+            <span className="text-gray-700 whitespace-nowrap">0 live visitors</span>
           </div>
         </div>
       </div>
 
-      <div className="p-6 space-y-6">
-        <div className="grid grid-cols-4 gap-6">
+      <div className="p-4 sm:p-6 space-y-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
           <Card className="bg-white border border-gray-200 rounded-lg shadow-sm">
-            <CardContent className="p-6">
+            <CardContent className="p-4 sm:p-6">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-sm font-medium text-gray-600">Sessions</h3>
                 <TrendingUp className="h-4 w-4 text-gray-400" />
               </div>
-              <div className="text-2xl font-semibold text-gray-900 mb-1">916</div>
+              <div className="text-xl sm:text-2xl font-semibold text-gray-900 mb-1">916</div>
               <div className="flex items-center text-sm">
                 <ArrowUpRight className="h-3 w-3 text-green-600 mr-1" />
                 <span className="text-green-600 font-medium">63%</span>
@@ -60,12 +60,12 @@ export default function SuperAdminDashboard() {
           </Card>
 
           <Card className="bg-white border border-gray-200 rounded-lg shadow-sm">
-            <CardContent className="p-6">
+            <CardContent className="p-4 sm:p-6">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-sm font-medium text-gray-600">Total sales</h3>
                 <TrendingUp className="h-4 w-4 text-gray-400" />
               </div>
-              <div className="text-2xl font-semibold text-gray-900 mb-1">NGN 183,666.75</div>
+              <div className="text-lg sm:text-2xl font-semibold text-gray-900 mb-1 break-words">NGN 183,666.75</div>
               <div className="flex items-center text-sm">
                 <ArrowUpRight className="h-3 w-3 text-green-600 mr-1" />
                 <span className="text-green-600 font-medium">232%</span>
@@ -74,12 +74,12 @@ export default function SuperAdminDashboard() {
           </Card>
 
           <Card className="bg-white border border-gray-200 rounded-lg shadow-sm">
-            <CardContent className="p-6">
+            <CardContent className="p-4 sm:p-6">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-sm font-medium text-gray-600">Orders</h3>
                 <TrendingUp className="h-4 w-4 text-gray-400" />
               </div>
-              <div className="text-2xl font-semibold text-gray-900 mb-1">5</div>
+              <div className="text-xl sm:text-2xl font-semibold text-gray-900 mb-1">5</div>
               <div className="flex items-center text-sm">
                 <ArrowUpRight className="h-3 w-3 text-green-600 mr-1" />
                 <span className="text-green-600 font-medium">150%</span>
@@ -88,12 +88,12 @@ export default function SuperAdminDashboard() {
           </Card>
 
           <Card className="bg-white border border-gray-200 rounded-lg shadow-sm">
-            <CardContent className="p-6">
+            <CardContent className="p-4 sm:p-6">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-sm font-medium text-gray-600">Conversion rate</h3>
                 <TrendingUp className="h-4 w-4 text-gray-400" />
               </div>
-              <div className="text-2xl font-semibold text-gray-900 mb-1">0.55%</div>
+              <div className="text-xl sm:text-2xl font-semibold text-gray-900 mb-1">0.55%</div>
               <div className="flex items-center text-sm">
                 <ArrowUpRight className="h-3 w-3 text-green-600 mr-1" />
                 <span className="text-green-600 font-medium">53%</span>
@@ -103,16 +103,16 @@ export default function SuperAdminDashboard() {
         </div>
 
         <Card className="bg-white border border-gray-200 rounded-lg shadow-sm">
-          <CardContent className="p-6">
+          <CardContent className="p-4 sm:p-6">
             <ChartAreaInteractive />
           </CardContent>
         </Card>
 
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Card className="bg-white border border-gray-200 rounded-lg shadow-sm">
-            <CardContent className="p-6">
+            <CardContent className="p-4 sm:p-6">
               <div className="flex items-center gap-3">
-                <ShoppingBag className="h-5 w-5 text-blue-600" />
+                <ShoppingBag className="h-5 w-5 text-blue-600 flex-shrink-0" />
                 <span className="text-base font-medium text-gray-900">3 orders to fulfill</span>
               </div>
             </CardContent>
@@ -120,7 +120,7 @@ export default function SuperAdminDashboard() {
 
           <div className="space-y-4">
             <Card className="bg-white border border-gray-200 rounded-lg shadow-sm">
-              <CardContent className="p-6">
+              <CardContent className="p-4 sm:p-6">
                 <div className="flex items-center gap-2 mb-4">
                   <Circle className="h-4 w-4 text-gray-400" />
                   <span className="text-sm text-gray-600">0 of 6 tasks complete</span>
@@ -130,7 +130,7 @@ export default function SuperAdminDashboard() {
                 <div className="bg-pink-50 rounded-lg p-4 border border-pink-100">
                   <div className="flex items-start gap-3">
                     <Megaphone className="h-5 w-5 text-pink-500 mt-0.5 flex-shrink-0" />
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <p className="text-sm text-gray-700 mb-3">
                         <strong>First task:</strong> Offer a first purchase upsell
                       </p>
@@ -146,7 +146,7 @@ export default function SuperAdminDashboard() {
         </div>
 
         <Card className="bg-white border border-gray-200 rounded-lg shadow-sm">
-          <CardContent className="p-6">
+          <CardContent className="p-4 sm:p-6">
             <h3 className="font-medium text-gray-900 mb-2">
               Customers can now sign-in with their Google or Facebook accounts
             </h3>

@@ -52,7 +52,7 @@ export function SuperAdminSidebar() {
   const pathname = usePathname()
 
   return (
-    <div className="w-64 bg-[#f7f7f7] border-r border-[#e1e5e9] flex flex-col h-full">
+    <div className="w-64 bg-[#f7f7f7] border-r border-[#e1e5e9] flex flex-col h-[calc(100vh-56px)] overflow-y-auto">
       {/* Navigation */}
       <nav className="flex-1 px-3 py-4 space-y-1">
         {navigation.map((item) => {
@@ -69,9 +69,9 @@ export function SuperAdminSidebar() {
               )}
             >
               <item.icon className="h-5 w-5 flex-shrink-0" />
-              <span className="flex-1">{item.name}</span>
+              <span className="flex-1 truncate">{item.name}</span>
               {item.badge && (
-                <span className="bg-[#d1d5db] text-[#374151] text-xs px-2 py-0.5 rounded-full font-medium min-w-[20px] text-center">
+                <span className="bg-[#d1d5db] text-[#374151] text-xs px-2 py-0.5 rounded-full font-medium min-w-[20px] text-center flex-shrink-0">
                   {item.badge}
                 </span>
               )}
@@ -82,7 +82,9 @@ export function SuperAdminSidebar() {
         {/* Business Management section */}
         <div className="pt-8">
           <div className="flex items-center justify-between px-3 mb-3">
-            <h3 className="text-xs font-semibold text-[#6b7280] uppercase tracking-wider">Business Management</h3>
+            <h3 className="text-xs font-semibold text-[#6b7280] uppercase tracking-wider truncate">
+              Business Management
+            </h3>
           </div>
           <div className="space-y-1">
             {businessManagement.map((item) => {
@@ -99,7 +101,7 @@ export function SuperAdminSidebar() {
                   )}
                 >
                   <item.icon className="h-5 w-5 flex-shrink-0" />
-                  {item.name}
+                  <span className="truncate">{item.name}</span>
                 </Link>
               )
             })}
@@ -109,7 +111,9 @@ export function SuperAdminSidebar() {
         {/* System Management section */}
         <div className="pt-8">
           <div className="flex items-center justify-between px-3 mb-3">
-            <h3 className="text-xs font-semibold text-[#6b7280] uppercase tracking-wider">System Management</h3>
+            <h3 className="text-xs font-semibold text-[#6b7280] uppercase tracking-wider truncate">
+              System Management
+            </h3>
           </div>
           <div className="space-y-1">
             {systemManagement.map((item) => {
@@ -135,7 +139,7 @@ export function SuperAdminSidebar() {
       </nav>
 
       {/* Settings at bottom */}
-      <div className="border-t border-[#e1e5e9] p-3">
+      <div className="border-t border-[#e1e5e9] p-3 flex-shrink-0">
         <Link
           href="/super-admin/settings"
           className={cn(
@@ -146,7 +150,7 @@ export function SuperAdminSidebar() {
           )}
         >
           <Settings className="h-5 w-5 flex-shrink-0" />
-          Settings
+          <span className="truncate">Settings</span>
         </Link>
       </div>
     </div>
