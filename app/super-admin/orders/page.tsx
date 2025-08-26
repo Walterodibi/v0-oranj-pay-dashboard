@@ -140,19 +140,23 @@ export default function SuperAdminOrders() {
   }
 
   return (
-    <div className="p-6 space-y-6 bg-gray-50 min-h-screen">
+    <div className="p-6 space-y-6 bg-[#fafafa] min-h-screen">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h1 className="text-2xl font-semibold text-gray-900">Orders</h1>
+          <h1 className="text-2xl font-semibold text-[#1a1a1a]">Orders</h1>
         </div>
         <div className="flex items-center gap-3">
-          <Button variant="outline" size="sm" className="h-8 bg-transparent">
+          <Button
+            variant="outline"
+            size="sm"
+            className="h-8 bg-white border-[#d1d5db] text-[#374151] hover:bg-[#f9fafb] shadow-sm"
+          >
             <Download className="h-4 w-4 mr-2" />
             Export
           </Button>
           <Select defaultValue="more-actions">
-            <SelectTrigger className="w-32 h-8 text-sm">
+            <SelectTrigger className="w-32 h-8 text-sm bg-white border-[#d1d5db] shadow-sm">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -161,8 +165,7 @@ export default function SuperAdminOrders() {
               <SelectItem value="archive">Archive</SelectItem>
             </SelectContent>
           </Select>
-          <Button size="sm" className="h-8 bg-gray-900 hover:bg-gray-800">
-            <Plus className="h-4 w-4 mr-2" />
+          <Button size="sm" className="h-8 bg-[#111827] hover:bg-[#1f2937] text-white rounded-md px-3 font-medium">
             Create order
           </Button>
         </div>
@@ -172,54 +175,54 @@ export default function SuperAdminOrders() {
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         {orderMetrics.map((metric, index) => (
           <div key={index} className="text-center">
-            <div className="text-sm text-gray-600 mb-1">{metric.label}</div>
-            <div className="text-2xl font-semibold text-gray-900 mb-1">{metric.value}</div>
-            <div className="text-sm text-gray-500">{metric.change}</div>
-            <div className="w-full bg-gray-200 rounded-full h-1 mt-2">
-              <div className="bg-blue-500 h-1 rounded-full" style={{ width: "0%" }}></div>
+            <div className="text-sm text-[#6b7280] mb-1 font-medium">{metric.label}</div>
+            <div className="text-2xl font-semibold text-[#111827] mb-1">{metric.value}</div>
+            <div className="text-sm text-[#9ca3af]">{metric.change}</div>
+            <div className="w-full bg-[#e5e7eb] rounded-full h-1 mt-2">
+              <div className="bg-[#3b82f6] h-1 rounded-full" style={{ width: "0%" }}></div>
             </div>
           </div>
         ))}
       </div>
 
       {/* Filters and Search */}
-      <Card className="bg-white border border-gray-200 shadow-sm">
+      <Card className="bg-white border border-[#e5e7eb] shadow-sm rounded-lg">
         <CardContent className="p-0">
           {/* Filter Tabs */}
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <div className="border-b border-gray-200">
+            <div className="border-b border-[#e5e7eb]">
               <TabsList className="h-auto p-0 bg-transparent">
                 <TabsTrigger
                   value="all"
-                  className="px-4 py-3 rounded-none border-b-2 border-transparent data-[state=active]:border-gray-900 data-[state=active]:bg-transparent"
+                  className="px-4 py-3 rounded-none border-b-2 border-transparent data-[state=active]:border-[#111827] data-[state=active]:bg-transparent text-[#374151] data-[state=active]:text-[#111827] font-medium"
                 >
                   All
                 </TabsTrigger>
                 <TabsTrigger
                   value="unfulfilled"
-                  className="px-4 py-3 rounded-none border-b-2 border-transparent data-[state=active]:border-gray-900 data-[state=active]:bg-transparent"
+                  className="px-4 py-3 rounded-none border-b-2 border-transparent data-[state=active]:border-[#111827] data-[state=active]:bg-transparent text-[#374151] data-[state=active]:text-[#111827] font-medium"
                 >
                   Unfulfilled
                 </TabsTrigger>
                 <TabsTrigger
                   value="unpaid"
-                  className="px-4 py-3 rounded-none border-b-2 border-transparent data-[state=active]:border-gray-900 data-[state=active]:bg-transparent"
+                  className="px-4 py-3 rounded-none border-b-2 border-transparent data-[state=active]:border-[#111827] data-[state=active]:bg-transparent text-[#374151] data-[state=active]:text-[#111827] font-medium"
                 >
                   Unpaid
                 </TabsTrigger>
                 <TabsTrigger
                   value="open"
-                  className="px-4 py-3 rounded-none border-b-2 border-transparent data-[state=active]:border-gray-900 data-[state=active]:bg-transparent"
+                  className="px-4 py-3 rounded-none border-b-2 border-transparent data-[state=active]:border-[#111827] data-[state=active]:bg-transparent text-[#374151] data-[state=active]:text-[#111827] font-medium"
                 >
                   Open
                 </TabsTrigger>
                 <TabsTrigger
                   value="archived"
-                  className="px-4 py-3 rounded-none border-b-2 border-transparent data-[state=active]:border-gray-900 data-[state=active]:bg-transparent"
+                  className="px-4 py-3 rounded-none border-b-2 border-transparent data-[state=active]:border-[#111827] data-[state=active]:bg-transparent text-[#374151] data-[state=active]:text-[#111827] font-medium"
                 >
                   Archived
                 </TabsTrigger>
-                <Button variant="ghost" size="sm" className="ml-2 h-8 w-8 p-0">
+                <Button variant="ghost" size="sm" className="ml-2 h-8 w-8 p-0 hover:bg-[#f9fafb]">
                   <Plus className="h-4 w-4" />
                 </Button>
               </TabsList>
@@ -227,16 +230,27 @@ export default function SuperAdminOrders() {
 
             <TabsContent value={activeTab} className="mt-0">
               {/* Search and Filter Bar */}
-              <div className="flex items-center gap-4 p-4 border-b border-gray-200">
+              <div className="flex items-center gap-4 p-4 border-b border-[#e5e7eb]">
                 <div className="relative flex-1 max-w-md">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-                  <Input placeholder="Search orders" className="pl-10 h-8 bg-white border-gray-300" />
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-[#9ca3af]" />
+                  <Input
+                    placeholder="Search orders"
+                    className="pl-10 h-8 bg-white border-[#d1d5db] text-[#111827] placeholder-[#9ca3af] focus:border-[#3b82f6] focus:ring-1 focus:ring-[#3b82f6]"
+                  />
                 </div>
-                <Button variant="outline" size="sm" className="h-8 bg-transparent">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-8 bg-white border-[#d1d5db] text-[#374151] hover:bg-[#f9fafb]"
+                >
                   <Filter className="h-4 w-4 mr-2" />
                   Filter
                 </Button>
-                <Button variant="outline" size="sm" className="h-8 bg-transparent">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-8 bg-white border-[#d1d5db] text-[#374151] hover:bg-[#f9fafb]"
+                >
                   <ArrowUpDown className="h-4 w-4 mr-2" />
                   Sort
                 </Button>
@@ -245,27 +259,27 @@ export default function SuperAdminOrders() {
               {/* Orders Table */}
               <div className="overflow-x-auto">
                 <table className="w-full">
-                  <thead className="bg-gray-50 border-b border-gray-200">
+                  <thead className="bg-[#f9fafb] border-b border-[#e5e7eb]">
                     <tr>
                       <th className="w-12 p-3 text-left">
                         <Checkbox checked={selectedOrders.length === orders.length} onCheckedChange={handleSelectAll} />
                       </th>
-                      <th className="p-3 text-left text-sm font-medium text-gray-600">Order</th>
-                      <th className="p-3 text-left text-sm font-medium text-gray-600">Date</th>
-                      <th className="p-3 text-left text-sm font-medium text-gray-600">Customer</th>
-                      <th className="p-3 text-left text-sm font-medium text-gray-600">Channel</th>
-                      <th className="p-3 text-left text-sm font-medium text-gray-600">Total</th>
-                      <th className="p-3 text-left text-sm font-medium text-gray-600">Payment status</th>
-                      <th className="p-3 text-left text-sm font-medium text-gray-600">Fulfillment status</th>
-                      <th className="p-3 text-left text-sm font-medium text-gray-600">Items</th>
-                      <th className="p-3 text-left text-sm font-medium text-gray-600">Delivery status</th>
-                      <th className="p-3 text-left text-sm font-medium text-gray-600">Delivery method</th>
+                      <th className="p-3 text-left text-sm font-medium text-[#6b7280]">Order</th>
+                      <th className="p-3 text-left text-sm font-medium text-[#6b7280]">Date</th>
+                      <th className="p-3 text-left text-sm font-medium text-[#6b7280]">Customer</th>
+                      <th className="p-3 text-left text-sm font-medium text-[#6b7280]">Channel</th>
+                      <th className="p-3 text-left text-sm font-medium text-[#6b7280]">Total</th>
+                      <th className="p-3 text-left text-sm font-medium text-[#6b7280]">Payment status</th>
+                      <th className="p-3 text-left text-sm font-medium text-[#6b7280]">Fulfillment status</th>
+                      <th className="p-3 text-left text-sm font-medium text-[#6b7280]">Items</th>
+                      <th className="p-3 text-left text-sm font-medium text-[#6b7280]">Delivery status</th>
+                      <th className="p-3 text-left text-sm font-medium text-[#6b7280]">Delivery method</th>
                       <th className="w-12 p-3"></th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-200">
+                  <tbody className="divide-y divide-[#f3f4f6]">
                     {orders.map((order) => (
-                      <tr key={order.id} className="hover:bg-gray-50">
+                      <tr key={order.id} className="hover:bg-[#f9fafb] transition-colors">
                         <td className="p-3">
                           <Checkbox
                             checked={selectedOrders.includes(order.id)}
@@ -274,19 +288,22 @@ export default function SuperAdminOrders() {
                         </td>
                         <td className="p-3">
                           <div className="flex items-center gap-2">
-                            <span className="font-medium text-blue-600 hover:text-blue-800 cursor-pointer">
+                            <span className="font-medium text-[#2563eb] hover:text-[#1d4ed8] cursor-pointer">
                               {order.id}
                             </span>
                           </div>
                         </td>
-                        <td className="p-3 text-sm text-gray-600">{order.date}</td>
-                        <td className="p-3 text-sm text-gray-900">{order.customer}</td>
-                        <td className="p-3 text-sm text-gray-600">{order.channel}</td>
-                        <td className="p-3 text-sm font-medium text-gray-900">{order.total}</td>
+                        <td className="p-3 text-sm text-[#6b7280]">{order.date}</td>
+                        <td className="p-3 text-sm text-[#111827] font-medium">{order.customer}</td>
+                        <td className="p-3 text-sm text-[#6b7280]">{order.channel}</td>
+                        <td className="p-3 text-sm font-medium text-[#111827]">{order.total}</td>
                         <td className="p-3">
                           <Badge
                             variant="secondary"
-                            className={cn("text-xs", order.paymentStatus === "Paid" && "bg-green-100 text-green-800")}
+                            className={cn(
+                              "text-xs font-medium",
+                              order.paymentStatus === "Paid" && "bg-[#dcfce7] text-[#166534] border-[#bbf7d0]",
+                            )}
                           >
                             ● {order.paymentStatus}
                           </Badge>
@@ -295,20 +312,21 @@ export default function SuperAdminOrders() {
                           <Badge
                             variant="secondary"
                             className={cn(
-                              "text-xs",
-                              order.fulfillmentStatus === "Fulfilled" && "bg-green-100 text-green-800",
-                              order.fulfillmentStatus === "Unfulfilled" && "bg-yellow-100 text-yellow-800",
+                              "text-xs font-medium",
+                              order.fulfillmentStatus === "Fulfilled" && "bg-[#dcfce7] text-[#166534] border-[#bbf7d0]",
+                              order.fulfillmentStatus === "Unfulfilled" &&
+                                "bg-[#fef3c7] text-[#92400e] border-[#fde68a]",
                             )}
                           >
                             {order.fulfillmentStatus === "Unfulfilled" && "⚠ "}
                             {order.fulfillmentStatus}
                           </Badge>
                         </td>
-                        <td className="p-3 text-sm text-gray-600">{order.items}</td>
-                        <td className="p-3 text-sm text-gray-600 max-w-48 truncate">{order.deliveryStatus}</td>
-                        <td className="p-3 text-sm text-gray-600">{order.deliveryMethod}</td>
+                        <td className="p-3 text-sm text-[#6b7280]">{order.items}</td>
+                        <td className="p-3 text-sm text-[#6b7280] max-w-48 truncate">{order.deliveryStatus}</td>
+                        <td className="p-3 text-sm text-[#6b7280]">{order.deliveryMethod}</td>
                         <td className="p-3">
-                          <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                          <Button variant="ghost" size="sm" className="h-8 w-8 p-0 hover:bg-[#f3f4f6]">
                             <MoreHorizontal className="h-4 w-4" />
                           </Button>
                         </td>
@@ -319,10 +337,10 @@ export default function SuperAdminOrders() {
               </div>
 
               {/* Footer */}
-              <div className="flex items-center justify-center p-4 border-t border-gray-200">
-                <p className="text-sm text-gray-600">
+              <div className="flex items-center justify-center p-4 border-t border-[#e5e7eb]">
+                <p className="text-sm text-[#6b7280]">
                   Learn more about{" "}
-                  <a href="#" className="text-blue-600 hover:text-blue-800">
+                  <a href="#" className="text-[#2563eb] hover:text-[#1d4ed8] font-medium">
                     orders
                   </a>
                 </p>
