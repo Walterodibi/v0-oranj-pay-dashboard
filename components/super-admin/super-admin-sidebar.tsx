@@ -48,11 +48,15 @@ const systemManagement = [
   { name: "Integrations", href: "/super-admin/integrations", icon: Building },
 ]
 
-export function SuperAdminSidebar() {
+interface SuperAdminSidebarProps {
+  onSettingsClick: () => void
+}
+
+export function SuperAdminSidebar({ onSettingsClick }: SuperAdminSidebarProps) {
   const pathname = usePathname()
 
   return (
-    <div className="w-64 bg-[#f7f7f7] border-r border-[#e1e5e9] flex flex-col h-[calc(100vh-56px)] overflow-y-auto">
+    <div className="w-64 bg-[#f7f7f7] border-r border-[#e1e5e9] flex flex-col fixed left-0 top-14 h-[calc(100vh-56px)] overflow-y-auto z-10">
       {/* Navigation */}
       <nav className="flex-1 px-3 py-4 space-y-1">
         {navigation.map((item) => {
@@ -139,19 +143,17 @@ export function SuperAdminSidebar() {
       </nav>
 
       {/* Settings at bottom */}
-      <div className="border-t border-[#e1e5e9] p-3 flex-shrink-0">
-        <Link
-          href="/super-admin/settings"
+      <div className="border-t border-[#e1e5e9] p-3 flex-shrink-0 sticky bottom-0 bg-[#f7f7f7]">
+        <button
+          onClick={onSettingsClick}
           className={cn(
-            "flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors",
-            pathname === "/super-admin/settings"
-              ? "bg-[#e8e8e8] text-[#1f2937] font-semibold"
-              : "text-[#4b5563] hover:bg-[#f0f0f0] hover:text-[#1f2937]",
+            "flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors w-full text-left",
+            "text-[#4b5563] hover:bg-[#f0f0f0] hover:text-[#1f2937]",
           )}
         >
           <Settings className="h-5 w-5 flex-shrink-0" />
           <span className="truncate">Settings</span>
-        </Link>
+        </button>
       </div>
     </div>
   )
