@@ -146,6 +146,7 @@ interface SuperAdminSidebarProps {
 export function SuperAdminSidebar({ onSettingsClick }: SuperAdminSidebarProps) {
   const pathname = usePathname()
   const [expandedItems, setExpandedItems] = useState<string[]>([])
+  const [hoveredSubItem, setHoveredSubItem] = useState<string | null>(null)
 
   const toggleExpanded = (itemName: string) => {
     setExpandedItems((prev) =>
@@ -209,19 +210,34 @@ export function SuperAdminSidebar({ onSettingsClick }: SuperAdminSidebarProps) {
           <div className="ml-6 mt-1 space-y-1">
             {item.subItems.map((subItem: any) => {
               const isSubActive = pathname === subItem.href
+              const isHovered = hoveredSubItem === `${item.name}-${subItem.name}`
               return (
-                <Link
-                  key={subItem.name}
-                  href={subItem.href}
-                  className={cn(
-                    "flex items-center gap-3 px-3 py-1.5 text-sm rounded-lg transition-colors",
-                    isSubActive
-                      ? "bg-[#e8e8e8] text-[#1f2937] font-medium"
-                      : "text-[#6b7280] hover:bg-[#f0f0f0] hover:text-[#1f2937]",
-                  )}
-                >
-                  <span className="truncate">{subItem.name}</span>
-                </Link>
+                <div key={subItem.name} className="relative">
+                  <div className="absolute left-0 top-0 bottom-0 w-px bg-[#d1d5db] ml-[-12px]" />
+                  <div className="absolute left-[-15px] top-1/2 transform -translate-y-1/2 w-3 h-px bg-[#d1d5db]" />
+
+                  <Link
+                    href={subItem.href}
+                    className={cn(
+                      "flex items-center gap-3 px-3 py-1.5 text-sm rounded-lg transition-colors relative",
+                      isSubActive
+                        ? "bg-white text-[#1f2937] font-medium shadow-sm"
+                        : "text-[#6b7280] hover:bg-[#f0f0f0] hover:text-[#1f2937]",
+                    )}
+                    onMouseEnter={() => setHoveredSubItem(`${item.name}-${subItem.name}`)}
+                    onMouseLeave={() => setHoveredSubItem(null)}
+                  >
+                    <span className="truncate">{subItem.name}</span>
+                    {(isSubActive || isHovered) && (
+                      <ChevronRight
+                        className={cn(
+                          "h-3 w-3 flex-shrink-0 ml-auto transition-colors",
+                          isSubActive ? "text-[#1f2937]" : "text-[#9ca3af]",
+                        )}
+                      />
+                    )}
+                  </Link>
+                </div>
               )
             })}
           </div>
@@ -241,10 +257,7 @@ export function SuperAdminSidebar({ onSettingsClick }: SuperAdminSidebarProps) {
 
   return (
     <div className="w-64 bg-[#f7f7f7] border-r border-[#e1e5e9] flex flex-col fixed left-0 top-14 h-[calc(100vh-56px)] z-10">
-      {/* Navigation */}
       <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">{navigationStructure.map(renderNavSection)}</nav>
-
-      {/* Settings at bottom */}
       <div className="border-t border-[#e1e5e9] p-3 flex-shrink-0 bg-[#f7f7f7]">
         <button
           onClick={onSettingsClick}
