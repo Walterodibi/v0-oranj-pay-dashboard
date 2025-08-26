@@ -234,14 +234,13 @@ export function SuperAdminSidebar({ onSettingsClick }: SuperAdminSidebarProps) {
                           borderBottomLeftRadius: "12px",
                         }}
                       />
-                      {index === 0 && (
-                        <div
-                          className="absolute left-[-16px] top-[-12px] w-0 h-3 opacity-90"
-                          style={{
-                            borderLeft: "1.5px solid #d8dadf",
-                          }}
-                        />
-                      )}
+                      <div
+                        className="absolute left-[-16px] bottom-[18px] w-0"
+                        style={{
+                          borderLeft: "1.5px solid #d8dadf",
+                          height: `${(item.subItems.length - index - 1) * 36 + 12}px`,
+                        }}
+                      />
                     </>
                   )}
                 </div>
