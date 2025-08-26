@@ -21,13 +21,7 @@ export default function SuperAdminLayout({
         <SuperAdminHeader />
         <div className="flex">
           <SuperAdminSidebar onSettingsClick={() => setIsSettingsOpen(true)} />
-          <main
-            className={`flex-1 ml-64 min-h-[calc(100vh-56px)] overflow-y-auto bg-white transition-transform duration-300 ${
-              isSettingsOpen ? "transform -translate-x-8" : ""
-            }`}
-          >
-            {children}
-          </main>
+          <main className="flex-1 ml-64 min-h-[calc(100vh-56px)] overflow-y-auto bg-white">{children}</main>
         </div>
         <SuperAdminSettingsDrawer isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
       </div>

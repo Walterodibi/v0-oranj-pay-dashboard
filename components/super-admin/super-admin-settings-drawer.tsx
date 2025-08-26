@@ -164,23 +164,14 @@ export function SuperAdminSettingsDrawer({ isOpen, onClose }: SuperAdminSettings
   return (
     <>
       {isOpen && (
-        <div
-          className="fixed inset-0 bg-black bg-opacity-25 z-40 transition-all duration-300"
-          onClick={onClose}
-          style={{
-            transform: isOpen ? "scale(0.95)" : "scale(1)",
-          }}
-        />
+        <div className="fixed inset-0 bg-black bg-opacity-25 z-40 transition-all duration-300" onClick={onClose} />
       )}
 
       <div
         className={cn(
-          "fixed inset-x-0 bottom-0 h-[80vh] bg-white border-t border-[#e1e5e9] shadow-xl z-50 transition-all duration-300 flex rounded-t-lg",
+          "fixed inset-x-0 bottom-0 h-[85vh] bg-white border-t border-[#e1e5e9] shadow-xl z-50 transition-all duration-300 flex rounded-t-lg",
           isOpen ? "transform translate-y-0" : "transform translate-y-full",
         )}
-        style={{
-          transform: isOpen ? "translateY(0) scale(1)" : "translateY(100%) scale(1)",
-        }}
       >
         <div className="w-80 bg-[#f7f7f7] border-r border-[#e1e5e9] flex flex-col rounded-tl-lg">
           <div className="flex items-center justify-between p-4 border-b border-[#e1e5e9] bg-white rounded-tl-lg">
