@@ -17,26 +17,24 @@ export function SuperAdminHeader() {
   const { user, logout } = useAuth()
 
   return (
-    <header className="bg-[#303030] border-b border-[#404040] px-6 py-0 h-14 flex items-center">
+    <header className="bg-[#1a1a1a] border-b border-[#404040] px-6 py-0 h-14 flex items-center fixed top-0 left-0 right-0 z-50">
       <div className="flex items-center justify-between w-full">
-        {/* Left side - Logo and Search */}
-        <div className="flex items-center gap-6">
+        {/* Left side - Logo */}
+        <div className="flex items-center gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-7 h-7 bg-gradient-to-r from-[#f97316] to-[#dc2626] rounded flex items-center justify-center">
-              <span className="text-white font-bold text-sm">O</span>
-            </div>
-            <span className="text-white font-medium text-sm">OranjPay</span>
-            <span className="text-[#9ca3af] text-xs bg-[#4b5563] px-2 py-1 rounded text-[10px] font-medium">
-              Super Admin
-            </span>
+            <img src="/images/OranjPay-White.png" alt="OranjPay" className="h-6 w-auto" />
+            <span className="bg-white text-black px-2 py-1 rounded text-xs font-medium">Super Admin</span>
           </div>
+        </div>
 
-          <div className="relative">
+        {/* Center - Search Bar */}
+        <div className="flex-1 flex justify-center px-8">
+          <div className="relative w-full max-w-md">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-[#9ca3af]" />
             <Input
               type="search"
               placeholder="Search"
-              className="pl-10 pr-20 w-96 h-8 bg-[#404040] border-[#525252] text-white text-sm placeholder-[#9ca3af] focus:bg-[#454545] focus:border-[#6b7280] rounded-md"
+              className="pl-10 pr-20 w-full h-8 bg-[#404040] border-[#525252] text-white text-sm placeholder-[#9ca3af] focus:bg-[#454545] focus:border-[#6b7280] rounded-md"
             />
             <div className="absolute right-3 top-1/2 transform -translate-y-1/2 flex items-center gap-1">
               <kbd className="px-1.5 py-0.5 text-[10px] text-[#9ca3af] bg-[#525252] rounded font-medium">CTRL</kbd>

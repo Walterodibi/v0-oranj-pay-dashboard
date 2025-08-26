@@ -4,7 +4,7 @@ import * as React from "react"
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
 
 import { useIsMobile } from "@/hooks/use-mobile"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -83,11 +83,6 @@ export function ChartAreaInteractive() {
   return (
     <Card className="@container/card">
       <CardHeader className="relative">
-        <CardTitle>Total Visitors</CardTitle>
-        <CardDescription>
-          <span className="@[540px]/card:block hidden">Showing sessions and sales data for the selected period</span>
-          <span className="@[540px]/card:hidden">Sessions & Sales</span>
-        </CardDescription>
         <div className="absolute right-4 top-4">
           <ToggleGroup
             type="single"
@@ -124,8 +119,8 @@ export function ChartAreaInteractive() {
           </Select>
         </div>
       </CardHeader>
-      <CardContent className="px-2 pt-4 sm:px-6 sm:pt-6">
-        <ChartContainer config={chartConfig} className="aspect-auto h-[200px] w-full">
+      <CardContent className="px-2 pt-0 sm:px-6">
+        <ChartContainer config={chartConfig} className="aspect-auto h-[180px] w-full">
           <AreaChart data={filteredData}>
             <defs>
               <linearGradient id="fillSessions" x1="0" y1="0" x2="0" y2="1">

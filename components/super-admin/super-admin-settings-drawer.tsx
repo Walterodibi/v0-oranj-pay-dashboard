@@ -169,12 +169,12 @@ export function SuperAdminSettingsDrawer({ isOpen, onClose }: SuperAdminSettings
 
       <div
         className={cn(
-          "fixed inset-x-0 bottom-0 h-[85vh] bg-white border-t border-[#e1e5e9] shadow-xl z-50 transition-all duration-300 flex rounded-t-lg",
+          "fixed inset-x-4 bottom-0 h-[85vh] max-w-6xl mx-auto bg-white border-t border-[#e1e5e9] shadow-xl z-50 transition-all duration-300 flex rounded-t-[20px]",
           isOpen ? "transform translate-y-0" : "transform translate-y-full",
         )}
       >
-        <div className="w-80 bg-[#f7f7f7] border-r border-[#e1e5e9] flex flex-col rounded-tl-lg">
-          <div className="flex items-center justify-between p-4 border-b border-[#e1e5e9] bg-white rounded-tl-lg">
+        <div className="w-80 bg-[#f7f7f7] border-r border-[#e1e5e9] flex flex-col rounded-tl-[20px] overflow-hidden">
+          <div className="flex items-center justify-between p-4 border-b border-[#e1e5e9] bg-white rounded-tl-[20px] flex-shrink-0">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 bg-[#06b6d4] rounded-full flex items-center justify-center text-white text-sm font-semibold">
                 {user?.name?.charAt(0) || "OP"}
@@ -186,7 +186,7 @@ export function SuperAdminSettingsDrawer({ isOpen, onClose }: SuperAdminSettings
             </div>
           </div>
 
-          <div className="p-4 border-b border-[#e1e5e9]">
+          <div className="p-4 border-b border-[#e1e5e9] bg-[#f7f7f7] flex-shrink-0">
             <div className="relative">
               <input
                 type="text"
@@ -198,7 +198,7 @@ export function SuperAdminSettingsDrawer({ isOpen, onClose }: SuperAdminSettings
             </div>
           </div>
 
-          <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
+          <nav className="flex-1 p-4 space-y-1 overflow-y-auto bg-[#f7f7f7]">
             {filteredItems.map((item) => {
               const Icon = item.icon
               return (
