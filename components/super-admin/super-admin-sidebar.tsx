@@ -56,9 +56,9 @@ export function SuperAdminSidebar({ onSettingsClick }: SuperAdminSidebarProps) {
   const pathname = usePathname()
 
   return (
-    <div className="w-64 bg-[#f7f7f7] border-r border-[#e1e5e9] flex flex-col fixed left-0 top-14 h-[calc(100vh-56px)] overflow-y-auto z-10">
+    <div className="w-64 bg-[#f7f7f7] border-r border-[#e1e5e9] flex flex-col fixed left-0 top-14 h-[calc(100vh-56px)] z-10">
       {/* Navigation */}
-      <nav className="flex-1 px-3 py-4 space-y-1">
+      <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
         {navigation.map((item) => {
           const isActive = pathname === item.href
           return (
@@ -143,7 +143,7 @@ export function SuperAdminSidebar({ onSettingsClick }: SuperAdminSidebarProps) {
       </nav>
 
       {/* Settings at bottom */}
-      <div className="border-t border-[#e1e5e9] p-3 flex-shrink-0 sticky bottom-0 bg-[#f7f7f7]">
+      <div className="border-t border-[#e1e5e9] p-3 flex-shrink-0 bg-[#f7f7f7]">
         <button
           onClick={onSettingsClick}
           className={cn(

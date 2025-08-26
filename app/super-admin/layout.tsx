@@ -21,8 +21,9 @@ export default function SuperAdminLayout({
         <SuperAdminHeader />
         <div className="flex">
           <SuperAdminSidebar onSettingsClick={() => setIsSettingsOpen(true)} />
-          <main className="flex-1 ml-64 min-h-[calc(100vh-56px)] overflow-y-auto bg-white">{children}</main>
+          <main className="flex-1 ml-64 pt-0 min-h-[calc(100vh-56px)] overflow-y-auto bg-white">{children}</main>
         </div>
+        {isSettingsOpen && <div className="fixed inset-0 bg-black/20 backdrop-blur-sm z-40" />}
         <SuperAdminSettingsDrawer isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
       </div>
     </ProtectedRoute>
