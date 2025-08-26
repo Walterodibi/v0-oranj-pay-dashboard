@@ -1,22 +1,6 @@
 "use client"
 
-import {
-  X,
-  Settings,
-  CreditCard,
-  Users,
-  ShoppingCart,
-  Truck,
-  Calculator,
-  MapPin,
-  Puzzle,
-  Globe,
-  Bell,
-  Database,
-  Languages,
-  Shield,
-  FileText,
-} from "lucide-react"
+import { X, Settings, CreditCard, Users, Calculator, Bell, Palette, Percent, Flag, Wrench } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useState } from "react"
 import { useAuth } from "@/contexts/auth-context"
@@ -113,6 +97,100 @@ const UsersSettings = () => (
   </div>
 )
 
+const BrandingSettings = () => (
+  <div className="p-6 space-y-6">
+    <div>
+      <h2 className="text-lg font-semibold text-[#1f2937] mb-4">Branding</h2>
+      <div className="bg-white rounded-lg border border-[#e1e5e9] p-4 space-y-4">
+        <div>
+          <label className="block text-sm font-medium text-[#1f2937] mb-2">Logo & Favicon</label>
+          <div className="border-2 border-dashed border-[#d1d5db] rounded-lg p-4 text-center">
+            <p className="text-sm text-[#6b7280]">Upload your company logo</p>
+          </div>
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-[#1f2937] mb-2">Theme Colors</label>
+          <div className="grid grid-cols-3 gap-4">
+            <div>
+              <label className="block text-xs text-[#6b7280] mb-1">Primary</label>
+              <input type="color" value="#06b6d4" className="w-full h-10 rounded border border-[#d1d5db]" />
+            </div>
+            <div>
+              <label className="block text-xs text-[#6b7280] mb-1">Secondary</label>
+              <input type="color" value="#10b981" className="w-full h-10 rounded border border-[#d1d5db]" />
+            </div>
+            <div>
+              <label className="block text-xs text-[#6b7280] mb-1">Accent</label>
+              <input type="color" value="#f59e0b" className="w-full h-10 rounded border border-[#d1d5db]" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+)
+
+const PaymentsSettings = () => (
+  <div className="p-6 space-y-6">
+    <div>
+      <h2 className="text-lg font-semibold text-[#1f2937] mb-4">Payment Configuration</h2>
+      <div className="bg-white rounded-lg border border-[#e1e5e9] p-4 space-y-4">
+        <div>
+          <label className="block text-sm font-medium text-[#1f2937] mb-2">Flutterwave API Keys</label>
+          <input
+            type="password"
+            placeholder="Enter your Flutterwave secret key"
+            className="w-full px-3 py-2 border border-[#d1d5db] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#06b6d4]"
+          />
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-[#1f2937] mb-2">Payment Rails</label>
+          <div className="space-y-2">
+            {["QR Code", "Virtual Account", "Card Payment", "Cash"].map((rail) => (
+              <label key={rail} className="flex items-center gap-2">
+                <input type="checkbox" defaultChecked className="rounded" />
+                <span className="text-sm text-[#1f2937]">{rail}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-[#1f2937] mb-2">Settlement Cycle</label>
+          <select className="w-full px-3 py-2 border border-[#d1d5db] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#06b6d4]">
+            <option>T+1 (Next day)</option>
+            <option>T+3 (3 days)</option>
+            <option>T+7 (Weekly)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+)
+
+const FeatureFlagsSettings = () => (
+  <div className="p-6 space-y-6">
+    <div>
+      <h2 className="text-lg font-semibold text-[#1f2937] mb-4">Feature Flags</h2>
+      <div className="bg-white rounded-lg border border-[#e1e5e9] p-4 space-y-4">
+        <div>
+          <label className="block text-sm font-medium text-[#1f2937] mb-3">Module Controls</label>
+          <div className="space-y-3">
+            {["Inventory Management", "Loyalty Programs", "Delivery Tracking", "Refund Processing"].map((feature) => (
+              <div key={feature} className="flex items-center justify-between">
+                <span className="text-sm text-[#1f2937]">{feature}</span>
+                <label className="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" defaultChecked className="sr-only peer" />
+                  <div className="w-11 h-6 bg-[#d1d5db] peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-[#06b6d4]/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#06b6d4]"></div>
+                </label>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+)
+
 export function SuperAdminSettingsDrawer({ isOpen, onClose }: SuperAdminSettingsDrawerProps) {
   const [activeSection, setActiveSection] = useState("General")
   const [searchQuery, setSearchQuery] = useState("")
@@ -120,23 +198,14 @@ export function SuperAdminSettingsDrawer({ isOpen, onClose }: SuperAdminSettings
 
   const settingsItems = [
     { name: "General", icon: Settings },
-    { name: "Plan", icon: CreditCard },
-    { name: "Billing", icon: CreditCard },
-    { name: "Users", icon: Users },
+    { name: "Branding", icon: Palette },
     { name: "Payments", icon: CreditCard },
-    { name: "Checkout", icon: ShoppingCart },
-    { name: "Customer accounts", icon: Users },
-    { name: "Shipping and delivery", icon: Truck },
-    { name: "Taxes and duties", icon: Calculator },
-    { name: "Locations", icon: MapPin },
-    { name: "Apps and sales channels", icon: Puzzle },
-    { name: "Domains", icon: Globe },
-    { name: "Customer events", icon: Bell },
+    { name: "Discounts & Pricing", icon: Percent },
+    { name: "Taxes & Compliance", icon: Calculator },
     { name: "Notifications", icon: Bell },
-    { name: "Metafields and metaobjects", icon: Database },
-    { name: "Languages", icon: Languages },
-    { name: "Customer privacy", icon: Shield },
-    { name: "Policies", icon: FileText },
+    { name: "Users & Permissions", icon: Users },
+    { name: "Feature Flags", icon: Flag },
+    { name: "Updates & Maintenance", icon: Wrench },
   ]
 
   const filteredItems = settingsItems.filter((item) => item.name.toLowerCase().includes(searchQuery.toLowerCase()))
@@ -145,6 +214,12 @@ export function SuperAdminSettingsDrawer({ isOpen, onClose }: SuperAdminSettings
     switch (activeSection) {
       case "General":
         return <GeneralSettings />
+      case "Branding":
+        return <BrandingSettings />
+      case "Payments":
+        return <PaymentsSettings />
+      case "Feature Flags":
+        return <FeatureFlagsSettings />
       case "Plan":
         return <PlanSettings />
       case "Users":
