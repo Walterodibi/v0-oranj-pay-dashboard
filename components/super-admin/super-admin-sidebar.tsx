@@ -207,36 +207,43 @@ export function SuperAdminSidebar({ onSettingsClick }: SuperAdminSidebarProps) {
         </div>
 
         {hasSubItems && isExpanded && (
-          <div className="ml-6 mt-1 space-y-1">
-            {item.subItems.map((subItem: any) => {
+          <div className="ml-6 mt-1 space-y-1 relative">
+            {item.subItems.map((subItem: any, index: number) => {
               const isSubActive = pathname === subItem.href
-              const isHovered = hoveredSubItem === `${item.name}-${subItem.name}`
               return (
                 <div key={subItem.name} className="relative">
-                  <div className="absolute left-0 top-0 bottom-0 w-px bg-[#d1d5db] ml-[-12px]" />
-                  <div className="absolute left-[-15px] top-1/2 transform -translate-y-1/2 w-3 h-px bg-[#d1d5db]" />
-
                   <Link
                     href={subItem.href}
                     className={cn(
-                      "flex items-center gap-3 px-3 py-1.5 text-sm rounded-lg transition-colors relative",
+                      "flex items-center gap-3 px-4 py-2 text-sm rounded-lg transition-colors relative",
                       isSubActive
-                        ? "bg-white text-[#1f2937] font-medium shadow-sm"
+                        ? "bg-white text-[#1f2937] font-semibold shadow-sm"
                         : "text-[#6b7280] hover:bg-[#f0f0f0] hover:text-[#1f2937]",
                     )}
-                    onMouseEnter={() => setHoveredSubItem(`${item.name}-${subItem.name}`)}
-                    onMouseLeave={() => setHoveredSubItem(null)}
                   >
                     <span className="truncate">{subItem.name}</span>
-                    {(isSubActive || isHovered) && (
-                      <ChevronRight
-                        className={cn(
-                          "h-3 w-3 flex-shrink-0 ml-auto transition-colors",
-                          isSubActive ? "text-[#1f2937]" : "text-[#9ca3af]",
-                        )}
-                      />
-                    )}
                   </Link>
+
+                  {isSubActive && (
+                    <>
+                      <div
+                        className="absolute left-[-16px] top-1/2 w-4 h-[18px] transform -translate-y-1/2"
+                        style={{
+                          borderLeft: "1.5px solid #d8dadf",
+                          borderBottom: "1.5px solid #d8dadf",
+                          borderBottomLeftRadius: "12px",
+                        }}
+                      />
+                      {index === 0 && (
+                        <div
+                          className="absolute left-[-16px] top-[-12px] w-0 h-3 opacity-90"
+                          style={{
+                            borderLeft: "1.5px solid #d8dadf",
+                          }}
+                        />
+                      )}
+                    </>
+                  )}
                 </div>
               )
             })}

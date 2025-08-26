@@ -22,7 +22,7 @@ export function SuperAdminHeader() {
         {/* Left side - Logo */}
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-3">
-            <img src="/images/OranjPay-White.png" alt="OranjPay" className="h-6 w-auto" />
+            <img src="/OranjPay-White.png" alt="OranjPay" className="h-6 w-auto" />
             <span className="bg-white text-black px-2 py-1 rounded text-xs font-medium">Super Admin</span>
           </div>
         </div>
