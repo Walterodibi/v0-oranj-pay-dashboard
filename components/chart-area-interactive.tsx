@@ -59,12 +59,32 @@ const chartConfig = {
 export function ChartAreaInteractive() {
   const isMobile = useIsMobile()
   const [timeRange, setTimeRange] = React.useState("30d")
+  const chartRef = React.useRef<HTMLDivElement>(null)
 
   React.useEffect(() => {
     if (isMobile) {
       setTimeRange("7d")
     }
   }, [isMobile])
+
+  React.useEffect(() => {
+    console.log("[v0] Chart component mounted")
+    console.log("[v0] Chart data length:", chartData.length)
+    console.log("[v0] Chart config:", chartConfig)
+
+    if (chartRef.current) {
+      const rect = chartRef.current.getBoundingClientRect()
+      console.log("[v0] Chart container dimensions:", {
+        width: rect.width,
+        height: rect.height,
+        visible: rect.width > 0 && rect.height > 0,
+      })
+    }
+
+    // Check if Recharts is available
+    console.log("[v0] Recharts AreaChart available:", typeof AreaChart)
+    console.log("[v0] ChartContainer available:", typeof ChartContainer)
+  }, [])
 
   const filteredData = chartData.filter((item) => {
     const date = new Date(item.date)
@@ -80,9 +100,13 @@ export function ChartAreaInteractive() {
     return date >= startDate
   })
 
+  console.log("[v0] ChartAreaInteractive rendering, timeRange:", timeRange)
+  console.log("[v0] Filtered data length:", filteredData.length)
+  console.log("[v0] First data item:", filteredData[0])
+
   return (
-    <Card className="@container/card bg-white border border-gray-200 rounded-lg shadow-sm">
-      <CardHeader className="relative">
+    <Card className="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
+      <CardHeader className="relative pb-2">
         <div className="absolute right-4 top-4">
           <ToggleGroup
             type="single"
@@ -119,27 +143,42 @@ export function ChartAreaInteractive() {
           </Select>
         </div>
       </CardHeader>
-      <CardContent className="px-2 pt-0 sm:px-6">
-        <div className="w-full h-[200px] bg-white" style={{ minHeight: "200px" }}>
-          <ChartContainer config={chartConfig} className="aspect-auto h-full w-full">
-            <AreaChart data={filteredData}>
+      <CardContent className="px-2 pt-0 sm:px-6 pb-4">
+        <div
+          ref={chartRef}
+          className="w-full h-[200px] border border-red-200"
+          style={{ minHeight: "200px", backgroundColor: "#f9fafb" }}
+        >
+          <ChartContainer config={chartConfig} className="w-full h-full">
+            <AreaChart
+              data={filteredData}
+              width="100%"
+              height="100%"
+              margin={{
+                left: 12,
+                right: 12,
+                top: 12,
+                bottom: 12,
+              }}
+            >
               <defs>
                 <linearGradient id="fillSessions" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="hsl(var(--chart-1, 220 70% 50%))" stopOpacity={1.0} />
-                  <stop offset="95%" stopColor="hsl(var(--chart-1, 220 70% 50%))" stopOpacity={0.1} />
+                  <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.8} />
+                  <stop offset="95%" stopColor="#3b82f6" stopOpacity={0.1} />
                 </linearGradient>
                 <linearGradient id="fillSales" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="hsl(var(--chart-2, 160 60% 45%))" stopOpacity={0.8} />
-                  <stop offset="95%" stopColor="hsl(var(--chart-2, 160 60% 45%))" stopOpacity={0.1} />
+                  <stop offset="5%" stopColor="#06b6d4" stopOpacity={0.8} />
+                  <stop offset="95%" stopColor="#06b6d4" stopOpacity={0.1} />
                 </linearGradient>
               </defs>
-              <CartesianGrid vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
               <XAxis
                 dataKey="date"
                 tickLine={false}
                 axisLine={false}
                 tickMargin={8}
                 minTickGap={32}
+                tick={{ fontSize: 12, fill: "#6b7280" }}
                 tickFormatter={(value) => {
                   const date = new Date(value)
                   return date.toLocaleDateString("en-US", {
@@ -149,7 +188,7 @@ export function ChartAreaInteractive() {
                 }}
               />
               <ChartTooltip
-                cursor={false}
+                cursor={{ stroke: "#e5e7eb", strokeWidth: 1 }}
                 content={
                   <ChartTooltipContent
                     labelFormatter={(value) => {
@@ -168,20 +207,8 @@ export function ChartAreaInteractive() {
                   />
                 }
               />
-              <Area
-                dataKey="sales"
-                type="natural"
-                fill="url(#fillSales)"
-                stroke="hsl(var(--chart-2, 160 60% 45%))"
-                stackId="a"
-              />
-              <Area
-                dataKey="sessions"
-                type="natural"
-                fill="url(#fillSessions)"
-                stroke="hsl(var(--chart-1, 220 70% 50%))"
-                stackId="a"
-              />
+              <Area dataKey="sales" type="monotone" fill="url(#fillSales)" stroke="#06b6d4" strokeWidth={2} />
+              <Area dataKey="sessions" type="monotone" fill="url(#fillSessions)" stroke="#3b82f6" strokeWidth={2} />
             </AreaChart>
           </ChartContainer>
         </div>
