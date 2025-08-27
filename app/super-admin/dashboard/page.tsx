@@ -7,6 +7,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ArrowUpRight, TrendingUp, ShoppingBag, Calendar, Megaphone, Circle } from "lucide-react"
 
 export default function SuperAdminDashboard() {
+  console.log("[v0] SuperAdminDashboard rendering")
+
   return (
     <div className="bg-white min-h-full">
       <div className="px-3 sm:px-4 py-3 border-b border-gray-200">
@@ -102,11 +104,9 @@ export default function SuperAdminDashboard() {
           </Card>
         </div>
 
-        <Card className="bg-white border border-gray-200 rounded-lg shadow-sm">
-          <CardContent className="p-3 sm:p-4">
-            <ChartAreaInteractive />
-          </CardContent>
-        </Card>
+        <div className="w-full">
+          <ChartAreaInteractive />
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <Card className="bg-white border border-gray-200 rounded-lg shadow-sm">
