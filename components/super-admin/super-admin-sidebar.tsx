@@ -37,10 +37,6 @@ const navigationStructure = [
         name: "Merchants",
         href: "/super-admin/merchants",
         icon: Store,
-        subItems: [
-          { name: "All Merchants", href: "/super-admin/merchants" },
-          { name: "Merchant Detail", href: "/super-admin/merchants/detail" },
-        ],
       },
       {
         name: "Users & Roles",

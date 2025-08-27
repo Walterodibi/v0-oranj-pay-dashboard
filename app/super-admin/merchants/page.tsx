@@ -1,6 +1,9 @@
 "use client"
 
+import type React from "react"
+
 import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent } from "@/components/ui/card"
@@ -12,6 +15,7 @@ import { Search, Filter, Download, Plus, MoreHorizontal, Eye, UserCheck, Ban, Cr
 import Link from "next/link"
 
 export default function MerchantsPage() {
+  const router = useRouter()
   const [selectedMerchants, setSelectedMerchants] = useState<string[]>([])
   const [searchQuery, setSearchQuery] = useState("")
   const [statusFilter, setStatusFilter] = useState("all")
@@ -76,9 +80,22 @@ export default function MerchantsPage() {
     },
   ]
 
+  const filteredMerchants = merchants.filter((merchant) => {
+    const matchesSearch =
+      merchant.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      merchant.owner.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      merchant.owner.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      merchant.id.toLowerCase().includes(searchQuery.toLowerCase())
+
+    const matchesStatus = statusFilter === "all" || merchant.status === statusFilter
+    const matchesKyc = kycFilter === "all" || merchant.kyc === kycFilter
+
+    return matchesSearch && matchesStatus && matchesKyc
+  })
+
   const handleSelectAll = (checked: boolean) => {
     if (checked) {
-      setSelectedMerchants(merchants.map((m) => m.id))
+      setSelectedMerchants(filteredMerchants.map((m) => m.id))
     } else {
       setSelectedMerchants([])
     }
@@ -90,6 +107,59 @@ export default function MerchantsPage() {
     } else {
       setSelectedMerchants(selectedMerchants.filter((id) => id !== merchantId))
     }
+  }
+
+  const handleExport = () => {
+    const csvContent = [
+      [
+        "Merchant ID",
+        "Name",
+        "Owner",
+        "Email",
+        "Status",
+        "KYC",
+        "Stores",
+        "Orders",
+        "Gross Sales",
+        "Wallet Balance",
+        "Last Activity",
+      ],
+      ...filteredMerchants.map((merchant) => [
+        merchant.id,
+        merchant.name,
+        merchant.owner.name,
+        merchant.owner.email,
+        merchant.status,
+        merchant.kyc,
+        merchant.stores.toString(),
+        merchant.orders.toString(),
+        merchant.grossSales.toString(),
+        merchant.walletBalance.toString(),
+        merchant.lastActivity,
+      ]),
+    ]
+      .map((row) => row.join(","))
+      .join("\n")
+
+    const blob = new Blob([csvContent], { type: "text/csv" })
+    const url = window.URL.createObjectURL(blob)
+    const a = document.createElement("a")
+    a.href = url
+    a.download = `merchants-export-${new Date().toISOString().split("T")[0]}.csv`
+    a.click()
+    window.URL.revokeObjectURL(url)
+  }
+
+  const handleRowClick = (merchantId: string, e: React.MouseEvent) => {
+    // Don't navigate if clicking on checkbox or action buttons
+    if (
+      (e.target as HTMLElement).closest('input[type="checkbox"]') ||
+      (e.target as HTMLElement).closest("button") ||
+      (e.target as HTMLElement).closest("a")
+    ) {
+      return
+    }
+    router.push(`/super-admin/merchants/${merchantId}`)
   }
 
   const getStatusBadge = (status: string) => {
@@ -118,11 +188,44 @@ export default function MerchantsPage() {
   return (
     <div className="p-6 space-y-6">
       {/* Header */}
-      <div className="flex justify-between items-start">
-        <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Merchants</h1>
-          <p className="text-sm text-gray-600 mt-1">Manage and monitor all registered merchants</p>
-        </div>
+      <div>
+        <h1 className="text-2xl font-semibold text-gray-900">Merchants</h1>
+        <p className="text-sm text-gray-600 mt-1">Manage and monitor all registered merchants</p>
+      </div>
+
+      {/* Summary KPIs */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <Card>
+          <CardContent className="p-4">
+            <div className="text-sm font-medium text-gray-600">Active Merchants</div>
+            <div className="text-2xl font-bold text-gray-900">1,247</div>
+            <div className="text-xs text-green-600">+12% from last month</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-4">
+            <div className="text-sm font-medium text-gray-600">Gross Sales (30d)</div>
+            <div className="text-2xl font-bold text-gray-900">₦45.2M</div>
+            <div className="text-xs text-green-600">+8% from last month</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-4">
+            <div className="text-sm font-medium text-gray-600">Pending KYC</div>
+            <div className="text-2xl font-bold text-orange-600">23</div>
+            <div className="text-xs text-gray-500">Requires attention</div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-4">
+            <div className="text-sm font-medium text-gray-600">Pending Payouts</div>
+            <div className="text-2xl font-bold text-gray-900">₦2.1M</div>
+            <div className="text-xs text-gray-500">Across 156 merchants</div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="flex justify-between items-center">
         <div className="flex items-center gap-3">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
@@ -158,47 +261,19 @@ export default function MerchantsPage() {
             <Filter className="h-4 w-4 mr-2" />
             More Filters
           </Button>
-          <Button variant="outline" size="sm">
+        </div>
+        <div className="flex items-center gap-3">
+          <Button variant="outline" size="sm" onClick={handleExport}>
             <Download className="h-4 w-4 mr-2" />
             Export
           </Button>
-          <Button size="sm">
-            <Plus className="h-4 w-4 mr-2" />
-            Add Merchant
+          <Button size="sm" asChild>
+            <Link href="/super-admin/merchants/add">
+              <Plus className="h-4 w-4 mr-2" />
+              Add Merchant
+            </Link>
           </Button>
         </div>
-      </div>
-
-      {/* Summary KPIs */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card>
-          <CardContent className="p-4">
-            <div className="text-sm font-medium text-gray-600">Active Merchants</div>
-            <div className="text-2xl font-bold text-gray-900">1,247</div>
-            <div className="text-xs text-green-600">+12% from last month</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-4">
-            <div className="text-sm font-medium text-gray-600">Gross Sales (30d)</div>
-            <div className="text-2xl font-bold text-gray-900">₦45.2M</div>
-            <div className="text-xs text-green-600">+8% from last month</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-4">
-            <div className="text-sm font-medium text-gray-600">Pending KYC</div>
-            <div className="text-2xl font-bold text-orange-600">23</div>
-            <div className="text-xs text-gray-500">Requires attention</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-4">
-            <div className="text-sm font-medium text-gray-600">Pending Payouts</div>
-            <div className="text-2xl font-bold text-gray-900">₦2.1M</div>
-            <div className="text-xs text-gray-500">Across 156 merchants</div>
-          </CardContent>
-        </Card>
       </div>
 
       {/* Bulk Actions */}
@@ -222,7 +297,7 @@ export default function MerchantsPage() {
                   <CreditCard className="h-4 w-4 mr-2" />
                   Run Payout
                 </Button>
-                <Button variant="outline" size="sm">
+                <Button variant="outline" size="sm" onClick={handleExport}>
                   <Download className="h-4 w-4 mr-2" />
                   Export CSV
                 </Button>
@@ -241,7 +316,7 @@ export default function MerchantsPage() {
                 <tr>
                   <th className="px-4 py-3 text-left">
                     <Checkbox
-                      checked={selectedMerchants.length === merchants.length}
+                      checked={selectedMerchants.length === filteredMerchants.length && filteredMerchants.length > 0}
                       onCheckedChange={handleSelectAll}
                     />
                   </th>
@@ -258,8 +333,12 @@ export default function MerchantsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
-                {merchants.map((merchant) => (
-                  <tr key={merchant.id} className="hover:bg-gray-50">
+                {filteredMerchants.map((merchant) => (
+                  <tr
+                    key={merchant.id}
+                    className="hover:bg-gray-50 cursor-pointer"
+                    onClick={(e) => handleRowClick(merchant.id, e)}
+                  >
                     <td className="px-4 py-3">
                       <Checkbox
                         checked={selectedMerchants.includes(merchant.id)}
@@ -267,10 +346,7 @@ export default function MerchantsPage() {
                       />
                     </td>
                     <td className="px-4 py-3">
-                      <Link
-                        href={`/super-admin/merchants/${merchant.id}`}
-                        className="flex items-center gap-3 hover:text-blue-600"
-                      >
+                      <div className="flex items-center gap-3">
                         <img
                           src={merchant.logo || "/placeholder.svg"}
                           alt={merchant.name}
@@ -280,7 +356,7 @@ export default function MerchantsPage() {
                           <div className="font-medium text-gray-900">{merchant.name}</div>
                           <div className="text-xs text-gray-500">{merchant.id}</div>
                         </div>
-                      </Link>
+                      </div>
                     </td>
                     <td className="px-4 py-3">
                       <div>
