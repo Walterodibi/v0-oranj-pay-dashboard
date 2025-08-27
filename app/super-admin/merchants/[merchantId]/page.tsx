@@ -5,13 +5,38 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { ArrowLeft, UserCheck, Ban, CreditCard, MoreHorizontal, Copy, Building2, Wallet } from "lucide-react"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import {
+  ArrowLeft,
+  UserCheck,
+  Ban,
+  CreditCard,
+  MoreHorizontal,
+  Copy,
+  Building2,
+  Wallet,
+  Edit,
+  Save,
+  X,
+  CheckCircle,
+  AlertTriangle,
+  Clock,
+  Package,
+  Users,
+  Shield,
+  Activity,
+} from "lucide-react"
 import Link from "next/link"
+import { toast } from "sonner"
 
 export default function MerchantDetailPage({ params }: { params: { merchantId: string } }) {
   const [activeTab, setActiveTab] = useState("overview")
+  const [editingSection, setEditingSection] = useState<string | null>(null)
 
-  // Mock merchant data
   const merchant = {
     id: params.merchantId,
     name: "Bloom Fashion Store",
@@ -51,11 +76,122 @@ export default function MerchantDetailPage({ params }: { params: { merchantId: s
     },
   }
 
+  const orders = [
+    {
+      id: "ORD-001",
+      customer: "John Doe",
+      items: 3,
+      method: "QR Code",
+      total: 15000,
+      fees: 225,
+      net: 14775,
+      status: "completed",
+      time: "2024-01-20 14:30",
+    },
+    {
+      id: "ORD-002",
+      customer: "Jane Smith",
+      items: 1,
+      method: "Virtual Account",
+      total: 8500,
+      fees: 128,
+      net: 8372,
+      status: "pending",
+      time: "2024-01-20 13:15",
+    },
+    {
+      id: "ORD-003",
+      customer: "Mike Johnson",
+      items: 2,
+      method: "Card",
+      total: 22000,
+      fees: 330,
+      net: 21670,
+      status: "completed",
+      time: "2024-01-20 12:45",
+    },
+    {
+      id: "ORD-004",
+      customer: "Sarah Wilson",
+      items: 4,
+      method: "Cash",
+      total: 12000,
+      fees: 0,
+      net: 12000,
+      status: "refunded",
+      time: "2024-01-20 11:20",
+    },
+    {
+      id: "ORD-005",
+      customer: "David Brown",
+      items: 1,
+      method: "QR Code",
+      total: 5500,
+      fees: 83,
+      net: 5417,
+      status: "completed",
+      time: "2024-01-20 10:30",
+    },
+  ]
+
+  const payouts = [
+    { date: "2024-01-19", amount: 145000, destination: "First Bank ***6789", status: "completed", ref: "PAY-001" },
+    { date: "2024-01-18", amount: 98500, destination: "First Bank ***6789", status: "completed", ref: "PAY-002" },
+    { date: "2024-01-17", amount: 203000, destination: "First Bank ***6789", status: "completed", ref: "PAY-003" },
+    { date: "2024-01-16", amount: 67800, destination: "First Bank ***6789", status: "failed", ref: "PAY-004" },
+  ]
+
+  const users = [
+    {
+      name: "Sarah Johnson",
+      email: "sarah@bloomfashion.com",
+      role: "Admin",
+      lastLogin: "2 hours ago",
+      status: "active",
+    },
+    { name: "Mike Adebayo", email: "mike@bloomfashion.com", role: "Cashier", lastLogin: "1 day ago", status: "active" },
+    {
+      name: "Grace Okafor",
+      email: "grace@bloomfashion.com",
+      role: "Cashier",
+      lastLogin: "3 days ago",
+      status: "inactive",
+    },
+  ]
+
+  const auditLogs = [
+    { time: "2024-01-20 14:35", actor: "System", action: "Order Created", entity: "ORD-001", ip: "192.168.1.1" },
+    {
+      time: "2024-01-20 14:30",
+      actor: "sarah@bloomfashion.com",
+      action: "Payment Processed",
+      entity: "PAY-001",
+      ip: "41.203.45.12",
+    },
+    {
+      time: "2024-01-20 13:15",
+      actor: "mike@bloomfashion.com",
+      action: "Product Updated",
+      entity: "PROD-123",
+      ip: "41.203.45.13",
+    },
+    { time: "2024-01-20 12:45", actor: "System", action: "Payout Initiated", entity: "PAY-002", ip: "192.168.1.1" },
+  ]
+
+  const copyMerchantId = () => {
+    navigator.clipboard.writeText(merchant.id)
+    toast.success("Merchant ID copied to clipboard")
+  }
+
   const getStatusBadge = (status: string) => {
     const variants = {
       active: "bg-green-100 text-green-800",
       pending: "bg-yellow-100 text-yellow-800",
       suspended: "bg-red-100 text-red-800",
+      completed: "bg-green-100 text-green-800",
+      refunded: "bg-red-100 text-red-800",
+      failed: "bg-red-100 text-red-800",
+      inactive: "bg-gray-100 text-gray-800",
     }
     return (
       <Badge className={variants[status as keyof typeof variants]}>
@@ -64,28 +200,49 @@ export default function MerchantDetailPage({ params }: { params: { merchantId: s
     )
   }
 
+  const handleEdit = (section: string) => {
+    setEditingSection(section)
+  }
+
+  const handleSave = (section: string) => {
+    setEditingSection(null)
+    toast.success(`${section} updated successfully`)
+  }
+
+  const handleCancel = () => {
+    setEditingSection(null)
+  }
+
   return (
     <div className="p-6 space-y-6">
-      {/* Header */}
+      <div className="flex items-center gap-4 mb-4">
+        <Link href="/super-admin/merchants">
+          <Button variant="ghost" size="sm">
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to Merchants
+          </Button>
+        </Link>
+      </div>
+
+      {/* Shop Info Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <Link href="/super-admin/merchants">
-            <Button variant="ghost" size="sm">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Merchants
-            </Button>
-          </Link>
-          <div className="flex items-center gap-3">
-            <img src={merchant.logo || "/placeholder.svg"} alt={merchant.name} className="h-12 w-12 rounded-full" />
-            <div>
-              <h1 className="text-2xl font-semibold text-gray-900">{merchant.name}</h1>
-              <div className="flex items-center gap-2">
-                <span className="text-sm text-gray-500">{merchant.id}</span>
-                <Button variant="ghost" size="sm">
-                  <Copy className="h-4 w-4" />
-                </Button>
-                {getStatusBadge(merchant.status)}
-              </div>
+          <img
+            src={merchant.logo || "/placeholder.svg"}
+            alt={merchant.name}
+            className="h-16 w-16 rounded-full border-2 border-gray-200"
+          />
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900">{merchant.name}</h1>
+            <div className="flex items-center gap-3 mt-1">
+              <span className="text-sm text-gray-500 font-mono">{merchant.id}</span>
+              <Button variant="ghost" size="sm" onClick={copyMerchantId}>
+                <Copy className="h-4 w-4" />
+              </Button>
+              {getStatusBadge(merchant.status)}
+            </div>
+            <div className="text-sm text-gray-600 mt-1">
+              Owner: {merchant.owner.name} • {merchant.owner.email}
             </div>
           </div>
         </div>
@@ -179,85 +336,228 @@ export default function MerchantDetailPage({ params }: { params: { merchantId: s
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Business Info */}
             <Card>
-              <CardHeader>
+              <CardHeader className="flex flex-row items-center justify-between">
                 <CardTitle className="flex items-center gap-2">
                   <Building2 className="h-5 w-5" />
                   Business Information
                 </CardTitle>
+                {editingSection !== "business" && (
+                  <Button variant="ghost" size="sm" onClick={() => handleEdit("business")}>
+                    <Edit className="h-4 w-4" />
+                  </Button>
+                )}
               </CardHeader>
               <CardContent className="space-y-3">
-                <div>
-                  <div className="text-sm font-medium text-gray-600">Legal Name</div>
-                  <div className="text-sm text-gray-900">{merchant.businessInfo.legalName}</div>
-                </div>
-                <div>
-                  <div className="text-sm font-medium text-gray-600">RC Number</div>
-                  <div className="text-sm text-gray-900">{merchant.businessInfo.rcNumber}</div>
-                </div>
-                <div>
-                  <div className="text-sm font-medium text-gray-600">Address</div>
-                  <div className="text-sm text-gray-900">{merchant.businessInfo.address}</div>
-                </div>
-                <div>
-                  <div className="text-sm font-medium text-gray-600">Industry</div>
-                  <div className="text-sm text-gray-900">{merchant.businessInfo.industry}</div>
-                </div>
+                {editingSection === "business" ? (
+                  <div className="space-y-4">
+                    <div>
+                      <Label>Legal Name</Label>
+                      <Input defaultValue={merchant.businessInfo.legalName} />
+                    </div>
+                    <div>
+                      <Label>RC Number</Label>
+                      <Input defaultValue={merchant.businessInfo.rcNumber} />
+                    </div>
+                    <div>
+                      <Label>Address</Label>
+                      <Textarea defaultValue={merchant.businessInfo.address} />
+                    </div>
+                    <div>
+                      <Label>Industry</Label>
+                      <Select defaultValue={merchant.businessInfo.industry}>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Fashion & Retail">Fashion & Retail</SelectItem>
+                          <SelectItem value="Food & Beverage">Food & Beverage</SelectItem>
+                          <SelectItem value="Electronics">Electronics</SelectItem>
+                          <SelectItem value="Services">Services</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button size="sm" onClick={() => handleSave("Business Information")}>
+                        <Save className="h-4 w-4 mr-2" />
+                        Save
+                      </Button>
+                      <Button variant="outline" size="sm" onClick={handleCancel}>
+                        <X className="h-4 w-4 mr-2" />
+                        Cancel
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <div>
+                      <div className="text-sm font-medium text-gray-600">Legal Name</div>
+                      <div className="text-sm text-gray-900">{merchant.businessInfo.legalName}</div>
+                    </div>
+                    <div>
+                      <div className="text-sm font-medium text-gray-600">RC Number</div>
+                      <div className="text-sm text-gray-900">{merchant.businessInfo.rcNumber}</div>
+                    </div>
+                    <div>
+                      <div className="text-sm font-medium text-gray-600">Address</div>
+                      <div className="text-sm text-gray-900">{merchant.businessInfo.address}</div>
+                    </div>
+                    <div>
+                      <div className="text-sm font-medium text-gray-600">Industry</div>
+                      <div className="text-sm text-gray-900">{merchant.businessInfo.industry}</div>
+                    </div>
+                  </>
+                )}
               </CardContent>
             </Card>
 
             {/* KYC Status */}
             <Card>
-              <CardHeader>
+              <CardHeader className="flex flex-row items-center justify-between">
                 <CardTitle className="flex items-center gap-2">
                   <UserCheck className="h-5 w-5" />
                   KYC Status
                 </CardTitle>
+                {editingSection !== "kyc" && (
+                  <Button variant="ghost" size="sm" onClick={() => handleEdit("kyc")}>
+                    <Edit className="h-4 w-4" />
+                  </Button>
+                )}
               </CardHeader>
               <CardContent className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-gray-600">Status</span>
-                  <Badge className="bg-green-100 text-green-800">Verified</Badge>
-                </div>
-                <div>
-                  <div className="text-sm font-medium text-gray-600">Level</div>
-                  <div className="text-sm text-gray-900">{merchant.kyc.level}</div>
-                </div>
-                <div>
-                  <div className="text-sm font-medium text-gray-600">Verified Date</div>
-                  <div className="text-sm text-gray-900">{merchant.kyc.verifiedAt}</div>
-                </div>
-                <div>
-                  <div className="text-sm font-medium text-gray-600">Documents</div>
-                  <div className="text-sm text-gray-900">{merchant.kyc.documents.join(", ")}</div>
-                </div>
+                {editingSection === "kyc" ? (
+                  <div className="space-y-4">
+                    <div>
+                      <Label>Status</Label>
+                      <Select defaultValue={merchant.kyc.status}>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="verified">Verified</SelectItem>
+                          <SelectItem value="pending">Pending</SelectItem>
+                          <SelectItem value="rejected">Rejected</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label>Level</Label>
+                      <Select defaultValue={merchant.kyc.level}>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Tier 1">Tier 1</SelectItem>
+                          <SelectItem value="Tier 2">Tier 2</SelectItem>
+                          <SelectItem value="Tier 3">Tier 3</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button size="sm" onClick={() => handleSave("KYC Status")}>
+                        <Save className="h-4 w-4 mr-2" />
+                        Save
+                      </Button>
+                      <Button variant="outline" size="sm" onClick={handleCancel}>
+                        <X className="h-4 w-4 mr-2" />
+                        Cancel
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium text-gray-600">Status</span>
+                      <Badge className="bg-green-100 text-green-800">Verified</Badge>
+                    </div>
+                    <div>
+                      <div className="text-sm font-medium text-gray-600">Level</div>
+                      <div className="text-sm text-gray-900">{merchant.kyc.level}</div>
+                    </div>
+                    <div>
+                      <div className="text-sm font-medium text-gray-600">Verified Date</div>
+                      <div className="text-sm text-gray-900">{merchant.kyc.verifiedAt}</div>
+                    </div>
+                    <div>
+                      <div className="text-sm font-medium text-gray-600">Documents</div>
+                      <div className="text-sm text-gray-900">{merchant.kyc.documents.join(", ")}</div>
+                    </div>
+                  </>
+                )}
               </CardContent>
             </Card>
 
             {/* Settlement Profile */}
             <Card>
-              <CardHeader>
+              <CardHeader className="flex flex-row items-center justify-between">
                 <CardTitle className="flex items-center gap-2">
                   <Wallet className="h-5 w-5" />
                   Settlement Profile
                 </CardTitle>
+                {editingSection !== "settlement" && (
+                  <Button variant="ghost" size="sm" onClick={() => handleEdit("settlement")}>
+                    <Edit className="h-4 w-4" />
+                  </Button>
+                )}
               </CardHeader>
               <CardContent className="space-y-3">
-                <div>
-                  <div className="text-sm font-medium text-gray-600">Bank</div>
-                  <div className="text-sm text-gray-900">{merchant.settlement.bankName}</div>
-                </div>
-                <div>
-                  <div className="text-sm font-medium text-gray-600">Account Number</div>
-                  <div className="text-sm text-gray-900">{merchant.settlement.accountNumber}</div>
-                </div>
-                <div>
-                  <div className="text-sm font-medium text-gray-600">Payout Cycle</div>
-                  <div className="text-sm text-gray-900">{merchant.settlement.payoutCycle}</div>
-                </div>
-                <div>
-                  <div className="text-sm font-medium text-gray-600">MDR</div>
-                  <div className="text-sm text-gray-900">{merchant.settlement.mdr}</div>
-                </div>
+                {editingSection === "settlement" ? (
+                  <div className="space-y-4">
+                    <div>
+                      <Label>Bank Name</Label>
+                      <Input defaultValue={merchant.settlement.bankName} />
+                    </div>
+                    <div>
+                      <Label>Account Number</Label>
+                      <Input defaultValue={merchant.settlement.accountNumber} />
+                    </div>
+                    <div>
+                      <Label>Payout Cycle</Label>
+                      <Select defaultValue={merchant.settlement.payoutCycle}>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="T+1">T+1</SelectItem>
+                          <SelectItem value="T+3">T+3</SelectItem>
+                          <SelectItem value="Manual">Manual</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label>MDR (%)</Label>
+                      <Input defaultValue={merchant.settlement.mdr} />
+                    </div>
+                    <div className="flex gap-2">
+                      <Button size="sm" onClick={() => handleSave("Settlement Profile")}>
+                        <Save className="h-4 w-4 mr-2" />
+                        Save
+                      </Button>
+                      <Button variant="outline" size="sm" onClick={handleCancel}>
+                        <X className="h-4 w-4 mr-2" />
+                        Cancel
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <div>
+                      <div className="text-sm font-medium text-gray-600">Bank</div>
+                      <div className="text-sm text-gray-900">{merchant.settlement.bankName}</div>
+                    </div>
+                    <div>
+                      <div className="text-sm font-medium text-gray-600">Account Number</div>
+                      <div className="text-sm text-gray-900">{merchant.settlement.accountNumber}</div>
+                    </div>
+                    <div>
+                      <div className="text-sm font-medium text-gray-600">Payout Cycle</div>
+                      <div className="text-sm text-gray-900">{merchant.settlement.payoutCycle}</div>
+                    </div>
+                    <div>
+                      <div className="text-sm font-medium text-gray-600">MDR</div>
+                      <div className="text-sm text-gray-900">{merchant.settlement.mdr}</div>
+                    </div>
+                  </>
+                )}
               </CardContent>
             </Card>
 
@@ -287,24 +587,183 @@ export default function MerchantDetailPage({ params }: { params: { merchantId: s
           </div>
         </TabsContent>
 
-        <TabsContent value="orders">
+        <TabsContent value="orders" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Orders Management</CardTitle>
+              <CardTitle className="flex items-center gap-2">
+                <Package className="h-5 w-5" />
+                Orders Management
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-gray-600">Orders management interface will be implemented here.</p>
+              <div className="space-y-4">
+                <div className="flex gap-4">
+                  <Input placeholder="Search orders..." className="max-w-sm" />
+                  <Select>
+                    <SelectTrigger className="w-40">
+                      <SelectValue placeholder="Status" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Status</SelectItem>
+                      <SelectItem value="completed">Completed</SelectItem>
+                      <SelectItem value="pending">Pending</SelectItem>
+                      <SelectItem value="refunded">Refunded</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <Select>
+                    <SelectTrigger className="w-40">
+                      <SelectValue placeholder="Method" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Methods</SelectItem>
+                      <SelectItem value="qr">QR Code</SelectItem>
+                      <SelectItem value="va">Virtual Account</SelectItem>
+                      <SelectItem value="card">Card</SelectItem>
+                      <SelectItem value="cash">Cash</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Time</TableHead>
+                      <TableHead>Order #</TableHead>
+                      <TableHead>Customer</TableHead>
+                      <TableHead>Items</TableHead>
+                      <TableHead>Method</TableHead>
+                      <TableHead>Total</TableHead>
+                      <TableHead>Fees</TableHead>
+                      <TableHead>Net</TableHead>
+                      <TableHead>Status</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {orders.map((order) => (
+                      <TableRow key={order.id}>
+                        <TableCell className="text-sm">{order.time}</TableCell>
+                        <TableCell className="font-mono text-sm">{order.id}</TableCell>
+                        <TableCell>{order.customer}</TableCell>
+                        <TableCell>{order.items}</TableCell>
+                        <TableCell>{order.method}</TableCell>
+                        <TableCell>₦{order.total.toLocaleString()}</TableCell>
+                        <TableCell>₦{order.fees.toLocaleString()}</TableCell>
+                        <TableCell>₦{order.net.toLocaleString()}</TableCell>
+                        <TableCell>{getStatusBadge(order.status)}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
             </CardContent>
           </Card>
         </TabsContent>
 
-        <TabsContent value="wallet">
+        <TabsContent value="wallet" className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Current Balance</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">₦{merchant.kpis.walletBalance.toLocaleString()}</div>
+                <div className="text-sm text-gray-500">Available for payout</div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Pending Inflows</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">₦{merchant.kpis.pendingPayouts.toLocaleString()}</div>
+                <div className="text-sm text-gray-500">Processing</div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">This Month</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">₦{merchant.kpis.grossSales.toLocaleString()}</div>
+                <div className="text-sm text-green-600">+15% vs last month</div>
+              </CardContent>
+            </Card>
+          </div>
+
           <Card>
             <CardHeader>
-              <CardTitle>Wallet & Payouts</CardTitle>
+              <CardTitle className="flex items-center gap-2">
+                <CreditCard className="h-5 w-5" />
+                Payout History
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-gray-600">Wallet and payouts management interface will be implemented here.</p>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Amount</TableHead>
+                    <TableHead>Destination</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Reference</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {payouts.map((payout) => (
+                    <TableRow key={payout.ref}>
+                      <TableCell>{payout.date}</TableCell>
+                      <TableCell>₦{payout.amount.toLocaleString()}</TableCell>
+                      <TableCell>{payout.destination}</TableCell>
+                      <TableCell>{getStatusBadge(payout.status)}</TableCell>
+                      <TableCell className="font-mono text-sm">{payout.ref}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="users" className="space-y-4">
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between">
+              <CardTitle className="flex items-center gap-2">
+                <Users className="h-5 w-5" />
+                Users & Roles
+              </CardTitle>
+              <Button size="sm">
+                <Users className="h-4 w-4 mr-2" />
+                Invite User
+              </Button>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Name</TableHead>
+                    <TableHead>Email</TableHead>
+                    <TableHead>Role</TableHead>
+                    <TableHead>Last Login</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Actions</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {users.map((user, index) => (
+                    <TableRow key={index}>
+                      <TableCell className="font-medium">{user.name}</TableCell>
+                      <TableCell>{user.email}</TableCell>
+                      <TableCell>{user.role}</TableCell>
+                      <TableCell>{user.lastLogin}</TableCell>
+                      <TableCell>{getStatusBadge(user.status)}</TableCell>
+                      <TableCell>
+                        <Button variant="ghost" size="sm">
+                          <MoreHorizontal className="h-4 w-4" />
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
             </CardContent>
           </Card>
         </TabsContent>
@@ -312,21 +771,33 @@ export default function MerchantDetailPage({ params }: { params: { merchantId: s
         <TabsContent value="settings">
           <Card>
             <CardHeader>
-              <CardTitle>Settings</CardTitle>
+              <CardTitle>Merchant Settings</CardTitle>
             </CardHeader>
-            <CardContent>
-              <p className="text-gray-600">Merchant settings interface will be implemented here.</p>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="users">
-          <Card>
-            <CardHeader>
-              <CardTitle>Users & Roles</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-gray-600">Users and roles management interface will be implemented here.</p>
+            <CardContent className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h3 className="font-medium">Branding</h3>
+                  <div>
+                    <Label>Logo</Label>
+                    <Input type="file" />
+                  </div>
+                  <div>
+                    <Label>Receipt Header</Label>
+                    <Input defaultValue="Bloom Fashion Store" />
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <h3 className="font-medium">Delivery Settings</h3>
+                  <div>
+                    <Label>Default Delivery Fee</Label>
+                    <Input defaultValue="1500" />
+                  </div>
+                  <div>
+                    <Label>Free Delivery Threshold</Label>
+                    <Input defaultValue="10000" />
+                  </div>
+                </div>
+              </div>
             </CardContent>
           </Card>
         </TabsContent>
@@ -336,8 +807,24 @@ export default function MerchantDetailPage({ params }: { params: { merchantId: s
             <CardHeader>
               <CardTitle>Integrations</CardTitle>
             </CardHeader>
-            <CardContent>
-              <p className="text-gray-600">Integrations management interface will be implemented here.</p>
+            <CardContent className="space-y-4">
+              <div className="flex items-center justify-between p-4 border rounded-lg">
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                    <CreditCard className="h-5 w-5 text-orange-600" />
+                  </div>
+                  <div>
+                    <div className="font-medium">Flutterwave</div>
+                    <div className="text-sm text-gray-500">Payment processing</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge className="bg-green-100 text-green-800">Connected</Badge>
+                  <Button variant="outline" size="sm">
+                    Configure
+                  </Button>
+                </div>
+              </div>
             </CardContent>
           </Card>
         </TabsContent>
@@ -345,10 +832,41 @@ export default function MerchantDetailPage({ params }: { params: { merchantId: s
         <TabsContent value="risk">
           <Card>
             <CardHeader>
-              <CardTitle>Risk & Compliance</CardTitle>
+              <CardTitle className="flex items-center gap-2">
+                <Shield className="h-5 w-5" />
+                Risk & Compliance
+              </CardTitle>
             </CardHeader>
-            <CardContent>
-              <p className="text-gray-600">Risk and compliance interface will be implemented here.</p>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <Card>
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-5 w-5 text-green-600" />
+                      <span className="font-medium">Velocity Check</span>
+                    </div>
+                    <div className="text-sm text-gray-500 mt-1">No violations</div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-2">
+                      <AlertTriangle className="h-5 w-5 text-yellow-600" />
+                      <span className="font-medium">Chargebacks</span>
+                    </div>
+                    <div className="text-sm text-gray-500 mt-1">2 this month</div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-2">
+                      <Clock className="h-5 w-5 text-blue-600" />
+                      <span className="font-medium">Holds</span>
+                    </div>
+                    <div className="text-sm text-gray-500 mt-1">None active</div>
+                  </CardContent>
+                </Card>
+              </div>
             </CardContent>
           </Card>
         </TabsContent>
@@ -356,21 +874,73 @@ export default function MerchantDetailPage({ params }: { params: { merchantId: s
         <TabsContent value="inventory">
           <Card>
             <CardHeader>
-              <CardTitle>Inventory & Catalog</CardTitle>
+              <CardTitle className="flex items-center gap-2">
+                <Package className="h-5 w-5" />
+                Inventory & Catalog
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-gray-600">Inventory and catalog interface will be implemented here.</p>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <Card>
+                  <CardContent className="p-4 text-center">
+                    <div className="text-2xl font-bold">245</div>
+                    <div className="text-sm text-gray-500">Total Products</div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="p-4 text-center">
+                    <div className="text-2xl font-bold">12</div>
+                    <div className="text-sm text-red-500">Low Stock</div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="p-4 text-center">
+                    <div className="text-2xl font-bold">3</div>
+                    <div className="text-sm text-gray-500">Categories</div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="p-4 text-center">
+                    <div className="text-2xl font-bold">₦15K</div>
+                    <div className="text-sm text-gray-500">Avg. Price</div>
+                  </CardContent>
+                </Card>
+              </div>
             </CardContent>
           </Card>
         </TabsContent>
 
-        <TabsContent value="logs">
+        <TabsContent value="logs" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Logs & Audit</CardTitle>
+              <CardTitle className="flex items-center gap-2">
+                <Activity className="h-5 w-5" />
+                Audit Trail
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-gray-600">Logs and audit trail interface will be implemented here.</p>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Time</TableHead>
+                    <TableHead>Actor</TableHead>
+                    <TableHead>Action</TableHead>
+                    <TableHead>Entity</TableHead>
+                    <TableHead>IP Address</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {auditLogs.map((log, index) => (
+                    <TableRow key={index}>
+                      <TableCell className="text-sm">{log.time}</TableCell>
+                      <TableCell>{log.actor}</TableCell>
+                      <TableCell>{log.action}</TableCell>
+                      <TableCell className="font-mono text-sm">{log.entity}</TableCell>
+                      <TableCell className="font-mono text-sm">{log.ip}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
             </CardContent>
           </Card>
         </TabsContent>
