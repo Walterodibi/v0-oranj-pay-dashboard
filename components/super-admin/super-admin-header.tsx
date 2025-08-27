@@ -38,7 +38,7 @@ export function SuperAdminHeader({ onOpenSettings }: SuperAdminHeaderProps) {
           {/* Left side - Logo */}
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-3">
-              <img src="https://zyntraqtech.com/wp-content/uploads/2025/04/OranjPay-White-1.png" alt="OranjPay" className="h-6 w-auto" />
+              <img src="/images/OranjPay-White.png" alt="OranjPay" className="h-6 w-auto" />
               <span className="bg-white text-black px-2 py-1 rounded text-xs font-medium">Super Admin</span>
             </div>
           </div>
@@ -50,7 +50,7 @@ export function SuperAdminHeader({ onOpenSettings }: SuperAdminHeaderProps) {
               <Input
                 type="search"
                 placeholder="Search"
-                className="pl-10 pr-20 w-full h-8 bg-[#404040] border-[#525252] text-white text-sm placeholder-[#9ca3af] focus:bg-[#454545] focus:border-[#6b7280] cursor-pointer rounded-lg"
+                className="pl-10 pr-20 w-full h-8 bg-[#404040] border-[#525252] text-white text-sm placeholder-[#9ca3af] focus:bg-[#454545] focus:border-[#6b7280] rounded-md cursor-pointer"
                 onClick={() => setShowCommandPalette(true)}
                 onKeyDown={handleKeyDown}
                 readOnly

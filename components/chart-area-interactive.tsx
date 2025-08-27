@@ -60,9 +60,6 @@ export function ChartAreaInteractive() {
   const isMobile = useIsMobile()
   const [timeRange, setTimeRange] = React.useState("30d")
 
-  console.log("[v0] ChartAreaInteractive rendering, timeRange:", timeRange)
-  console.log("[v0] Chart data length:", chartData.length)
-
   React.useEffect(() => {
     if (isMobile) {
       setTimeRange("7d")
@@ -82,8 +79,6 @@ export function ChartAreaInteractive() {
     startDate.setDate(startDate.getDate() - daysToSubtract)
     return date >= startDate
   })
-
-  console.log("[v0] Filtered data length:", filteredData.length)
 
   return (
     <Card className="@container/card bg-white border border-gray-200 rounded-lg shadow-sm">
@@ -125,17 +120,17 @@ export function ChartAreaInteractive() {
         </div>
       </CardHeader>
       <CardContent className="px-2 pt-0 sm:px-6">
-        <div className="w-full h-[200px] bg-white">
+        <div className="w-full h-[200px] bg-white" style={{ minHeight: "200px" }}>
           <ChartContainer config={chartConfig} className="aspect-auto h-full w-full">
-            <AreaChart data={filteredData}>
+            <AreaChart data={filteredData} width={800} height={200}>
               <defs>
                 <linearGradient id="fillSessions" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="var(--color-sessions)" stopOpacity={1.0} />
-                  <stop offset="95%" stopColor="var(--color-sessions)" stopOpacity={0.1} />
+                  <stop offset="5%" stopColor="hsl(var(--chart-1, 220 70% 50%))" stopOpacity={1.0} />
+                  <stop offset="95%" stopColor="hsl(var(--chart-1, 220 70% 50%))" stopOpacity={0.1} />
                 </linearGradient>
                 <linearGradient id="fillSales" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="var(--color-sales)" stopOpacity={0.8} />
-                  <stop offset="95%" stopColor="var(--color-sales)" stopOpacity={0.1} />
+                  <stop offset="5%" stopColor="hsl(var(--chart-2, 160 60% 45%))" stopOpacity={0.8} />
+                  <stop offset="95%" stopColor="hsl(var(--chart-2, 160 60% 45%))" stopOpacity={0.1} />
                 </linearGradient>
               </defs>
               <CartesianGrid vertical={false} />
@@ -173,12 +168,18 @@ export function ChartAreaInteractive() {
                   />
                 }
               />
-              <Area dataKey="sales" type="natural" fill="url(#fillSales)" stroke="var(--color-sales)" stackId="a" />
+              <Area
+                dataKey="sales"
+                type="natural"
+                fill="url(#fillSales)"
+                stroke="hsl(var(--chart-2, 160 60% 45%))"
+                stackId="a"
+              />
               <Area
                 dataKey="sessions"
                 type="natural"
                 fill="url(#fillSessions)"
-                stroke="var(--color-sessions)"
+                stroke="hsl(var(--chart-1, 220 70% 50%))"
                 stackId="a"
               />
             </AreaChart>
