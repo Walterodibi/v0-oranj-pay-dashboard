@@ -4,473 +4,232 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Badge } from "@/components/ui/badge"
-import { Progress } from "@/components/ui/progress"
 import {
   ArrowUpRight,
   ArrowDownRight,
-  Users,
-  CreditCard,
+  DollarSign,
+  CheckCircle,
   RefreshCw,
   Wallet,
   Store,
   AlertTriangle,
-  CheckCircle,
-  DollarSign,
-  Package,
-  Zap,
-  Wifi,
+  TrendingUp,
 } from "lucide-react"
 import { ChartAreaInteractive } from "@/components/chart-area-interactive"
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts"
 
 const kpiData = [
-  { title: "Gross Sales", value: "₦45,234,567", change: "+12.5%", trend: "up", icon: DollarSign },
-  { title: "Successful Payments", value: "2,847", change: "+8.3%", trend: "up", icon: CheckCircle },
-  { title: "Refunds", value: "₦234,567", change: "-2.1%", trend: "down", icon: RefreshCw },
-  { title: "Payouts Sent", value: "₦42,567,890", change: "+15.2%", trend: "up", icon: Wallet },
-  { title: "Wallet Balance", value: "₦8,456,789", change: "Current", trend: "neutral", icon: CreditCard },
+  { title: "Total Revenue", value: "₦45.2M", change: "+12.5%", trend: "up", icon: DollarSign },
   { title: "Active Merchants", value: "156", change: "+5", trend: "up", icon: Store },
+  { title: "Wallet Balance", value: "₦8.5M", change: "Available", trend: "neutral", icon: Wallet },
+  { title: "Success Rate", value: "98.7%", change: "+0.3%", trend: "up", icon: CheckCircle },
 ]
 
-const paymentMixData = [
-  { name: "QR Code", value: 45, color: "#3b82f6" },
-  { name: "Virtual Account", value: 30, color: "#10b981" },
-  { name: "Card", value: 20, color: "#f59e0b" },
-  { name: "Cash", value: 5, color: "#ef4444" },
-]
-
-const topMerchants = [
-  { name: "TechHub Store", orders: 234, sales: "₦2,345,678", refunds: "₦23,456", payouts: "₦2,200,000" },
-  { name: "Fashion Central", orders: 189, sales: "₦1,876,543", refunds: "₦18,765", payouts: "₦1,750,000" },
-  { name: "Food Palace", orders: 156, sales: "₦1,234,567", refunds: "₦12,345", payouts: "₦1,150,000" },
-  { name: "Electronics Hub", orders: 134, sales: "₦987,654", refunds: "₦9,876", payouts: "₦920,000" },
-  { name: "Beauty Corner", orders: 98, sales: "₦765,432", refunds: "₦7,654", payouts: "₦710,000" },
-]
-
-const recentOrders = [
+const recentActivity = [
   {
     time: "2 min ago",
-    orderId: "#ORD-2024-001",
-    merchant: "TechHub Store",
-    customer: "John Doe",
-    method: "QR",
-    total: "₦45,000",
-    status: "completed",
+    action: "New merchant approved",
+    details: "TechHub Store completed KYC",
+    type: "merchant",
   },
   {
-    time: "5 min ago",
-    orderId: "#ORD-2024-002",
-    merchant: "Fashion Central",
-    customer: "Jane Smith",
-    method: "Card",
-    total: "₦23,500",
-    status: "pending",
+    time: "15 min ago",
+    action: "Large transaction",
+    details: "₦450,000 payment processed",
+    type: "payment",
   },
   {
-    time: "8 min ago",
-    orderId: "#ORD-2024-003",
-    merchant: "Food Palace",
-    customer: "Mike Johnson",
-    method: "Virtual Account",
-    total: "₦12,800",
-    status: "completed",
-  },
-  {
-    time: "12 min ago",
-    orderId: "#ORD-2024-004",
-    merchant: "Electronics Hub",
-    customer: "Sarah Wilson",
-    method: "QR",
-    total: "₦67,200",
-    status: "processing",
+    time: "1 hour ago",
+    action: "Settlement completed",
+    details: "₦2.2M sent to 12 merchants",
+    type: "settlement",
   },
 ]
 
-const riskAlerts = [
-  { type: "velocity", message: "High transaction velocity detected for TechHub Store", severity: "medium" },
-  { type: "chargeback", message: "Chargeback deadline approaching for Order #ORD-2024-001", severity: "high" },
-  { type: "webhook", message: "3 webhook failures in the last hour", severity: "low" },
-]
-
-const upcomingSettlements = [
-  { merchant: "TechHub Store", amount: "₦2,200,000", date: "Today", status: "pending" },
-  { merchant: "Fashion Central", amount: "₦1,750,000", date: "Tomorrow", status: "scheduled" },
-  { merchant: "Food Palace", amount: "₦1,150,000", date: "Dec 25", status: "scheduled" },
-]
-
-const activeDiscounts = [
-  { code: "NEWYEAR25", scope: "Global", type: "25% off", ends: "Jan 31", redemptions: 65 },
-  { code: "TECH50", scope: "TechHub Store", type: "₦50 off", ends: "Dec 31", redemptions: 23 },
-  { code: "FASHION20", scope: "Fashion Central", type: "20% off", ends: "Jan 15", redemptions: 89 },
+const criticalAlerts = [
+  { message: "3 webhook failures detected", severity: "medium", count: 3 },
+  { message: "High velocity on TechHub Store", severity: "low", count: 1 },
 ]
 
 export default function SuperAdminDashboard() {
   return (
-    <div className="bg-white min-h-full">
-      <div className="px-4 py-4 border-b border-gray-200">
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-            <p className="text-sm text-gray-600">Monitor your platform performance and manage operations</p>
-          </div>
+    <div className="bg-gray-50 min-h-full">
+      <div className="bg-white border-b border-gray-200">
+        <div className="px-8 py-8">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">Dashboard</h1>
+              <p className="text-gray-600">Welcome back! Here's what's happening with your platform.</p>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <Select defaultValue="7d">
-              <SelectTrigger className="w-[140px] h-9">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="today">Today</SelectItem>
-                <SelectItem value="7d">Last 7 days</SelectItem>
-                <SelectItem value="30d">Last 30 days</SelectItem>
-                <SelectItem value="90d">Last 90 days</SelectItem>
-                <SelectItem value="custom">Custom</SelectItem>
-              </SelectContent>
-            </Select>
+            <div className="flex items-center gap-4">
+              <Select defaultValue="7d">
+                <SelectTrigger className="w-[140px]">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="today">Today</SelectItem>
+                  <SelectItem value="7d">Last 7 days</SelectItem>
+                  <SelectItem value="30d">Last 30 days</SelectItem>
+                </SelectContent>
+              </Select>
 
-            <Select defaultValue="all">
-              <SelectTrigger className="w-[160px] h-9">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All merchants</SelectItem>
-                <SelectItem value="techhub">TechHub Store</SelectItem>
-                <SelectItem value="fashion">Fashion Central</SelectItem>
-                <SelectItem value="food">Food Palace</SelectItem>
-              </SelectContent>
-            </Select>
-
-            <Button size="sm" variant="outline" className="h-9 bg-transparent">
-              <RefreshCw className="h-4 w-4 mr-2" />
-              Refresh
-            </Button>
+              <Button variant="outline">
+                <RefreshCw className="h-4 w-4 mr-2" />
+                Refresh
+              </Button>
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="p-4 space-y-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+      <div className="px-8 py-8 space-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {kpiData.map((kpi, index) => (
-            <Card key={index} className="bg-white border border-gray-200">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between mb-2">
-                  <kpi.icon className="h-4 w-4 text-gray-500" />
-                  {kpi.trend === "up" && <ArrowUpRight className="h-3 w-3 text-green-600" />}
-                  {kpi.trend === "down" && <ArrowDownRight className="h-3 w-3 text-red-600" />}
-                </div>
-                <div className="text-2xl font-bold text-gray-900 mb-1">{kpi.value}</div>
-                <div className="text-xs text-gray-600">{kpi.title}</div>
-                {kpi.change !== "Current" && (
-                  <div className={`text-xs font-medium mt-1 ${kpi.trend === "up" ? "text-green-600" : "text-red-600"}`}>
-                    {kpi.change}
+            <Card key={index} className="bg-white border-0 shadow-sm hover:shadow-md transition-shadow">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="p-2 bg-gray-100 rounded-lg">
+                    <kpi.icon className="h-5 w-5 text-gray-600" />
                   </div>
-                )}
+                  {kpi.trend === "up" && <ArrowUpRight className="h-4 w-4 text-green-600" />}
+                  {kpi.trend === "down" && <ArrowDownRight className="h-4 w-4 text-red-600" />}
+                </div>
+                <div className="space-y-1">
+                  <p className="text-sm font-medium text-gray-600">{kpi.title}</p>
+                  <p className="text-2xl font-bold text-gray-900">{kpi.value}</p>
+                  {kpi.change !== "Available" && kpi.change !== "Current" && (
+                    <p className={`text-sm font-medium ${kpi.trend === "up" ? "text-green-600" : "text-red-600"}`}>
+                      {kpi.change} from last period
+                    </p>
+                  )}
+                </div>
               </CardContent>
             </Card>
           ))}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
-            <ChartAreaInteractive />
+            <Card className="bg-white border-0 shadow-sm">
+              <CardHeader className="pb-4">
+                <CardTitle className="text-xl font-semibold">Revenue Trends</CardTitle>
+                <p className="text-sm text-gray-600">Sessions and sales performance over time</p>
+              </CardHeader>
+              <CardContent className="pt-0">
+                <ChartAreaInteractive />
+              </CardContent>
+            </Card>
           </div>
 
-          <Card>
+          <Card className="bg-white border-0 shadow-sm">
             <CardHeader>
-              <CardTitle className="text-lg">Payment Methods</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="h-[200px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie
-                      data={paymentMixData}
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={40}
-                      outerRadius={80}
-                      paddingAngle={5}
-                      dataKey="value"
-                    >
-                      {paymentMixData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} />
-                      ))}
-                    </Pie>
-                    <Tooltip formatter={(value) => [`${value}%`, "Share"]} />
-                  </PieChart>
-                </ResponsiveContainer>
-              </div>
-              <div className="grid grid-cols-2 gap-2 mt-4">
-                {paymentMixData.map((item, index) => (
-                  <div key={index} className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }} />
-                    <span className="text-xs text-gray-600">{item.name}</span>
-                    <span className="text-xs font-medium">{item.value}%</span>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Top Merchants</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {topMerchants.map((merchant, index) => (
-                  <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                    <div>
-                      <div className="font-medium text-sm">{merchant.name}</div>
-                      <div className="text-xs text-gray-600">{merchant.orders} orders</div>
-                    </div>
-                    <div className="text-right">
-                      <div className="font-medium text-sm">{merchant.sales}</div>
-                      <div className="text-xs text-gray-600">Refunds: {merchant.refunds}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Settlement & Wallet</CardTitle>
+              <CardTitle className="text-xl font-semibold">Recent Activity</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="bg-blue-50 p-3 rounded-lg">
-                <div className="text-sm font-medium text-blue-900">Superadmin Wallet</div>
-                <div className="text-2xl font-bold text-blue-900">₦8,456,789</div>
-                <div className="text-xs text-blue-700">Pending inflows: ₦2,345,678</div>
-              </div>
+              {recentActivity.map((activity, index) => (
+                <div key={index} className="flex items-start gap-3 p-3 rounded-lg bg-gray-50">
+                  <div className="p-1.5 bg-blue-100 rounded-full mt-0.5">
+                    <TrendingUp className="h-3 w-3 text-blue-600" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium text-gray-900">{activity.action}</p>
+                    <p className="text-xs text-gray-600 mt-1">{activity.details}</p>
+                    <p className="text-xs text-gray-500 mt-1">{activity.time}</p>
+                  </div>
+                </div>
+              ))}
 
-              <div>
-                <div className="text-sm font-medium mb-2">Upcoming Settlements</div>
-                <div className="space-y-2">
-                  {upcomingSettlements.map((settlement, index) => (
-                    <div key={index} className="flex items-center justify-between text-xs">
-                      <span>{settlement.merchant}</span>
-                      <span className="font-medium">{settlement.amount}</span>
-                      <Badge variant={settlement.status === "pending" ? "destructive" : "secondary"}>
-                        {settlement.status}
-                      </Badge>
+              <Button variant="ghost" className="w-full mt-4 text-sm">
+                View all activity
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <Card className="bg-white border-0 shadow-sm">
+            <CardHeader>
+              <CardTitle className="text-xl font-semibold">Quick Actions</CardTitle>
+              <p className="text-sm text-gray-600">Common administrative tasks</p>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-2 gap-4">
+                <Button variant="outline" className="h-16 flex-col gap-2 bg-transparent">
+                  <Store className="h-5 w-5" />
+                  <span className="text-sm">Approve Merchants</span>
+                </Button>
+                <Button variant="outline" className="h-16 flex-col gap-2 bg-transparent">
+                  <Wallet className="h-5 w-5" />
+                  <span className="text-sm">Process Payouts</span>
+                </Button>
+                <Button variant="outline" className="h-16 flex-col gap-2 bg-transparent">
+                  <CheckCircle className="h-5 w-5" />
+                  <span className="text-sm">Review KYC</span>
+                </Button>
+                <Button variant="outline" className="h-16 flex-col gap-2 bg-transparent">
+                  <RefreshCw className="h-5 w-5" />
+                  <span className="text-sm">System Health</span>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-white border-0 shadow-sm">
+            <CardHeader>
+              <CardTitle className="text-xl font-semibold">System Alerts</CardTitle>
+              <p className="text-sm text-gray-600">Issues requiring attention</p>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {criticalAlerts.length > 0 ? (
+                <>
+                  {criticalAlerts.map((alert, index) => (
+                    <div
+                      key={index}
+                      className={`p-4 rounded-lg border-l-4 ${
+                        alert.severity === "high"
+                          ? "bg-red-50 border-red-400"
+                          : alert.severity === "medium"
+                            ? "bg-yellow-50 border-yellow-400"
+                            : "bg-blue-50 border-blue-400"
+                      }`}
+                    >
+                      <div className="flex items-start gap-3">
+                        <AlertTriangle
+                          className={`h-5 w-5 mt-0.5 ${
+                            alert.severity === "high"
+                              ? "text-red-600"
+                              : alert.severity === "medium"
+                                ? "text-yellow-600"
+                                : "text-blue-600"
+                          }`}
+                        />
+                        <div className="flex-1">
+                          <p className="text-sm font-medium text-gray-900">{alert.message}</p>
+                          <div className="flex items-center gap-2 mt-2">
+                            <Badge variant="secondary" className="text-xs">
+                              {alert.severity} priority
+                            </Badge>
+                            {alert.count > 1 && (
+                              <Badge variant="outline" className="text-xs">
+                                {alert.count} items
+                              </Badge>
+                            )}
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   ))}
+                  <Button variant="ghost" className="w-full text-sm">
+                    View all alerts
+                  </Button>
+                </>
+              ) : (
+                <div className="text-center py-8">
+                  <CheckCircle className="h-12 w-12 text-green-600 mx-auto mb-3" />
+                  <p className="text-sm font-medium text-gray-900">All systems operational</p>
+                  <p className="text-xs text-gray-600 mt-1">No critical alerts at this time</p>
                 </div>
-              </div>
-
-              <Button className="w-full" size="sm">
-                Run Payouts
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Recent Orders</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {recentOrders.map((order, index) => (
-                  <div key={index} className="flex items-center justify-between p-3 border rounded-lg">
-                    <div>
-                      <div className="font-medium text-sm">{order.orderId}</div>
-                      <div className="text-xs text-gray-600">
-                        {order.merchant} • {order.customer}
-                      </div>
-                      <div className="text-xs text-gray-500">{order.time}</div>
-                    </div>
-                    <div className="text-right">
-                      <div className="font-medium text-sm">{order.total}</div>
-                      <Badge
-                        variant={
-                          order.status === "completed"
-                            ? "default"
-                            : order.status === "pending"
-                              ? "secondary"
-                              : "outline"
-                        }
-                      >
-                        {order.status}
-                      </Badge>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <Button variant="outline" className="w-full mt-4 bg-transparent" size="sm">
-                View All Orders
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Risk & Alerts</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {riskAlerts.map((alert, index) => (
-                  <div
-                    key={index}
-                    className={`p-3 rounded-lg border-l-4 ${
-                      alert.severity === "high"
-                        ? "bg-red-50 border-red-400"
-                        : alert.severity === "medium"
-                          ? "bg-yellow-50 border-yellow-400"
-                          : "bg-blue-50 border-blue-400"
-                    }`}
-                  >
-                    <div className="flex items-start gap-2">
-                      <AlertTriangle
-                        className={`h-4 w-4 mt-0.5 ${
-                          alert.severity === "high"
-                            ? "text-red-600"
-                            : alert.severity === "medium"
-                              ? "text-yellow-600"
-                              : "text-blue-600"
-                        }`}
-                      />
-                      <div>
-                        <div className="text-sm font-medium">{alert.message}</div>
-                        <div className="text-xs text-gray-600 capitalize">{alert.severity} priority</div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Delivery Overview</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="mb-4">
-                <div className="text-2xl font-bold">₦456,789</div>
-                <div className="text-sm text-gray-600">Total delivery cost (7 days)</div>
-              </div>
-              <div className="space-y-2">
-                <div className="flex justify-between text-sm">
-                  <span>TechHub Store</span>
-                  <span className="font-medium">₦123,456</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span>Fashion Central</span>
-                  <span className="font-medium">₦98,765</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span>Food Palace</span>
-                  <span className="font-medium">₦87,654</span>
-                </div>
-              </div>
-              <Button variant="outline" className="w-full mt-4 bg-transparent" size="sm">
-                Delivery Report
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Active Discounts</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {activeDiscounts.map((discount, index) => (
-                  <div key={index} className="p-3 bg-gray-50 rounded-lg">
-                    <div className="flex justify-between items-start mb-2">
-                      <div className="font-medium text-sm">{discount.code}</div>
-                      <Badge variant="outline">{discount.scope}</Badge>
-                    </div>
-                    <div className="text-xs text-gray-600 mb-1">
-                      {discount.type} • Ends {discount.ends}
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Progress value={discount.redemptions} className="flex-1 h-2" />
-                      <span className="text-xs font-medium">{discount.redemptions}%</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <Button variant="outline" className="w-full mt-4 bg-transparent" size="sm">
-                Create Discount
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Quick Actions</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-2 gap-3">
-                <Button variant="outline" size="sm" className="h-12 flex-col gap-1 bg-transparent">
-                  <Users className="h-4 w-4" />
-                  <span className="text-xs">Approve Merchant</span>
-                </Button>
-                <Button variant="outline" size="sm" className="h-12 flex-col gap-1 bg-transparent">
-                  <Package className="h-4 w-4" />
-                  <span className="text-xs">Create Discount</span>
-                </Button>
-                <Button variant="outline" size="sm" className="h-12 flex-col gap-1 bg-transparent">
-                  <Wallet className="h-4 w-4" />
-                  <span className="text-xs">Settle Now</span>
-                </Button>
-                <Button variant="outline" size="sm" className="h-12 flex-col gap-1 bg-transparent">
-                  <Zap className="h-4 w-4" />
-                  <span className="text-xs">Force Update</span>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">System Health</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Wifi className="h-4 w-4 text-green-600" />
-                  <span className="text-sm">Flutterwave QR</span>
-                </div>
-                <Badge variant="default" className="bg-green-100 text-green-800">
-                  Connected
-                </Badge>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <span className="text-sm">Last webhook</span>
-                <span className="text-xs text-gray-600">2 min ago</span>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <span className="text-sm">Webhook failures (24h)</span>
-                <span className="text-xs font-medium">3</span>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <span className="text-sm">API latency p95</span>
-                <span className="text-xs font-medium">245ms</span>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <span className="text-sm">Last reconciliation</span>
-                <span className="text-xs text-gray-600">1 hour ago</span>
-              </div>
-
-              <Button variant="outline" className="w-full bg-transparent" size="sm">
-                View Logs
-              </Button>
+              )}
             </CardContent>
           </Card>
         </div>
