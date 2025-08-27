@@ -122,7 +122,7 @@ export function ChartAreaInteractive() {
       <CardContent className="px-2 pt-0 sm:px-6">
         <div className="w-full h-[200px] bg-white" style={{ minHeight: "200px" }}>
           <ChartContainer config={chartConfig} className="aspect-auto h-full w-full">
-            <AreaChart data={filteredData} width={800} height={200}>
+            <AreaChart data={filteredData}>
               <defs>
                 <linearGradient id="fillSessions" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="hsl(var(--chart-1, 220 70% 50%))" stopOpacity={1.0} />
